@@ -7,8 +7,10 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "js", "data");
 const files = [
-  "sections.js", "foundations.js", "sequential.js", "c.js", "selective.js",
-  "flowcharts.js", "loops.js", "arrays1d.js", "arrays2d.js", "revision.js", "bonus.js"
+  "sections.js", "foundations.js", "sequential.js", "c.js",
+  "c-control.js", "c-loops.js", "c-arrays.js",
+  "selective.js", "flowcharts.js", "loops.js", "arrays1d.js", "arrays2d.js",
+  "revision.js", "bonus.js"
 ];
 
 const context = { window: {} };
@@ -26,8 +28,9 @@ const ids = new Set();
 const prompts = new Map();
 
 const EXPECTED = {
-  foundations: 28, sequential: 28, c: 24, selective: 32, flowcharts: 14,
-  loops: 40, arrays1d: 28, arrays2d: 18, revision: 14, bonus: 10
+  foundations: 28, sequential: 28, c: 24, "c-control": 14, "c-loops": 16,
+  "c-arrays": 14, selective: 32, flowcharts: 14, loops: 40, arrays1d: 28,
+  arrays2d: 18, revision: 14, bonus: 10
 };
 const TYPES = new Set(["mcq", "short", "written", "code"]);
 
@@ -37,7 +40,7 @@ function text(value) {
   return String(value == null ? "" : value).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-if (sections.length !== 10) fail(`expected 10 sections, found ${sections.length}`);
+if (sections.length !== 13) fail(`expected 13 sections, found ${sections.length}`);
 const sectionIds = new Set();
 for (const section of sections) {
   if (!section.id || sectionIds.has(section.id)) fail(`bad or duplicate section id: ${section.id}`);

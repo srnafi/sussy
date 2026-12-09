@@ -10,9 +10,21 @@
     return (window.EXERCISES && window.EXERCISES[sectionId]) || [];
   }
 
-  function allExercises() {
+  function tracksOf(section) {
+    if (!section) return [];
+    return Array.isArray(section.tracks) ? section.tracks : ["algo"];
+  }
+
+  function sectionsFor(trackId) {
+    return allSections().filter(function (s) {
+      return tracksOf(s).indexOf(trackId) !== -1;
+    });
+  }
+
+  function allExercises(trackId) {
+    var list = trackId ? sectionsFor(trackId) : allSections();
     var out = [];
-    allSections().forEach(function (s) { out = out.concat(exercises(s.id)); });
+    list.forEach(function (s) { out = out.concat(exercises(s.id)); });
     return out;
   }
 
@@ -100,10 +112,13 @@
     return a;
   }
 
-  function buildQueue(sectionId, mode) {
+  function buildQueue(sectionId, mode, trackId) {
+    var track = trackId || (window.Track ? window.Track.get() : "algo");
     var pool;
-    if (sectionId === "mixed" || mode === "exam") {
-      pool = allExercises();
+    if (sectionId === "mixed" && mode === "missed") {
+      pool = allExercises();                 /* review is global */
+    } else if (sectionId === "mixed" || mode === "exam") {
+      pool = allExercises(track);
     } else {
       pool = exercises(sectionId);
     }
@@ -125,8 +140,8 @@
     return { total: list.length, seen: seen, correct: correct };
   }
 
-  function overallStats() {
-    var list = allExercises();
+  function overallStats(trackId) {
+    var list = allExercises(trackId);
     var ids = list.map(function (e) { return e.id; });
     var seen = Progress.seenIds(ids).length;
     var correct = Progress.correctIds(ids).length;
@@ -135,6 +150,8 @@
 
   window.Engine = {
     allSections: allSections,
+    tracksOf: tracksOf,
+    sectionsFor: sectionsFor,
     exercises: exercises,
     allExercises: allExercises,
     byId: byId,

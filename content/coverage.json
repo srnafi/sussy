@@ -82,5 +82,23 @@
 
   {"section": "bonus", "source": "X · Big-O", "ids": ["bo-01", "bo-02", "bo-03", "bo-04", "bo-05", "bo-06"]},
   {"section": "bonus", "source": "X · Python division", "ids": ["bo-07", "bo-08"]},
-  {"section": "bonus", "source": "X · logic and short-circuit", "ids": ["bo-09", "bo-10"]}
+  {"section": "bonus", "source": "X · logic and short-circuit", "ids": ["bo-09", "bo-10"]},
+
+  {"section": "c-control", "source": "C2 · if and else", "ids": ["cc-01", "cc-02", "cc-04", "cc-12", "cc-13"]},
+  {"section": "c-control", "source": "C2 · switch", "ids": ["cc-03", "cc-10"]},
+  {"section": "c-control", "source": "C2 · conditions and bounds", "ids": ["cc-05", "cc-11"]},
+  {"section": "c-control", "source": "C2 · condition programs", "ids": ["cc-06", "cc-07", "cc-08", "cc-09", "cc-14"]},
+
+  {"section": "c-loops", "source": "C3 · loop forms", "ids": ["cl-01", "cl-02", "cl-15", "cl-16"]},
+  {"section": "c-loops", "source": "C3 · traces", "ids": ["cl-03", "cl-04"]},
+  {"section": "c-loops", "source": "C3 · accumulators", "ids": ["cl-05", "cl-06", "cl-08"]},
+  {"section": "c-loops", "source": "C3 · nested loops", "ids": ["cl-07", "cl-14"]},
+  {"section": "c-loops", "source": "C3 · counting and validation", "ids": ["cl-09", "cl-10"]},
+  {"section": "c-loops", "source": "C3 · digits and primes", "ids": ["cl-11", "cl-12", "cl-13"]},
+
+  {"section": "c-arrays", "source": "C4 · array model", "ids": ["ca-01", "ca-02", "ca-03", "ca-11", "ca-14"]},
+  {"section": "c-arrays", "source": "C4 · traversal", "ids": ["ca-04", "ca-05", "ca-06", "ca-09"]},
+  {"section": "c-arrays", "source": "C4 · search and frequency", "ids": ["ca-07", "ca-08"]},
+  {"section": "c-arrays", "source": "C4 · characters and matrices", "ids": ["ca-10", "ca-12"]},
+  {"section": "c-arrays", "source": "C4 · trace", "ids": ["ca-13"]}
 ]

@@ -139,6 +139,70 @@
         "Short-circuit: <code>and</code>/<code>or</code> stop as soon as the result is known. De Morgan: <code>not (A and B) = (not A) or (not B)</code>.",
         "The decks are pseudo-code + C; Python is the executable companion used throughout this site."
       ]
+    },
+    {
+      id: "c-control",
+      num: "C2",
+      title: "Conditions in C",
+      short: "if, else, switch",
+      desc: "Branching in C: the if/else ladder, the switch, and the boundary checks the exercises keep testing.",
+      keyIdeas: [
+        "A condition is an integer expression: <code>0</code> is false, anything else is true. Comparisons produce <code>0</code> or <code>1</code>.",
+        "<code>if (condition) { … } else { … }</code> — braces are optional for one statement, but always write them.",
+        "<code>else if</code> tests the next condition only when the previous ones failed; separate <code>if</code> statements all run.",
+        "<code>switch (x) { case 1: … break; default: … }</code> — without <code>break</code>, execution falls through into the next case.",
+        "Guard the special cases first: division by zero, <code>a = 0</code> in a quadratic, out-of-range input."
+      ]
+    },
+    {
+      id: "c-loops",
+      num: "C3",
+      title: "Loops in C",
+      short: "for, while, do-while",
+      desc: "The three C loops, their traces, accumulators, nested loops and the classic digit and prime exercises.",
+      keyIdeas: [
+        "<code>for (i = 1; i &lt;= n; i++)</code> — initialise, test, body, update. The counter is yours to manage.",
+        "<code>while (condition)</code> tests first and may run zero times; <code>do { … } while (condition);</code> always runs once.",
+        "Sums start at 0, products at 1. Initialise before the loop and update inside it.",
+        "<code>n % 10</code> is the last digit; <code>n / 10</code> removes it. That pair drives digit counting and reversal.",
+        "Nested loops: the inner loop completes for every value of the outer loop."
+      ]
+    },
+    {
+      id: "c-arrays",
+      num: "C4",
+      title: "Arrays in C",
+      short: "Tables and matrices",
+      desc: "Declaring, filling, reading and traversing C arrays — including the 2D matrix and the out-of-bounds trap.",
+      keyIdeas: [
+        "<code>int T[10];</code> has 10 cells, indices <code>0 … 9</code>. There is no <code>T[10]</code>.",
+        "A local array is not initialised; its cells hold indeterminate values until you write them.",
+        "One left-to-right pass computes sum, average, max, min and search.",
+        "<code>char days[7] = {'L','M','M','J','V','S','D'};</code> — a character array, printed with <code>%c</code>.",
+        "A 2D array <code>int M[3][4]</code> has 12 cells; traversal needs two nested loops, row first."
+      ]
     }
   ];
+
+  /* Track membership: "algo" is the full course, "c" is the C lab. */
+  var SECTION_TRACKS = {
+    foundations: ["algo"],
+    sequential: ["algo"],
+    c: ["algo", "c"],
+    selective: ["algo"],
+    flowcharts: ["algo"],
+    loops: ["algo"],
+    arrays1d: ["algo"],
+    arrays2d: ["algo"],
+    revision: ["algo"],
+    bonus: ["algo"],
+    "c-control": ["c"],
+    "c-loops": ["c"],
+    "c-arrays": ["c"]
+  };
+
+  window.SECTIONS.forEach(function (s) {
+    s.tracks = SECTION_TRACKS[s.id] || ["algo"];
+    if (s.id === "c") s.numByTrack = { c: "C1" };
+  });
 })();

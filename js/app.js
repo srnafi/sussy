@@ -17,6 +17,15 @@
     return total ? Math.round((part / total) * 100) : 0;
   }
 
+  function activeTrack() {
+    return window.Track ? Track.get() : "algo";
+  }
+
+  function sectionNum(s) {
+    var track = activeTrack();
+    return (s.numByTrack && s.numByTrack[track]) || s.num;
+  }
+
   function bar(percent, warm) {
     return '<span class="bar' + (warm ? " warm" : "") + '"><i style="width:' + Math.max(0, Math.min(100, percent)) + '%"></i></span>';
   }
@@ -66,17 +75,20 @@
 
   function renderHome() {
     setActiveNav("home");
-    var overall = Engine.overallStats();
-    var sections = Engine.allSections();
+    var trackId = activeTrack();
+    var meta = Track.meta(trackId);
+    var overall = Engine.overallStats(trackId);
+    var sections = Engine.sectionsFor(trackId);
     var last = Progress.getLastSession();
     var lastSection = last ? Engine.sectionById(last.sectionId) : null;
+    document.title = meta.docTitle;
 
     var cards = sections.map(function (s) {
       var stats = Engine.sectionStats(s.id);
       var percent = pct(stats.seen, stats.total);
       return '' +
         '<a class="section-card" href="#/section/' + s.id + '">' +
-          '<span class="sc-num">' + s.num + '</span>' +
+          '<span class="sc-num">' + sectionNum(s) + '</span>' +
           '<span class="sc-body">' +
             '<h2>' + esc(s.title) + '</h2>' +
             '<p class="sc-desc">' + esc(s.desc) + '</p>' +
@@ -94,11 +106,20 @@
       resume = '<p class="resume-line">Last session: <a href="#/section/' + lastSection.id + '">' + esc(lastSection.title) + '</a> · ' + esc(MODE_LABEL[last.mode] || last.mode) + '</p>';
     }
 
+    var heroLede = trackId === "c"
+      ? overall.total + ' C exercises: program structure, types, printf/scanf, conditions, loops and arrays. Two hints and a step-by-step solution on every question.'
+      : overall.total + ' exercises across the whole course. Multiple choice, short answers, traces and written code — with two hints and a step-by-step solution on every question.';
+
+    var heroActions = '<a class="btn primary" href="#/practice/mixed/exam">Start a 20-question ' + (trackId === "c" ? 'C' : 'mixed') + ' set</a>';
+    if (trackId === "algo" && overall.missed) {
+      heroActions += '<a class="btn" href="#/review">Review ' + overall.missed + ' missed</a>';
+    }
+
     main.innerHTML = '' +
       '<section class="hero">' +
-        '<div class="kicker">Algorithmics &amp; Programming · Practice</div>' +
-        '<h1>Practice until the trace writes itself.</h1>' +
-        '<p class="hero-lede">' + overall.total + ' exercises across the whole course. Multiple choice, short answers, traces and written code — with two hints and a step-by-step solution on every question.</p>' +
+        '<div class="kicker">' + esc(meta.kicker) + '</div>' +
+        '<h1>' + esc(meta.headline) + '</h1>' +
+        '<p class="hero-lede">' + heroLede + '</p>' +
         '<div class="rule"></div>' +
         '<div class="hero-stats">' +
           '<div class="stat"><b>' + overall.total + '</b><span>exercises</span></div>' +
@@ -106,12 +127,10 @@
           '<div class="stat"><b>' + overall.seen + '</b><span>seen</span></div>' +
           '<div class="stat"><b>' + pct(overall.seen, overall.total) + '%</b><span>covered</span></div>' +
         '</div>' +
-        '<div class="actions" style="margin-top:26px">' +
-          '<a class="btn primary" href="#/practice/mixed/exam">Start a 20-question mixed set</a>' +
-          (overall.missed ? '<a class="btn" href="#/review">Review ' + overall.missed + ' missed</a>' : '') +
-        '</div>' +
+        '<div class="actions" style="margin-top:26px">' + heroActions + '</div>' +
         resume +
       '</section>' +
+      (trackId === "c" ? renderCStart() : '') +
       '<section class="key-ideas" aria-label="How it works">' +
         '<h2>How it works</h2>' +
         '<ul>' +
@@ -120,8 +139,25 @@
           '<li>Written answers are self-marked against a short rubric — the model answer is always available.</li>' +
         '</ul>' +
       '</section>' +
-      '<h2 class="grid-title">Course sections</h2>' +
-      '<section class="section-grid" aria-label="Course sections">' + cards + '</section>';
+      '<h2 class="grid-title">' + esc(meta.sectionsTitle) + '</h2>' +
+      '<section class="section-grid" aria-label="' + esc(meta.sectionsTitle) + '">' + cards + '</section>';
+  }
+
+  function renderCStart() {
+    var code = "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    int sum;\n    float average;\n\n    printf(\"Three integers: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    sum = a + b + c;\n    average = (float)sum / 3;\n\n    printf(\"sum = %d\\n\", sum);\n    printf(\"average = %.2f\\n\", average);\n\n    return 0;\n}";
+    return '' +
+      '<section class="start-here" aria-label="Worked example">' +
+        '<div class="start-copy">' +
+          '<div class="kicker">Start here</div>' +
+          '<h2>One worked example before the exercises.</h2>' +
+          '<p>Read three integers, add them, print the sum and the average. Notice the <code>&amp;</code> in <code>scanf</code>, the cast to <code>float</code>, and <code>%.2f</code>.</p>' +
+          '<div class="actions">' +
+            '<a class="btn primary" href="c/c-basics.c" download>Download c-basics.c</a>' +
+            '<a class="btn" href="#/section/c">Open C fundamentals</a>' +
+          '</div>' +
+        '</div>' +
+        codeBlock(code, "c") +
+      '</section>';
   }
 
   /* --------------------------------------------------------- section */
@@ -129,6 +165,10 @@
   function renderSection(sectionId) {
     var s = Engine.sectionById(sectionId);
     if (!s) { renderNotFound(); return; }
+    var tracks = Engine.tracksOf(s);
+    if (tracks.indexOf(activeTrack()) === -1 && window.Track) {
+      Track.set(tracks[0], true);
+    }
     setActiveNav("home");
     var list = Engine.exercises(sectionId);
     var stats = Engine.sectionStats(sectionId);
@@ -143,7 +183,7 @@
 
     main.innerHTML = '' +
       '<header class="section-head">' +
-        '<div class="kicker">Section ' + s.num + ' · ' + esc(s.short) + '</div>' +
+        '<div class="kicker">Section ' + sectionNum(s) + ' · ' + esc(s.short) + '</div>' +
         '<h1>' + esc(s.title) + '</h1>' +
         '<p class="lede">' + esc(s.desc) + '</p>' +
         '<div class="rule"></div>' +
@@ -163,7 +203,7 @@
   /* -------------------------------------------------------- practice */
 
   function startPractice(sectionId, mode) {
-    var queue = Engine.buildQueue(sectionId, mode);
+    var queue = Engine.buildQueue(sectionId, mode, activeTrack());
     if (!queue.length) {
       renderEmptySession(sectionId, mode);
       return;
@@ -539,6 +579,7 @@
 
   function renderReference() {
     setActiveNav("reference");
+    if (activeTrack() === "c") { renderCReference(); return; }
     main.innerHTML = '' +
       '<div class="page-head"><div class="kicker">Reference</div><h1>The one-page shelf.</h1><p class="lede">Tables and rules used across the exercises. Nothing here is a substitute for a trace — it is the lookup you use while tracing.</p></div>' +
       '<div class="reference">' +
@@ -599,7 +640,65 @@
       '</div>';
   }
 
+  function renderCReference() {
+    main.innerHTML = '' +
+      '<div class="page-head"><div class="kicker">Reference · C track</div><h1>The C shelf.</h1>' +
+      '<p class="lede">Syntax, formats and templates used across the C exercises. Keep it open while you write a program.</p></div>' +
+      '<div class="reference">' +
+        refBlock("A C program, top to bottom", "The skeleton every exercise starts from.", '' +
+          codeBlock("#include <stdio.h>\n\nint main(void) {\n    int n;\n\n    printf(\"n: \");\n    scanf(\"%d\", &n);\n    printf(\"n = %d\\n\", n);\n    return 0;\n}", "c")) +
+        refBlock("printf and scanf", "The format code decides how a value is read or printed. <code>scanf</code> needs the address of the variable.", '' +
+          '<table><thead><tr><th>Format</th><th>Reads / prints</th><th>Example</th></tr></thead><tbody>' +
+          row("%d", "int", 'printf("%d", n);', [0, 2]) +
+          row("%f", "float / double", 'scanf("%f", &amp;x);', [0, 2]) +
+          row("%.2f", "float with two decimals", 'printf("%.2f", x);', [0, 2]) +
+          row("%c", "one character", 'printf("%c", c);', [0, 2]) +
+          row("%s", "string", 'printf("%s", name);', [0, 2]) +
+          row("%ld", "long", 'printf("%ld", big);', [0, 2]) +
+          row("%%", "a literal percent sign", 'printf("100%%");', [0, 2]) +
+          '</tbody></table>') +
+        refBlock("Types and typical ranges", "Sizes are platform-dependent. The first column is the course slide; the second is the usual 32-bit value.", '' +
+          '<table><thead><tr><th>Type</th><th>Course range</th><th>Typical modern use</th></tr></thead><tbody>' +
+          row("char", "0 … 255 (ASCII)", "one character, <code>%c</code>", [0]) +
+          row("int", "−32768 … 32767", "whole numbers; a 32-bit int is about ±2.1 × 10⁹", [0]) +
+          row("long", "−2147483648 … 2147483647", "larger whole numbers, <code>%ld</code>", [0]) +
+          row("float", "≈ 2.9 × 10⁻³⁹ … 1.2 × 10³⁹", "real numbers, <code>%f</code>", [0]) +
+          row("double", "≈ 1.7 × 10⁻³⁰⁸ … 1.7 × 10³⁰⁸", "more precision, <code>%lf</code> in scanf", [0]) +
+          '</tbody></table>') +
+        refBlock("Operators", "Highest precedence first. When in doubt, add parentheses.", '' +
+          '<table><thead><tr><th>Level</th><th>Operators</th><th>Notes</th></tr></thead><tbody>' +
+          row("1", "( )", "Parentheses win", [0]) +
+          row("2", "! ++ --", "Unary: logical not, increment, decrement", [0]) +
+          row("3", "* / %", "Left to right; % only on integers", [0]) +
+          row("4", "+ −", "Left to right", [0]) +
+          row("5", "&lt; &lt;= &gt; &gt;=", "Comparisons return 0 or 1", [0]) +
+          row("6", "== !=", "Equality and inequality", [0]) +
+          row("7", "&amp;&amp;", "Logical AND (short-circuits)", [0]) +
+          row("8", "||", "Logical OR (short-circuits)", [0]) +
+          row("9", "=", "Assignment, right to left", [0]) +
+          '</tbody></table>') +
+        refBlock("Conditions", "Simple test, alternative, and multiple choice.", '' +
+          codeBlock("if (n % 2 == 0) {\n    printf(\"even\\n\");\n} else {\n    printf(\"odd\\n\");\n}\n\nswitch (day) {\ncase 1: printf(\"Monday\\n\"); break;\ncase 2: printf(\"Tuesday\\n\"); break;\ndefault: printf(\"invalid\\n\"); break;\n}", "c")) +
+        refBlock("Loops", "Known count → for; test first → while; body at least once → do … while.", '' +
+          codeBlock("for (i = 1; i <= n; i++) {\n    sum += i;\n}\n\nwhile (n > 0) {\n    n /= 10;\n}\n\ndo {\n    scanf(\"%d\", &n);\n} while (n < 0 || n > 20);", "c")) +
+        refBlock("Arrays", "Size fixed at declaration, indices start at 0, no bounds checking.", '' +
+          '<table><thead><tr><th>Operation</th><th>Code</th><th>Note</th></tr></thead><tbody>' +
+          row("Declare 10 ints", "int T[10];", "indices 0 … 9", [1]) +
+          row("Initialise", "int T[3] = {2, 4, 6};", "or fill with a loop", [1]) +
+          row("Read one cell", 'scanf("%d", &amp;T[i]);', "address of the cell", [1]) +
+          row("Write one cell", "T[i] = value;", "assignment to the cell", [1]) +
+          row("Visit every cell", "for (i = 0; i &lt; 10; i++)", "one left-to-right pass", [1]) +
+          row("2D declaration", "int M[3][4];", "3 rows × 4 columns", [1]) +
+          row("2D traversal", "for (i…) for (j…)", "row first, column second", [1]) +
+          row("Main diagonal", "M[i][i]", "row index equals column index", [1]) +
+          '</tbody></table>') +
+      '</div>';
+  }
+
   function refBlock(title, sub, body) {
+    if (body.indexOf("<table>") !== -1) {
+      body = body.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
+    }
     return '<section class="ref-block"><h2>' + title + '</h2><p class="sub">' + sub + '</p>' + body + "</section>";
   }
 
@@ -616,9 +715,10 @@
 
   function renderStats() {
     setActiveNav("stats");
-    var overall = Engine.overallStats();
+    var trackId = activeTrack();
+    var overall = Engine.overallStats(trackId);
     var s = Progress.summary();
-    var sections = Engine.allSections();
+    var sections = Engine.sectionsFor(trackId);
 
     var cards = sections.map(function (sec) {
       var st = Engine.sectionStats(sec.id);
@@ -631,7 +731,7 @@
     }).join("");
 
     main.innerHTML = '' +
-      '<div class="page-head"><div class="kicker">Progress</div><h1>' + overall.seen + ' of ' + overall.total + ' exercises seen.</h1>' +
+      '<div class="page-head"><div class="kicker">Progress · ' + (trackId === "c" ? "C track" : "Algo track") + '</div><h1>' + overall.seen + ' of ' + overall.total + ' exercises seen.</h1>' +
       '<p class="lede">Everything is stored in this browser only. A reset clears attempts, accuracy and the review queue.</p></div>' +
       '<div class="summary-grid">' +
         '<div class="summary-stat"><b>' + pct(overall.seen, overall.total) + '%</b><span>covered</span></div>' +
@@ -663,6 +763,8 @@
     var hash = (location.hash || "#/").replace(/^#/, "");
     var parts = hash.split("/").filter(Boolean);
     updateBadge();
+
+    if (!(parts[0] === "practice" && parts[1])) session = null;
 
     if (parts.length === 0) { renderHome(); focusMain(); return; }
     if (parts[0] === "section" && parts[1]) { renderSection(parts[1]); focusMain(); return; }
@@ -716,6 +818,14 @@
       if (ex3 && (ex3.type === "written" || ex3.type === "code") && !session.revealed && !session.answered) {
         revealWritten();
       }
+    }
+  });
+
+  document.addEventListener("trackchange", function () {
+    if (location.hash && location.hash !== "#/") {
+      location.hash = "#/";
+    } else {
+      route();
     }
   });
 
