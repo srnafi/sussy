@@ -5,6 +5,8 @@
   var session = null;
   var lastSummary = null;
   var note = { lang: null, text: "" };
+  var noteTimer = null;
+  var noteHideTimer = null;
 
   function T(key, vars) {
     return window.I18N ? I18N.t(key, vars) : key;
@@ -94,6 +96,37 @@
       '<div class="note-label">' + esc(T("note.label", { name: name })) + '</div>' +
       '<p class="note-text">' + esc(noteText()) + '</p>' +
       '</aside>';
+  }
+
+  /* A note every 10–20 s while a practice session is open. */
+  function stopNoteLoop() {
+    if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
+    if (noteHideTimer) { clearTimeout(noteHideTimer); noteHideTimer = null; }
+    var el = document.getElementById("noteToast");
+    if (el) el.classList.remove("show");
+  }
+
+  function scheduleNoteLoop() {
+    if (!session || !window.I18N) return;
+    if (noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(showNoteToast, 10000 + Math.random() * 10000);
+  }
+
+  function showNoteToast() {
+    noteTimer = null;
+    if (!session || !window.I18N) return;
+    var el = document.getElementById("noteToast");
+    if (!el) return;
+    if (document.visibilityState === "hidden") { scheduleNoteLoop(); return; }
+
+    var name = I18N.NAME;
+    el.querySelector(".note-toast-label").textContent = T("note.label", { name: name });
+    el.querySelector(".note-toast-text").textContent = I18N.nextNote();
+    el.classList.add("show");
+
+    if (noteHideTimer) clearTimeout(noteHideTimer);
+    noteHideTimer = setTimeout(function () { el.classList.remove("show"); }, 6000);
+    scheduleNoteLoop();
   }
 
   /* ------------------------------------------------------------ home */
@@ -235,6 +268,7 @@
 
   function startPractice(sectionId, mode) {
     lastSummary = null;
+    stopNoteLoop();
     var queue = Engine.buildQueue(sectionId, mode, activeTrack());
     if (!queue.length) {
       renderEmptySession(sectionId, mode);
@@ -255,6 +289,7 @@
     };
     setActiveNav("home");
     renderPractice();
+    scheduleNoteLoop();
   }
 
   function renderEmptySession(sectionId, mode) {
@@ -531,6 +566,7 @@
   }
 
   function renderSummary() {
+    stopNoteLoop();
     var total = session.ids.length;
     var results = session.results.filter(Boolean);
     var correct = results.filter(function (r) { return r.correct; }).length;
@@ -693,6 +729,7 @@
     if (window.Track) document.title = Track.meta(activeTrack()).docTitle;
 
     if (!(parts[0] === "practice" && parts[1])) {
+      stopNoteLoop();
       session = null;
       lastSummary = null;
     }
@@ -762,9 +799,16 @@
 
   document.addEventListener("langchange", function () {
     note.lang = null;
-    if (session) { renderPractice(); return; }
+    stopNoteLoop();
+    if (session) { renderPractice(); scheduleNoteLoop(); return; }
     if (lastSummary) { drawSummary(lastSummary); return; }
     route();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (!session) return;
+    if (document.visibilityState === "visible") scheduleNoteLoop();
+    else if (noteTimer) { clearTimeout(noteTimer); noteTimer = null; }
   });
 
   window.addEventListener("hashchange", route);

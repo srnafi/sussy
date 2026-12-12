@@ -341,23 +341,58 @@
       ["morning", "{name}, la matinée est à toi. Prends une question, juste une, et vois."],
       ["morning", "Bonjour {name}. On avance doucement, mais on avance."],
       ["morning", "Bonjour {name}. Le cerveau du matin est un bon collègue : donne-lui une trace à faire."],
+      ["morning", "Bonjour {name}. Avant les boucles, une grande respiration — après, tout paraît plus simple."],
+      ["morning", "{name}, le matin, le cerveau est encore frais. Une seule trace, et tu verras la différence."],
+      ["morning", "Bonjour {name}. Tu n'as pas à tout finir aujourd'hui. Commence, c'est déjà beaucoup."],
+      ["morning", "Salut {name}. Aujourd'hui, essaie de comprendre une chose nouvelle. Une seule suffit."],
+      ["morning", "Bonjour {name}. Les bonnes journées commencent souvent par une petite question bien posée."],
+      ["morning", "{name}, si la journée s'annonce longue, garde dix minutes pour toi et ce cours. Dix minutes comptent."],
+      ["morning", "Bonjour {name}. Le soleil se lève, les idées aussi. Profite de la lumière."],
+      ["morning", "Salut {name}. Un exercice avant le petit-déj, ou après — mais un exercice."],
       ["afternoon", "Bon après-midi {name}. Une petite série maintenant, et la pause sera méritée."],
       ["afternoon", "{name}, tu es déjà à mi-journée. Un chapitre de plus et tu peux fermer l'ordinateur tranquille."],
       ["afternoon", "Coucou {name}. Les boucles finissent toujours par s'arrêter — toi aussi, quand tu veux."],
       ["afternoon", "Bon après-midi {name}. Si c'est difficile aujourd'hui, fais seulement les questions faciles. Elles comptent aussi."],
       ["afternoon", "{name}, une trace à la fois. C'est comme ça que tout devient clair."],
       ["afternoon", "Bon après-midi {name}. Tu n'es pas en retard : tu es exactement là où tu dois être."],
+      ["afternoon", "Bon après-midi {name}. Tu as le droit de faire une pause. Le code ne s'envolera pas."],
+      ["afternoon", "{name}, si tu bloques, change de question. Revenir plus tard, c'est une stratégie, pas un abandon."],
+      ["afternoon", "Bon après-midi {name}. Les erreurs d'aujourd'hui sont les réflexes de demain."],
+      ["afternoon", "{name}, une petite victoire cet après-midi ? Même un QCM juste compte."],
+      ["afternoon", "Coucou {name}. Si ça devient flou, relis l'énoncé à voix haute. Ça marche plus souvent qu'on ne croit."],
+      ["afternoon", "Bon après-midi {name}. Tu n'es pas obligée d'être rapide. Tu es obligée de comprendre — et encore, pas tout de suite."],
+      ["afternoon", "{name}, le meilleur moment pour réviser, c'est celui où tu es là. C'est maintenant."],
+      ["afternoon", "Bon après-midi {name}. Un tableau, une boucle, une somme : le cours avance par petites briques."],
+      ["afternoon", "{name}, si tu as envie de tout arrêter, arrête juste cinq minutes. Puis reviens."],
+      ["afternoon", "Coucou {name}. Les progrès ne se voient pas toujours. Ils sont quand même là."],
       ["evening", "Bonsoir {name}. La journée est finie ; ce que tu apprends ce soir, personne ne te le reprendra."],
       ["evening", "Bonsoir {name}. Une dernière série avant de fermer, ou juste un coup d'œil au mémo ?"],
       ["evening", "{name}, tu as bien travaillé aujourd'hui. Le site est là quand tu veux, sans pression."],
       ["evening", "Bonsoir {name}. Les idées claires viennent souvent le soir. Profites-en."],
       ["evening", "Bonne soirée {name}. Range tes notes, respire, et reviens demain."],
       ["evening", "{name}, si tu es là ce soir, c'est que ça compte pour toi. Et ça se voit."],
-      ["night", "Il se fait tard, {name}. Si tu es là, c'est que tu tiens à ce cours — mais le sommeil apprend aussi."],
-      ["night", "Bonne nuit {name}. Le mémo sera encore là demain matin."],
-      ["night", "{name}, à cette heure-ci, la meilleure révision c'est de fermer les yeux."],
-      ["night", "Bonne nuit {name}. Tu as fait ta part pour aujourd'hui."],
-      ["night", "{name}, une dernière question puis au lit. Promis, elle ne va pas s'envoler."],
+      ["evening", "Bonsoir {name}. Tu peux être fière de ce que tu as fait aujourd'hui, même si ce n'est pas parfait."],
+      ["evening", "{name}, le soir, les idées se rangent toutes seules. Laisse-les faire."],
+      ["evening", "Bonsoir {name}. Une dernière question, ou juste un coup d'œil aux idées clés ? Les deux sont bons."],
+      ["evening", "{name}, si la journée a été dure, ce site n'est pas une obligation. C'est un endroit où revenir."],
+      ["evening", "Bonsoir {name}. Demain est un autre jour, avec les mêmes boucles et une tête plus reposée."],
+      ["evening", "{name}, tu as le droit de fermer l'ordinateur sans avoir tout fini. Vraiment."],
+      ["evening", "Bonne soirée {name}. Ce que tu as appris aujourd'hui travaille encore pour toi."],
+      ["evening", "Bonsoir {name}. Un petit tour par le mémo, puis tu fais ce que tu veux."],
+      ["evening", "{name}, la régularité bat l'intensité. Une petite session vaut mieux qu'une longue crampe."],
+      ["night", "Il se fait tard, {name}. Une question, puis tu décides de la suite."],
+      ["night", "{name}, la nuit a un avantage : moins de bruit, plus d'idées."],
+      ["night", "{name}, à cette heure-ci, le calme vaut mieux que la vitesse."],
+      ["night", "{name}, tu as fait ta part aujourd'hui. Le reste attendra demain."],
+      ["night", "{name}, une dernière question puis tu fermes. Promis, elle ne va pas s'envoler."],
+      ["night", "Il se fait tard, {name}. Tu peux encore faire une question — ou juste regarder le mémo et souffler."],
+      ["night", "{name}, à cette heure-ci, les idées sont parfois plus claires. Parfois. Pas toujours. Teste."],
+      ["night", "Bonne nuit {name}. Demain, les boucles seront toujours là, et toi aussi."],
+      ["night", "{name}, si tu es là, c'est que ça compte. Mais demain compte aussi."],
+      ["night", "Il est tard, {name}. Une dernière trace, puis tu décides."],
+      ["night", "{name}, la nuit porte conseil, dit-on. Elle porte aussi des traces. Fais-en bon usage."],
+      ["night", "Bonne nuit {name}. Tu as le droit de t'arrêter sans avoir tout compris. Ça viendra."],
+      ["night", "{name}, à cette heure-ci, la meilleure chose à faire est peut-être de noter ta question et de la reprendre demain."],
       ["any", "Bienvenue {name}. Rien à prouver ici : juste des questions, des indices, et le droit de se tromper."],
       ["any", "Content de te voir, {name}. Commence où tu veux, même par le plus facile."],
       ["any", "{name}, rappelle-toi : une erreur vue et comprise vaut dix exercices recopiés."],
@@ -371,7 +406,22 @@
       ["any", "{name}, tu peux fermer ce site à tout moment. Il t'attendra. C'est le but."],
       ["any", "{name}, tu n'as pas besoin d'être la meilleure. Tu as juste besoin de continuer."],
       ["any", "Coucou {name}. Une question juste aujourd'hui vaut mieux que dix pages lues sans rien retenir."],
-      ["any", "{name}, ce n'est pas une course. C'est un cours. Nuance importante."]
+      ["any", "{name}, ce n'est pas une course. C'est un cours. Nuance importante."],
+      ["any", "{name}, tu n'as pas besoin d'être douée pour commencer. Tu deviens douée en commençant."],
+      ["any", "Coucou {name}. Une question à la fois. Toujours une à la fois."],
+      ["any", "{name}, si tu comprends une erreur, elle ne reviendra pas pareille."],
+      ["any", "Bienvenue {name}. Ici, on peut se tromper sans conséquence. C'est fait pour ça."],
+      ["any", "{name}, les algorithmes sont juste des recettes. Tu sais déjà suivre une recette."],
+      ["any", "Coucou {name}. Ton rythme est le bon rythme."],
+      ["any", "{name}, si tu es fatiguée, une question facile. Si tu es en forme, une difficile."],
+      ["any", "Bienvenue {name}. Le but n'est pas de finir le site. Le but est de comprendre un peu plus qu'hier."],
+      ["any", "{name}, tu as déjà fait le plus dur : ouvrir la page."],
+      ["any", "Coucou {name}. Une trace ratée est une trace apprise."],
+      ["any", "{name}, ne compare pas ta première fois à la troisième fois de quelqu'un d'autre."],
+      ["any", "Bienvenue {name}. Les indices sont là pour être utilisés. Sans culpabilité."],
+      ["any", "{name}, le cours ne te demande pas d'être parfaite. Il te demande de continuer."],
+      ["any", "Coucou {name}. Si tu ris en lisant un énoncé, c'est bon signe. Ça veut dire que tu n'as plus peur."],
+      ["any", "{name}, chaque session est une petite victoire, même celle où tu ne fais qu'une question."]
     ],
     en: [
       ["morning", "Morning, {name}. One page at a time, and the day's already off to a good start."],
@@ -380,23 +430,58 @@
       ["morning", "{name}, the morning's yours. Take one question, just one, and see."],
       ["morning", "Morning, {name}. Slow progress is still progress."],
       ["morning", "Morning, {name}. A fresh brain is a good colleague: give it a trace to run."],
+      ["morning", "Morning, {name}. Before the loops, one deep breath — everything looks simpler after."],
+      ["morning", "{name}, the morning brain is still fresh. One trace, and you'll see the difference."],
+      ["morning", "Morning, {name}. You don't have to finish everything today. Starting is already a lot."],
+      ["morning", "Hey {name}. Today, try to understand one new thing. One is enough."],
+      ["morning", "Morning, {name}. Good days often start with one well-asked question."],
+      ["morning", "{name}, if the day looks long, keep ten minutes for yourself and this course. Ten minutes count."],
+      ["morning", "Morning, {name}. The sun comes up, and so do ideas. Use the light."],
+      ["morning", "Hey {name}. One exercise before breakfast, or after — but one exercise."],
       ["afternoon", "Afternoon, {name}. One short set now, and you'll have earned the break."],
       ["afternoon", "{name}, you're halfway through the day. One more chapter and you can close the laptop in peace."],
       ["afternoon", "Hey {name}. Loops always end eventually — and so can you, whenever you want."],
       ["afternoon", "Afternoon, {name}. If today's hard, just do the easy questions. They count too."],
       ["afternoon", "{name}, one trace at a time. That's how all of it becomes clear."],
       ["afternoon", "Afternoon, {name}. You're not behind. You're exactly where you are."],
+      ["afternoon", "Afternoon, {name}. You're allowed a break. The code won't fly away."],
+      ["afternoon", "{name}, if you're stuck, switch questions. Coming back later is a strategy, not giving up."],
+      ["afternoon", "Afternoon, {name}. Today's mistakes are tomorrow's reflexes."],
+      ["afternoon", "{name}, one small win this afternoon? Even one right multiple choice counts."],
+      ["afternoon", "Hey {name}. If it gets blurry, read the prompt out loud. It works more often than you'd think."],
+      ["afternoon", "Afternoon, {name}. You don't have to be fast. You have to understand — and not even all at once."],
+      ["afternoon", "{name}, the best time to study is whenever you're here. Which is now."],
+      ["afternoon", "Afternoon, {name}. One array, one loop, one sum: the course moves in small bricks."],
+      ["afternoon", "{name}, if you want to quit, quit for five minutes. Then come back."],
+      ["afternoon", "Hey {name}. Progress isn't always visible. It's still there."],
       ["evening", "Evening, {name}. The day's done; what you learn tonight, nobody can take back."],
       ["evening", "Evening, {name}. One last set before you close it, or just a glance at the reference?"],
       ["evening", "{name}, you did good work today. The site's here whenever you want, no pressure."],
       ["evening", "Evening, {name}. Clear ideas often arrive at night. Make the most of it."],
       ["evening", "Good evening, {name}. Put the notes away, breathe, come back tomorrow."],
       ["evening", "{name}, if you're here tonight, it matters to you. And it shows."],
-      ["night", "It's late, {name}. If you're here, you care about this course — but sleep learns too."],
-      ["night", "Good night, {name}. The reference will still be here in the morning."],
-      ["night", "{name}, at this hour the best revision is closing your eyes."],
-      ["night", "Good night, {name}. You did your part today."],
-      ["night", "{name}, one last question and then bed. It won't run away, promise."],
+      ["evening", "Evening, {name}. You can be proud of what you did today, even if it isn't perfect."],
+      ["evening", "{name}, in the evening, ideas put themselves away. Let them."],
+      ["evening", "Evening, {name}. One last question, or just a glance at the key ideas? Both are good."],
+      ["evening", "{name}, if today was hard, this site isn't an obligation. It's a place to come back to."],
+      ["evening", "Evening, {name}. Tomorrow is another day, with the same loops and a more rested head."],
+      ["evening", "{name}, you're allowed to close the laptop without finishing everything. Really."],
+      ["evening", "Good evening, {name}. What you learned today is still working for you."],
+      ["evening", "Evening, {name}. A quick look at the reference, then you do whatever you want."],
+      ["evening", "{name}, consistency beats intensity. A small session beats a long cramp."],
+      ["night", "It's late, {name}. One question, then you decide what comes next."],
+      ["night", "{name}, the night has one advantage: less noise, more ideas."],
+      ["night", "{name}, at this hour, calm beats speed."],
+      ["night", "{name}, you did your part today. The rest can wait until tomorrow."],
+      ["night", "{name}, one last question and then you close it. It won't fly away, promise."],
+      ["night", "It's late, {name}. You can still do one question — or just look at the reference and breathe."],
+      ["night", "{name}, at this hour ideas are sometimes clearer. Sometimes. Not always. Test it."],
+      ["night", "Good night, {name}. Tomorrow the loops will still be here, and so will you."],
+      ["night", "{name}, if you're here, it matters to you. But tomorrow matters too."],
+      ["night", "It's late, {name}. One last trace, then you decide."],
+      ["night", "{name}, night brings counsel, they say. It also brings traces. Use it well."],
+      ["night", "Good night, {name}. You're allowed to stop without understanding everything. It'll come."],
+      ["night", "{name}, at this hour the best move might be to note your question and pick it up tomorrow."],
       ["any", "Welcome, {name}. Nothing to prove here — just questions, hints, and permission to get it wrong."],
       ["any", "Good to see you, {name}. Start wherever you like, even with the easiest one."],
       ["any", "{name}, remember: one mistake understood is worth ten exercises copied."],
@@ -410,7 +495,22 @@
       ["any", "{name}, you can close this site whenever you want. It'll wait. That's the point."],
       ["any", "{name}, you don't have to be the best. You just have to keep going."],
       ["any", "Hey {name}. One right answer today beats ten pages read without remembering a thing."],
-      ["any", "{name}, this isn't a race. It's a course. Important difference."]
+      ["any", "{name}, this isn't a race. It's a course. Important difference."],
+      ["any", "{name}, you don't need to be good to start. You get good by starting."],
+      ["any", "Hey {name}. One question at a time. Always one at a time."],
+      ["any", "{name}, if you understand a mistake, it won't come back the same way."],
+      ["any", "Welcome, {name}. Here you can be wrong with no consequences. That's the point."],
+      ["any", "{name}, algorithms are just recipes. You already know how to follow a recipe."],
+      ["any", "Hey {name}. Your pace is the right pace."],
+      ["any", "{name}, tired? Take an easy question. Energised? Take a hard one."],
+      ["any", "Welcome, {name}. The goal isn't to finish the site. It's to understand a little more than yesterday."],
+      ["any", "{name}, you've already done the hardest part: opening the page."],
+      ["any", "Hey {name}. A missed trace is a learned trace."],
+      ["any", "{name}, don't compare your first time to someone else's third time."],
+      ["any", "Welcome, {name}. Hints are there to be used. No guilt."],
+      ["any", "{name}, the course doesn't ask you to be perfect. It asks you to keep going."],
+      ["any", "Hey {name}. If a prompt makes you smile, that's a good sign. It means you're not scared of it anymore."],
+      ["any", "{name}, every session is a small win — even the one where you only do one question."]
     ]
   };
 
@@ -441,14 +541,51 @@
     return "night";
   }
 
+  var bags = { fr: [], en: [] };
+  var lastNote = { fr: null, en: null };
+
+  function shuffled(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* Draw without replacement; the bag refills only once every note has been used. */
+  function drawNote(preferredPart) {
+    var lang = current;
+    var bag = bags[lang];
+    if (!bag || !bag.length) {
+      bag = shuffled(NOTES[lang] || NOTES.fr);
+      if (bag.length > 1 && lastNote[lang] && bag[bag.length - 1][1] === lastNote[lang]) {
+        var swap = bag[bag.length - 1];
+        bag[bag.length - 1] = bag[0];
+        bag[0] = swap;
+      }
+      bags[lang] = bag;
+    }
+    var picked = null;
+    if (preferredPart) {
+      for (var i = bag.length - 1; i >= 0; i--) {
+        if (bag[i][0] === preferredPart) {
+          picked = bag.splice(i, 1)[0];
+          break;
+        }
+      }
+    }
+    if (!picked) picked = bag.pop();
+    lastNote[lang] = picked[1];
+    return interpolate(picked[1], { name: NAME });
+  }
+
   function greeting() {
-    var part = daypart();
-    var pool = NOTES[current] || NOTES.fr;
-    var preferred = pool.filter(function (n) { return n[0] === part; });
-    var any = pool.filter(function (n) { return n[0] === "any"; });
-    var list = Math.random() < 0.65 && preferred.length ? preferred : preferred.concat(any);
-    var pick = list[Math.floor(Math.random() * list.length)];
-    return interpolate(pick[1], { name: NAME });
+    return drawNote(daypart());
+  }
+
+  function nextNote() {
+    return drawNote(null);
   }
 
   function applyStatic() {
@@ -502,6 +639,7 @@
     set: set,
     t: t,
     greeting: greeting,
+    nextNote: nextNote,
     daypart: daypart,
     applyStatic: applyStatic
   };
