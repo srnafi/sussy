@@ -121,7 +121,7 @@
 
     var name = I18N.NAME;
     el.querySelector(".note-toast-label").textContent = T("note.label", { name: name });
-    el.querySelector(".note-toast-text").textContent = I18N.nextNote();
+    el.querySelector(".note-toast-text").textContent = I18N.nextNote(I18N.daypart());
     el.classList.add("show");
 
     if (noteHideTimer) clearTimeout(noteHideTimer);

@@ -584,8 +584,8 @@
     return drawNote(daypart());
   }
 
-  function nextNote() {
-    return drawNote(null);
+  function nextNote(preferredPart) {
+    return drawNote(preferredPart || null);
   }
 
   function applyStatic() {
