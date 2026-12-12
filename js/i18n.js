@@ -584,10 +584,6 @@
     return drawNote(daypart());
   }
 
-  function nextNote(preferredPart) {
-    return drawNote(preferredPart || null);
-  }
-
   function applyStatic() {
     document.documentElement.setAttribute("lang", current);
     document.documentElement.setAttribute("data-lang", current);
@@ -639,7 +635,6 @@
     set: set,
     t: t,
     greeting: greeting,
-    nextNote: nextNote,
     daypart: daypart,
     applyStatic: applyStatic
   };
