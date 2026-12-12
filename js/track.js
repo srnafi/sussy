@@ -1,14 +1,14 @@
 /* Track selection: Algo (the full course) or C (the C lab). */
 (function () {
   var KEY = "algo-prog-track-v1";
-  var META = { algo: true, c: true };
+  var META = { algo: true, c: true, python: true };
 
   function text(key) {
     return window.I18N ? I18N.t(key) : key;
   }
 
   function meta(id) {
-    var key = id === "c" ? "c" : "algo";
+    var key = id === "c" || id === "python" ? id : "algo";
     return {
       id: key,
       label: text("track." + key + ".label"),

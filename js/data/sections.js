@@ -181,6 +181,62 @@
         "<code>char days[7] = {'L','M','M','J','V','S','D'};</code> — a character array, printed with <code>%c</code>.",
         "A 2D array <code>int M[3][4]</code> has 12 cells; traversal needs two nested loops, row first."
       ]
+    },
+    {
+      id: "python-basics",
+      num: "P1",
+      title: "Python basics",
+      short: "From algorithm to script",
+      desc: "How Python runs, what a variable is, the standard types, and the first print/input programs.",
+      keyIdeas: [
+        "An <strong>algorithm</strong> is an ordered sequence of instructions; a <strong>program</strong> is that solution written in a language the machine can execute.",
+        "Python is interpreted: source → <strong>bytecode</strong> → Python virtual machine. No <code>.exe</code> is produced.",
+        "A variable is a name bound to an object. Assignment creates it, and its type follows the value — Python is dynamically typed.",
+        "Names use letters, digits and underscores, never start with a digit, are case-sensitive, and cannot be keywords.",
+        "<code>input()</code> always returns a string; cast with <code>int()</code> or <code>float()</code> before computing. f-strings interpolate values into text."
+      ]
+    },
+    {
+      id: "python-operators",
+      num: "P2",
+      title: "Operators, conditions, loops",
+      short: "Expressions and control",
+      desc: "Arithmetic, comparison and logic, string handling, if/elif/else, and the for/while loops from the second chapter 1 deck.",
+      keyIdeas: [
+        "<code>/</code> is true division, <code>//</code> floor division, <code>%</code> remainder, <code>**</code> power. <code>7 / 2</code> is 3.5; <code>7 // 2</code> is 3.",
+        "Comparison and logic return booleans: <code>and</code> and <code>or</code> combine conditions, <code>not</code> negates one.",
+        "Strings are immutable sequences: <code>+</code> concatenates, <code>*</code> repeats, <code>[i]</code> and slices <code>[a:b:p]</code> read parts, methods return new strings.",
+        "<code>if</code>/<code>elif</code>/<code>else</code> tests branches in order and runs the first true one; indentation defines the block.",
+        "<code>for</code> walks a known sequence (<code>range</code>), <code>while</code> repeats while a condition holds; <code>break</code> exits, <code>continue</code> skips to the next turn."
+      ]
+    },
+    {
+      id: "python-collections",
+      num: "P3",
+      title: "Lists, tuples, dictionaries, sets",
+      short: "The four collections",
+      desc: "Chapter 2's data structures: indexing and slicing, list methods and aliasing, immutable tuples, key/value dictionaries, and sets.",
+      keyIdeas: [
+        "A list is ordered and mutable: <code>L[i]</code>, negative indices, slices, <code>append</code>, <code>insert</code>, <code>remove</code>, <code>pop</code>, <code>sort</code>.",
+        "<code>M = L</code> copies the reference, not the list; <code>M = L[:]</code> or <code>L.copy()</code> makes an independent copy.",
+        "A tuple is ordered and immutable; it supports indexing, slicing, unpacking, concatenation and repetition.",
+        "A dictionary maps unique keys to values: access, add, update, <code>pop</code>, <code>keys()</code>, <code>values()</code>, <code>items()</code>.",
+        "A set stores unique unordered elements; <code>|</code>, <code>&amp;</code>, <code>-</code>, <code>^</code> give union, intersection, difference and symmetric difference."
+      ]
+    },
+    {
+      id: "python-functions",
+      num: "P4",
+      title: "Functions",
+      short: "def, arguments, return",
+      desc: "Chapter 3: defining and calling functions, multiple returns, defaults and named arguments, *args/**kwargs, scope, callbacks and recursion.",
+      keyIdeas: [
+        "<code>def name(params):</code> defines a function; <code>return</code> sends a value back, and a function without return gives <code>None</code>.",
+        "A function can return several values as a tuple; the caller can unpack them: <code>q, r = division(a, b)</code>.",
+        "Defaults fill omitted arguments; named arguments can be passed out of order; <code>*args</code> packs positionals and <code>**kwargs</code> packs keywords.",
+        "Arguments are passed by value: rebinding an immutable parameter inside the function does not change the caller's variable.",
+        "Functions are objects: pass one as a callback, store it in a dict, return one. <code>global</code> exposes a module-level name; recursion calls the function itself."
+      ]
     }
   ];
 
@@ -198,7 +254,11 @@
     bonus: ["algo"],
     "c-control": ["c"],
     "c-loops": ["c"],
-    "c-arrays": ["c"]
+    "c-arrays": ["c"],
+    "python-basics": ["python"],
+    "python-operators": ["python"],
+    "python-collections": ["python"],
+    "python-functions": ["python"]
   };
 
   window.SECTIONS.forEach(function (s) {

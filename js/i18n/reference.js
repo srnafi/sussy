@@ -35,6 +35,10 @@
   var C_CONDITIONS = "if (n % 2 == 0) {\n    printf(\"even\\n\");\n} else {\n    printf(\"odd\\n\");\n}\n\nswitch (day) {\ncase 1: printf(\"Monday\\n\"); break;\ncase 2: printf(\"Tuesday\\n\"); break;\ndefault: printf(\"invalid\\n\"); break;\n}";
   var C_LOOPS = "for (i = 1; i <= n; i++) {\n    sum += i;\n}\n\nwhile (n > 0) {\n    n /= 10;\n}\n\ndo {\n    scanf(\"%d\", &n);\n} while (n < 0 || n > 20);";
 
+  var PY_SKELETON = "nom = input(\"Nom : \")\nage = int(input(\"Âge : \"))\nnote = float(input(\"Note : \"))\n\nprint(f\"{nom}, {age} ans, note {note}\")";
+  var PY_CONTROL = "if note >= 10:\n    print(\"validé\")\nelif note >= 5:\n    print(\"rattrapage\")\nelse:\n    print(\"non validé\")\n\nfor i in range(1, n + 1):\n    total += i\n\ni = 0\nwhile i < 5:\n    print(i)\n    i += 1";
+  var PY_FUNCTIONS = "def division(a, b):\n    return a // b, a % b\n\nq, r = division(17, 5)\n\ndef somme(x, *autres):\n    for elt in autres:\n        x += elt\n    return x\n\ndef dire_bonjour(**kwargs):\n    for key, value in kwargs.items():\n        print(key, value)";
+
   function algoHead(lang) {
     if (lang === "fr") {
       return '<div class="page-head"><div class="kicker">Mémo</div><h1>L\'étagère d\'une page.</h1>' +
@@ -51,6 +55,15 @@
     }
     return '<div class="page-head"><div class="kicker">Reference · C track</div><h1>The C shelf.</h1>' +
       '<p class="lede">Syntax, formats and templates used across the C exercises. Keep it open while you write a program.</p></div>';
+  }
+
+  function pythonHead(lang) {
+    if (lang === "fr") {
+      return '<div class="page-head"><div class="kicker">Mémo · parcours Python</div><h1>L\'étagère Python.</h1>' +
+        '<p class="lede">Types, opérateurs, méthodes et modèles utilisés dans les exercices Python. Garde-la ouverte pendant que tu écris un script.</p></div>';
+    }
+    return '<div class="page-head"><div class="kicker">Reference · Python track</div><h1>The Python shelf.</h1>' +
+      '<p class="lede">Types, operators, methods and templates used across the Python exercises. Keep it open while you write a script.</p></div>';
   }
 
   function algoHtml(lang) {
@@ -251,9 +264,139 @@
     return cHead(lang) + '<div class="reference">' + blocks.join("") + "</div>";
   }
 
+  function pythonHtml(lang) {
+    var fr = lang === "fr";
+    var blocks = [];
+
+    blocks.push(refBlock(
+      fr ? "Un script Python, de haut en bas" : "A Python script, top to bottom",
+      fr ? "Le squelette dont partent les exercices : lire, convertir, calculer, afficher." : "The skeleton every exercise starts from: read, convert, compute, print.",
+      codeBlock(PY_SKELETON, "python")
+    ));
+
+    blocks.push(refBlock(
+      fr ? "Types standards" : "Standard types",
+      fr ? "Le type suit la valeur : aucune déclaration préalable n'est nécessaire." : "The type follows the value: no prior declaration is needed.",
+      table(
+        fr ? ["Type", "Exemple", "Remarque"] : ["Type", "Example", "Note"],
+        [
+          row("int", "42", fr ? "entier, précision arbitraire" : "whole number, arbitrary precision", [0, 1]),
+          row("float", "3.14", fr ? "nombre à virgule flottante" : "floating-point number", [0, 1]),
+          row("str", "\"bonjour\"", fr ? "chaîne immuable" : "immutable string", [0, 1]),
+          row("bool", "True", fr ? "résultat des comparaisons" : "result of comparisons", [0, 1]),
+          row("list", "[1, 2, 3]", fr ? "ordonnée, modifiable" : "ordered, mutable", [0, 1]),
+          row("tuple", "(1, 2, 3)", fr ? "ordonné, immuable" : "ordered, immutable", [0, 1]),
+          row("dict", "{\"a\": 1}", fr ? "clés uniques → valeurs" : "unique keys → values", [0, 1]),
+          row("set", "{1, 2, 3}", fr ? "non ordonné, éléments uniques" : "unordered, unique elements", [0, 1])
+        ]
+      )
+    ));
+
+    blocks.push(refBlock(
+      fr ? "Opérateurs" : "Operators",
+      fr ? "Priorité décroissante. En cas de doute, ajoute des parenthèses." : "Highest precedence first. When in doubt, add parentheses.",
+      table(
+        fr ? ["Opérateur", "Rôle", "Exemple"] : ["Operator", "Meaning", "Example"],
+        [
+          row("+ − * /", fr ? "arithmétique ; <code>/</code> renvoie un float" : "arithmetic; <code>/</code> returns a float", "7 / 2 = 3.5", [0, 2]),
+          row("//", fr ? "division entière (plancher)" : "floor division", "7 // 2 = 3", [0, 2]),
+          row("%", fr ? "reste" : "remainder", "7 % 2 = 1", [0, 2]),
+          row("**", fr ? "puissance" : "power", "2 ** 5 = 32", [0, 2]),
+          row("= += -= *= /=", fr ? "affectation et affectations augmentées" : "assignment and augmented assignment", "x += 3", [0, 2]),
+          row("== != &lt; &gt; &lt;= &gt;=", fr ? "comparaisons, renvoient un booléen" : "comparisons, return a boolean", "10 > 5 → True", [0, 2]),
+          row("and or not", fr ? "logique booléenne" : "boolean logic", "True and False → False", [0, 2]),
+          row("in / not in", fr ? "appartenance" : "membership", "2 in [1, 2, 3]", [0, 2])
+        ]
+      )
+    ));
+
+    blocks.push(refBlock(
+      fr ? "Chaînes et tranches" : "Strings and slices",
+      fr ? "Les chaînes sont immuables ; les méthodes renvoient une nouvelle chaîne." : "Strings are immutable; methods return a new string.",
+      table(
+        fr ? ["Opération", "Résultat", "Exemple"] : ["Operation", "Result", "Example"],
+        [
+          row("s[i]", fr ? "caractère à l'indice i (0 … len−1)" : "character at index i (0 … len−1)", "\"python\"[2] → t", [0, 2]),
+          row("s[-1]", fr ? "dernier caractère" : "last character", "\"python\"[-1] → n", [0, 2]),
+          row("s[a:b]", fr ? "tranche, b exclu" : "slice, b excluded", "\"python\"[1:4] → yth", [0, 2]),
+          row("s[a:b:p]", fr ? "tranche avec un pas" : "slice with a step", "s[::-1] → inverse", [0, 2]),
+          row("len(s)", fr ? "nombre de caractères" : "number of characters", "len(\"python\") → 6", [0, 2]),
+          row("s.upper() / s.lower()", fr ? "majuscules / minuscules" : "upper / lower case", "s.upper()", [0, 2]),
+          row("s.strip()", fr ? "retire les espaces aux extrémités" : "trim spaces at both ends", "\"  hi  \".strip()", [0, 2]),
+          row("s.split(sep)", fr ? "découpe en liste" : "splits into a list", "\"a,b\".split(\",\")", [0, 2]),
+          row("s.find(x) / s.index(x)", fr ? "indice, ou −1 / erreur si absent" : "index, or −1 / error when absent", "s.find(\"th\")", [0, 2])
+        ]
+      )
+    ));
+
+    blocks.push(refBlock(
+      fr ? "Conditions et boucles" : "Conditions and loops",
+      fr ? "L'indentation définit les blocs ; les deux-points ouvrent le bloc." : "Indentation defines the blocks; the colon opens the block.",
+      codeBlock(PY_CONTROL, "python")
+    ));
+
+    blocks.push(refBlock(
+      fr ? "Les quatre collections" : "The four collections",
+      fr ? "Syntaxe, mutabilité et mode d'accès principal." : "Syntax, mutability and main access mode.",
+      table(
+        fr ? ["Syntaxe", "Mutabilité", "Accès / ordre"] : ["Syntax", "Mutability", "Access / order"],
+        [
+          row("[ ]", fr ? "modifiable" : "mutable", fr ? "par indice ; ordre conservé" : "by index; order kept", [0]),
+          row("( )", fr ? "immuable" : "immutable", fr ? "par indice ; ordre conservé" : "by index; order kept", [0]),
+          row("{clé: valeur}", fr ? "modifiable" : "mutable", fr ? "par clé ; ordre d'insertion" : "by key; insertion order", [0]),
+          row("{ }", fr ? "modifiable" : "mutable", fr ? "test d'appartenance ; ordre non garanti" : "membership test; order not guaranteed", [0])
+        ]
+      )
+    ));
+
+    blocks.push(refBlock(
+      fr ? "Méthodes des collections" : "Collection methods",
+      fr ? "Les opérations que les exercices utilisent le plus." : "The operations the exercises use most.",
+      table(
+        fr ? ["Méthode", "Effet", "Collection"] : ["Method", "Effect", "Collection"],
+        [
+          row("L.append(x) / L.insert(i, x)", fr ? "ajoute à la fin / à l'indice i" : "adds at the end / at index i", "list", [0, 2]),
+          row("L.remove(x) / L.pop(i)", fr ? "supprime par valeur / par indice" : "removes by value / by index", "list", [0, 2]),
+          row("L.sort(reverse=True)", fr ? "trie, éventuellement décroissant" : "sorts, optionally descending", "list", [0, 2]),
+          row("L[:] / L.copy()", fr ? "copie indépendante" : "independent copy", "list", [0, 2]),
+          row("D.keys() / D.values()", fr ? "clés / valeurs" : "keys / values", "dict", [0, 2]),
+          row("D.items() / D.pop(k)", fr ? "paires / retire une clé" : "pairs / removes a key", "dict", [0, 2]),
+          row("S.add(x) / S.remove(x)", fr ? "ajoute / retire un élément" : "adds / removes one element", "set", [0, 2]),
+          row("S | T / S &amp; T / S - T", fr ? "union / intersection / différence" : "union / intersection / difference", "set", [0, 2])
+        ]
+      )
+    ));
+
+    blocks.push(refBlock(
+      fr ? "Fonctions" : "Functions",
+      fr ? "<code>def</code> définit, <code>return</code> renvoie ; une fonction sans return donne <code>None</code>." : "<code>def</code> defines, <code>return</code> sends back; a function without return gives <code>None</code>.",
+      codeBlock(PY_FUNCTIONS, "python")
+    ));
+
+    blocks.push(refBlock(
+      fr ? "Arguments et portée" : "Arguments and scope",
+      fr ? "Les règles qui reviennent dans les exercices du chapitre 3." : "The rules that keep coming back in the chapter 3 exercises.",
+      table(
+        fr ? ["Forme", "Règle", "Exemple"] : ["Form", "Rule", "Example"],
+        [
+          row("def f(x, y=1)", fr ? "valeur par défaut si l'argument est omis" : "default value when the argument is omitted", "f(10)", [0, 2]),
+          row("f(c=5, b=3)", fr ? "arguments nommés, ordre libre" : "named arguments, any order", "f(b=3, c=5)", [0, 2]),
+          row("def f(x, *autres)", fr ? "positionnels restants dans un tuple" : "remaining positionals in a tuple", "f(1, 2, 3)", [0, 2]),
+          row("def f(**kwargs)", fr ? "nommés restants dans un dictionnaire" : "remaining named arguments in a dict", "f(a=1, b=2)", [0, 2]),
+          row("def f(*, a, b)", fr ? "a et b obligatoirement nommés" : "a and b must be named", "f(a=1, b=2)", [0, 2]),
+          row("global x", fr ? "écrit la variable du module" : "writes the module-level variable", "global x", [0, 2])
+        ]
+      )
+    ));
+
+    return pythonHead(lang) + '<div class="reference">' + blocks.join("") + "</div>";
+  }
+
   window.Reference = {
     html: function (track, lang) {
-      return track === "c" ? cHtml(lang) : algoHtml(lang);
+      if (track === "c") return cHtml(lang);
+      if (track === "python") return pythonHtml(lang);
+      return algoHtml(lang);
     }
   };
 })();

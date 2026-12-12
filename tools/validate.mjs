@@ -10,7 +10,8 @@ const files = [
   "sections.js", "foundations.js", "sequential.js", "c.js",
   "c-control.js", "c-loops.js", "c-arrays.js",
   "selective.js", "flowcharts.js", "loops.js", "arrays1d.js", "arrays2d.js",
-  "revision.js", "bonus.js"
+  "revision.js", "bonus.js",
+  "python-basics.js", "python-operators.js", "python-collections.js", "python-functions.js"
 ];
 
 const context = { window: {} };
@@ -30,7 +31,8 @@ const prompts = new Map();
 const EXPECTED = {
   foundations: 28, sequential: 28, c: 24, "c-control": 14, "c-loops": 16,
   "c-arrays": 14, selective: 32, flowcharts: 14, loops: 40, arrays1d: 28,
-  arrays2d: 18, revision: 14, bonus: 10
+  arrays2d: 18, revision: 14, bonus: 10,
+  "python-basics": 24, "python-operators": 30, "python-collections": 32, "python-functions": 27
 };
 const TYPES = new Set(["mcq", "short", "written", "code"]);
 
@@ -40,7 +42,7 @@ function text(value) {
   return String(value == null ? "" : value).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-if (sections.length !== 13) fail(`expected 13 sections, found ${sections.length}`);
+if (sections.length !== 17) fail(`expected 17 sections, found ${sections.length}`);
 const sectionIds = new Set();
 for (const section of sections) {
   if (!section.id || sectionIds.has(section.id)) fail(`bad or duplicate section id: ${section.id}`);

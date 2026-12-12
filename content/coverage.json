@@ -100,5 +100,28 @@
   {"section": "c-arrays", "source": "C4 · traversal", "ids": ["ca-04", "ca-05", "ca-06", "ca-09"]},
   {"section": "c-arrays", "source": "C4 · search and frequency", "ids": ["ca-07", "ca-08"]},
   {"section": "c-arrays", "source": "C4 · characters and matrices", "ids": ["ca-10", "ca-12"]},
-  {"section": "c-arrays", "source": "C4 · trace", "ids": ["ca-13"]}
+  {"section": "c-arrays", "source": "C4 · trace", "ids": ["ca-13"]},
+
+  {"section": "python-basics", "source": "P1 · algorithm, compilation, interpretation", "ids": ["pb-01", "pb-02", "pb-03", "pb-04", "pb-05", "pb-06"]},
+  {"section": "python-basics", "source": "P1 · variables, naming, types", "ids": ["pb-07", "pb-08", "pb-09", "pb-10", "pb-11", "pb-12", "pb-13", "pb-14", "pb-18", "pb-23"]},
+  {"section": "python-basics", "source": "P1 · print, input, casting", "ids": ["pb-15", "pb-16", "pb-17", "pb-19", "pb-20", "pb-21"]},
+  {"section": "python-basics", "source": "P1 · trace and review", "ids": ["pb-22", "pb-24"]},
+
+  {"section": "python-operators", "source": "P2 · arithmetic and assignment", "ids": ["po-01", "po-02", "po-03", "po-04", "po-05", "po-06", "po-07", "po-13"]},
+  {"section": "python-operators", "source": "P2 · comparison and logic", "ids": ["po-08", "po-09", "po-10", "po-11", "po-12"]},
+  {"section": "python-operators", "source": "P2 · strings and slices", "ids": ["po-14", "po-15", "po-16", "po-17", "po-18", "po-19", "po-20", "po-21", "po-22"]},
+  {"section": "python-operators", "source": "P2 · conditions and loops", "ids": ["po-23", "po-24", "po-25", "po-26", "po-27", "po-28", "po-29", "po-30"]},
+
+  {"section": "python-collections", "source": "P3 · lists, indexing and methods", "ids": ["pc-01", "pc-02", "pc-03", "pc-04", "pc-05", "pc-06", "pc-07", "pc-08", "pc-09", "pc-10", "pc-11", "pc-12", "pc-13", "pc-14", "pc-15", "pc-16"]},
+  {"section": "python-collections", "source": "P3 · tuples", "ids": ["pc-17", "pc-18", "pc-19", "pc-20"]},
+  {"section": "python-collections", "source": "P3 · dictionaries", "ids": ["pc-21", "pc-22", "pc-23", "pc-24", "pc-25"]},
+  {"section": "python-collections", "source": "P3 · sets", "ids": ["pc-26", "pc-27", "pc-28", "pc-29", "pc-30"]},
+  {"section": "python-collections", "source": "P3 · practice and synthesis", "ids": ["pc-31", "pc-32"]},
+
+  {"section": "python-functions", "source": "P4 · definition, call, return", "ids": ["pf-01", "pf-02", "pf-03", "pf-04", "pf-05", "pf-06"]},
+  {"section": "python-functions", "source": "P4 · multiple returns and defaults", "ids": ["pf-07", "pf-08", "pf-09", "pf-10"]},
+  {"section": "python-functions", "source": "P4 · *args, **kwargs and named arguments", "ids": ["pf-11", "pf-12", "pf-13", "pf-14", "pf-15", "pf-16"]},
+  {"section": "python-functions", "source": "P4 · passing, scope and recursion", "ids": ["pf-17", "pf-18", "pf-22", "pf-23", "pf-24", "pf-27"]},
+  {"section": "python-functions", "source": "P4 · callbacks and function objects", "ids": ["pf-19", "pf-20", "pf-21"]},
+  {"section": "python-functions", "source": "P4 · function programs", "ids": ["pf-25", "pf-26"]}
 ]

@@ -154,5 +154,53 @@ window.SECTIONS_FR = {
       "<code>char jours[7] = {'L','M','M','J','V','S','D'};</code> — un tableau de caractères, affiché avec <code>%c</code>.",
       "Un tableau 2D <code>int M[3][4]</code> a 12 cases ; le parcours exige deux boucles imbriquées, ligne d'abord."
     ]
+  },
+  "python-basics": {
+    title: "Bases de Python",
+    short: "De l'algorithme au script",
+    desc: "Comment Python s'exécute, ce qu'est une variable, les types standards et les premiers programmes avec print/input.",
+    keyIdeas: [
+      "Un <strong>algorithme</strong> est une suite ordonnée d'instructions ; un <strong>programme</strong> est cette solution écrite dans un langage que la machine peut exécuter.",
+      "Python est interprété : source → <strong>bytecode</strong> → machine virtuelle Python. Aucun <code>.exe</code> n'est produit.",
+      "Une variable est un nom lié à un objet. L'affectation la crée, et son type suit la valeur — Python est à typage dynamique.",
+      "Les noms utilisent lettres, chiffres et tirets bas, ne commencent pas par un chiffre, respectent la casse et évitent les mots réservés.",
+      "<code>input()</code> renvoie toujours une chaîne ; convertis avec <code>int()</code> ou <code>float()</code> avant de calculer. Les f-strings insèrent les valeurs dans le texte."
+    ]
+  },
+  "python-operators": {
+    title: "Opérateurs, conditions, boucles",
+    short: "Expressions et contrôle",
+    desc: "Arithmétique, comparaison et logique, manipulation des chaînes, if/elif/else et les boucles for/while du second diaporama du chapitre 1.",
+    keyIdeas: [
+      "<code>/</code> est la division vraie, <code>//</code> la division entière, <code>%</code> le reste, <code>**</code> la puissance. <code>7 / 2</code> vaut 3,5 ; <code>7 // 2</code> vaut 3.",
+      "Les comparaisons et la logique renvoient des booléens : <code>and</code> et <code>or</code> combinent des conditions, <code>not</code> en inverse une.",
+      "Les chaînes sont des séquences immuables : <code>+</code> concatène, <code>*</code> répète, <code>[i]</code> et les tranches <code>[a:b:p]</code> lisent des parties, les méthodes renvoient de nouvelles chaînes.",
+      "<code>if</code>/<code>elif</code>/<code>else</code> teste les branches dans l'ordre et exécute la première vraie ; l'indentation définit le bloc.",
+      "<code>for</code> parcourt une séquence connue (<code>range</code>), <code>while</code> répète tant qu'une condition tient ; <code>break</code> sort, <code>continue</code> saute au tour suivant."
+    ]
+  },
+  "python-collections": {
+    title: "Listes, tuples, dictionnaires, ensembles",
+    short: "Les quatre collections",
+    desc: "Les structures de données du chapitre 2 : indexation et tranches, méthodes des listes et alias, tuples immuables, dictionnaires clé/valeur et ensembles.",
+    keyIdeas: [
+      "Une liste est ordonnée et modifiable : <code>L[i]</code>, indices négatifs, tranches, <code>append</code>, <code>insert</code>, <code>remove</code>, <code>pop</code>, <code>sort</code>.",
+      "<code>M = L</code> copie la référence, pas la liste ; <code>M = L[:]</code> ou <code>L.copy()</code> crée une copie indépendante.",
+      "Un tuple est ordonné et immuable ; il accepte l'indexation, les tranches, le déballage, la concaténation et la répétition.",
+      "Un dictionnaire associe des clés uniques à des valeurs : accès, ajout, mise à jour, <code>pop</code>, <code>keys()</code>, <code>values()</code>, <code>items()</code>.",
+      "Un ensemble stocke des éléments uniques non ordonnés ; <code>|</code>, <code>&amp;</code>, <code>-</code>, <code>^</code> donnent union, intersection, différence et différence symétrique."
+    ]
+  },
+  "python-functions": {
+    title: "Fonctions",
+    short: "def, arguments, return",
+    desc: "Chapitre 3 : définir et appeler des fonctions, retours multiples, valeurs par défaut et arguments nommés, *args/**kwargs, portée, callbacks et récursion.",
+    keyIdeas: [
+      "<code>def nom(paramètres):</code> définit une fonction ; <code>return</code> renvoie une valeur, et une fonction sans return donne <code>None</code>.",
+      "Une fonction peut renvoyer plusieurs valeurs sous forme de tuple ; l'appelant peut les déballer : <code>q, r = division(a, b)</code>.",
+      "Les valeurs par défaut remplissent les arguments omis ; les arguments nommés peuvent être passés dans le désordre ; <code>*args</code> regroupe les positionnels et <code>**kwargs</code> les nommés.",
+      "Les arguments sont passés par valeur : relier un paramètre immuable à une autre valeur dans la fonction ne change pas la variable de l'appelant.",
+      "Les fonctions sont des objets : on peut en passer une en callback, la stocker dans un dictionnaire, en renvoyer une. <code>global</code> expose un nom du module ; la récursion appelle la fonction elle-même."
+    ]
   }
 };

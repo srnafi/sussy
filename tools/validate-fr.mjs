@@ -12,12 +12,14 @@ const enFiles = [
   "sections.js", "foundations.js", "sequential.js", "c.js",
   "c-control.js", "c-loops.js", "c-arrays.js",
   "selective.js", "flowcharts.js", "loops.js", "arrays1d.js", "arrays2d.js",
-  "revision.js", "bonus.js"
+  "revision.js", "bonus.js",
+  "python-basics.js", "python-operators.js", "python-collections.js", "python-functions.js"
 ];
 const frFiles = [
   "topics.js", "sections.js", "foundations.js", "sequential.js", "c.js",
   "c-control.js", "c-loops.js", "c-arrays.js", "selective.js", "flowcharts.js",
-  "loops.js", "arrays1d.js", "arrays2d.js", "revision.js", "bonus.js"
+  "loops.js", "arrays1d.js", "arrays2d.js", "revision.js", "bonus.js",
+  "python-basics.js", "python-operators.js", "python-collections.js", "python-functions.js"
 ];
 
 const context = { window: {} };

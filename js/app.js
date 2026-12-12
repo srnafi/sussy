@@ -132,9 +132,9 @@
       resume = '<p class="resume-line">' + T("home.lastSession") + ' <a href="#/section/' + lastSection.id + '">' + esc(lastSection.title) + '</a> · ' + esc(modeLabel(last.mode)) + '</p>';
     }
 
-    var heroLede = T(trackId === "c" ? "home.lede.c" : "home.lede.algo", { total: overall.total });
+    var heroLede = T("home.lede." + trackId, { total: overall.total });
 
-    var heroActions = '<a class="btn primary" href="#/practice/mixed/exam">' + esc(T(trackId === "c" ? "home.startSet.c" : "home.startSet.algo")) + '</a>';
+    var heroActions = '<a class="btn primary" href="#/practice/mixed/exam">' + esc(T("home.startSet." + trackId)) + '</a>';
     if (trackId === "algo" && overall.missed) {
       heroActions += '<a class="btn" href="#/review">' + esc(T(overall.missed === 1 ? "home.reviewMissed1" : "home.reviewMissedN", { n: overall.missed })) + '</a>';
     }
@@ -235,6 +235,13 @@
 
   function startPractice(sectionId, mode) {
     lastSummary = null;
+    if (sectionId !== "mixed" && window.Track) {
+      var target = Engine.sectionById(sectionId);
+      if (target) {
+        var targetTracks = Engine.tracksOf(target);
+        if (targetTracks.indexOf(activeTrack()) === -1) Track.set(targetTracks[0], true);
+      }
+    }
     var queue = Engine.buildQueue(sectionId, mode, activeTrack());
     if (!queue.length) {
       renderEmptySession(sectionId, mode);
