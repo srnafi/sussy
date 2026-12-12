@@ -2,6 +2,39 @@
 (function () {
   var index = null;
 
+  function lang() {
+    return window.I18N ? window.I18N.get() : "fr";
+  }
+
+  function merge(base, extra) {
+    var out = {};
+    var k;
+    for (k in base) out[k] = base[k];
+    for (k in extra) out[k] = extra[k];
+    return out;
+  }
+
+  function sectionView(section) {
+    if (!section) return section;
+    if (lang() === "fr" && window.SECTIONS_FR && window.SECTIONS_FR[section.id]) {
+      return merge(section, window.SECTIONS_FR[section.id]);
+    }
+    return section;
+  }
+
+  function exerciseView(ex) {
+    if (!ex) return ex;
+    if (lang() === "fr" && window.FR_EXERCISES && window.FR_EXERCISES[ex.id]) {
+      return merge(ex, window.FR_EXERCISES[ex.id]);
+    }
+    return ex;
+  }
+
+  function topicLabel(topic) {
+    if (lang() === "fr" && window.TOPIC_FR && window.TOPIC_FR[topic]) return window.TOPIC_FR[topic];
+    return topic;
+  }
+
   function allSections() {
     return window.SECTIONS || [];
   }
@@ -18,7 +51,7 @@
   function sectionsFor(trackId) {
     return allSections().filter(function (s) {
       return tracksOf(s).indexOf(trackId) !== -1;
-    });
+    }).map(sectionView);
   }
 
   function allExercises(trackId) {
@@ -35,20 +68,20 @@
 
   function byId(id) {
     if (!index) buildIndex();
-    return index[id] || null;
+    return exerciseView(index[id] || null);
   }
 
   function sectionOf(ex) {
     if (!ex) return null;
     for (var i = 0; i < allSections().length; i++) {
-      if (allSections()[i].id === ex.section) return allSections()[i];
+      if (allSections()[i].id === ex.section) return sectionView(allSections()[i]);
     }
     return null;
   }
 
   function sectionById(id) {
     var list = allSections();
-    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return sectionView(list[i]);
     return null;
   }
 
@@ -76,6 +109,38 @@
     return isNaN(n) ? null : n;
   }
 
+  /* Small integers typed as words, in both languages. */
+  var NUMBER_WORDS = {
+    "zero": 0, "zéro": 0,
+    "un": 1, "une": 1, "one": 1,
+    "deux": 2, "two": 2,
+    "trois": 3, "three": 3,
+    "quatre": 4, "four": 4,
+    "cinq": 5, "five": 5,
+    "six": 6,
+    "sept": 7, "seven": 7,
+    "huit": 8, "eight": 8,
+    "neuf": 9, "nine": 9,
+    "dix": 10, "ten": 10,
+    "onze": 11, "eleven": 11,
+    "douze": 12, "twelve": 12,
+    "treize": 13, "thirteen": 13,
+    "quatorze": 14, "fourteen": 14,
+    "quinze": 15, "fifteen": 15,
+    "seize": 16, "sixteen": 16,
+    "dix-sept": 17, "seventeen": 17,
+    "dix-huit": 18, "eighteen": 18,
+    "dix-neuf": 19, "nineteen": 19,
+    "vingt": 20, "twenty": 20
+  };
+
+  function parseQuantity(value) {
+    var number = parseNumber(value);
+    if (number !== null) return number;
+    var key = normalize(value);
+    return Object.prototype.hasOwnProperty.call(NUMBER_WORDS, key) ? NUMBER_WORDS[key] : null;
+  }
+
   function numbersEqual(a, b) {
     var tolerance = Math.max(0.005, Math.abs(b) * 1e-6);
     return Math.abs(a - b) <= tolerance;
@@ -85,10 +150,10 @@
     var accepted = ex.accept || [];
     var given = normalize(input);
     var givenCompact = compact(input);
-    var givenNumber = parseNumber(input);
+    var givenNumber = parseQuantity(input);
     for (var i = 0; i < accepted.length; i++) {
       var candidate = accepted[i];
-      var wantNumber = parseNumber(candidate);
+      var wantNumber = parseQuantity(candidate);
       if (givenNumber !== null && wantNumber !== null && numbersEqual(givenNumber, wantNumber)) {
         return { correct: true, expected: candidate };
       }
@@ -157,6 +222,9 @@
     byId: byId,
     sectionOf: sectionOf,
     sectionById: sectionById,
+    sectionView: sectionView,
+    exerciseView: exerciseView,
+    topicLabel: topicLabel,
     normalize: normalize,
     checkShort: checkShort,
     checkMcq: checkMcq,

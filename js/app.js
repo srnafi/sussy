@@ -3,9 +3,20 @@
   var main = document.getElementById("main");
   var badge = document.getElementById("reviewBadge");
   var session = null;
+  var lastSummary = null;
+  var note = { lang: null, text: "" };
 
-  var TYPE_LABEL = { mcq: "Multiple choice", short: "Short answer", written: "Written answer", code: "Code" };
-  var MODE_LABEL = { all: "all exercises", unseen: "unseen only", missed: "missed only", random: "10 random", exam: "mixed exam" };
+  function T(key, vars) {
+    return window.I18N ? I18N.t(key, vars) : key;
+  }
+
+  function typeLabel(type) {
+    return T("type." + type);
+  }
+
+  function modeLabel(mode) {
+    return T("mode." + mode);
+  }
 
   function esc(value) {
     return String(value == null ? "" : value)
@@ -31,13 +42,13 @@
   }
 
   function dots(level) {
-    var out = '<span class="dots" aria-label="Level ' + level + ' of 3">';
+    var out = '<span class="dots" aria-label="' + esc(T("practice.level", { n: level })) + '">';
     for (var i = 1; i <= 3; i++) out += '<i class="' + (i <= level ? "on" : "") + '"></i>';
     return out + "</span>";
   }
 
   function typePill(type) {
-    return '<span class="pill ' + type + '">' + TYPE_LABEL[type] + "</span>";
+    return '<span class="pill ' + type + '">' + typeLabel(type) + "</span>";
   }
 
   function codeBlock(code, lang) {
@@ -59,11 +70,6 @@
     }
   }
 
-  function go(hash) {
-    if (location.hash === hash) route();
-    else location.hash = hash;
-  }
-
   function focusMain() {
     if (main) {
       main.focus({ preventScroll: true });
@@ -71,10 +77,30 @@
     }
   }
 
+  /* ------------------------------------------------------------ note */
+
+  function noteText() {
+    var lang = window.I18N ? I18N.get() : "fr";
+    if (note.lang !== lang || !note.text) {
+      note.lang = lang;
+      note.text = window.I18N ? I18N.greeting() : "";
+    }
+    return note.text;
+  }
+
+  function renderNote() {
+    var name = window.I18N ? I18N.NAME : "";
+    return '<aside class="note" role="note" aria-label="' + esc(T("note.aria", { name: name })) + '">' +
+      '<div class="note-label">' + esc(T("note.label", { name: name })) + '</div>' +
+      '<p class="note-text">' + esc(noteText()) + '</p>' +
+      '</aside>';
+  }
+
   /* ------------------------------------------------------------ home */
 
   function renderHome() {
     setActiveNav("home");
+    lastSummary = null;
     var trackId = activeTrack();
     var meta = Track.meta(trackId);
     var overall = Engine.overallStats(trackId);
@@ -93,8 +119,8 @@
             '<h2>' + esc(s.title) + '</h2>' +
             '<p class="sc-desc">' + esc(s.desc) + '</p>' +
             '<span class="sc-meta">' +
-              '<span>' + stats.total + ' exercises</span><span class="dot"></span>' +
-              '<span>' + stats.seen + ' seen</span>' +
+              '<span>' + stats.total + ' ' + T("home.card.exercises") + '</span><span class="dot"></span>' +
+              '<span>' + stats.seen + ' ' + T(stats.seen === 1 ? "home.card.seen1" : "home.card.seenN") + '</span>' +
               bar(percent) +
             '</span>' +
           '</span>' +
@@ -103,40 +129,39 @@
 
     var resume = "";
     if (last && lastSection) {
-      resume = '<p class="resume-line">Last session: <a href="#/section/' + lastSection.id + '">' + esc(lastSection.title) + '</a> · ' + esc(MODE_LABEL[last.mode] || last.mode) + '</p>';
+      resume = '<p class="resume-line">' + T("home.lastSession") + ' <a href="#/section/' + lastSection.id + '">' + esc(lastSection.title) + '</a> · ' + esc(modeLabel(last.mode)) + '</p>';
     }
 
-    var heroLede = trackId === "c"
-      ? overall.total + ' C exercises: program structure, types, printf/scanf, conditions, loops and arrays. Two hints and a step-by-step solution on every question.'
-      : overall.total + ' exercises across the whole course. Multiple choice, short answers, traces and written code — with two hints and a step-by-step solution on every question.';
+    var heroLede = T(trackId === "c" ? "home.lede.c" : "home.lede.algo", { total: overall.total });
 
-    var heroActions = '<a class="btn primary" href="#/practice/mixed/exam">Start a 20-question ' + (trackId === "c" ? 'C' : 'mixed') + ' set</a>';
+    var heroActions = '<a class="btn primary" href="#/practice/mixed/exam">' + esc(T(trackId === "c" ? "home.startSet.c" : "home.startSet.algo")) + '</a>';
     if (trackId === "algo" && overall.missed) {
-      heroActions += '<a class="btn" href="#/review">Review ' + overall.missed + ' missed</a>';
+      heroActions += '<a class="btn" href="#/review">' + esc(T(overall.missed === 1 ? "home.reviewMissed1" : "home.reviewMissedN", { n: overall.missed })) + '</a>';
     }
 
     main.innerHTML = '' +
+      renderNote() +
       '<section class="hero">' +
         '<div class="kicker">' + esc(meta.kicker) + '</div>' +
         '<h1>' + esc(meta.headline) + '</h1>' +
-        '<p class="hero-lede">' + heroLede + '</p>' +
+        '<p class="hero-lede">' + esc(heroLede) + '</p>' +
         '<div class="rule"></div>' +
         '<div class="hero-stats">' +
-          '<div class="stat"><b>' + overall.total + '</b><span>exercises</span></div>' +
-          '<div class="stat"><b>' + sections.length + '</b><span>sections</span></div>' +
-          '<div class="stat"><b>' + overall.seen + '</b><span>seen</span></div>' +
-          '<div class="stat"><b>' + pct(overall.seen, overall.total) + '%</b><span>covered</span></div>' +
+          '<div class="stat"><b>' + overall.total + '</b><span>' + T("home.stat.exercises") + '</span></div>' +
+          '<div class="stat"><b>' + sections.length + '</b><span>' + T("home.stat.sections") + '</span></div>' +
+          '<div class="stat"><b>' + overall.seen + '</b><span>' + T(overall.seen === 1 ? "home.stat.seen1" : "home.stat.seenN") + '</span></div>' +
+          '<div class="stat"><b>' + pct(overall.seen, overall.total) + '%</b><span>' + T("home.stat.covered") + '</span></div>' +
         '</div>' +
         '<div class="actions" style="margin-top:26px">' + heroActions + '</div>' +
         resume +
       '</section>' +
       (trackId === "c" ? renderCStart() : '') +
-      '<section class="key-ideas" aria-label="How it works">' +
-        '<h2>How it works</h2>' +
+      '<section class="key-ideas" aria-label="' + esc(T("home.howAria")) + '">' +
+        '<h2>' + T("home.how.title") + '</h2>' +
         '<ul>' +
-          '<li>Pick a section below, or start the mixed set. Every session is 10–20 questions and keeps its own score.</li>' +
-          '<li>Use <strong>Hint</strong> before answering; nothing is penalised. On a miss, the full method is shown and the question goes to Review.</li>' +
-          '<li>Written answers are self-marked against a short rubric — the model answer is always available.</li>' +
+          '<li>' + T("home.how.1") + '</li>' +
+          '<li>' + T("home.how.2") + '</li>' +
+          '<li>' + T("home.how.3") + '</li>' +
         '</ul>' +
       '</section>' +
       '<h2 class="grid-title">' + esc(meta.sectionsTitle) + '</h2>' +
@@ -146,14 +171,14 @@
   function renderCStart() {
     var code = "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    int sum;\n    float average;\n\n    printf(\"Three integers: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    sum = a + b + c;\n    average = (float)sum / 3;\n\n    printf(\"sum = %d\\n\", sum);\n    printf(\"average = %.2f\\n\", average);\n\n    return 0;\n}";
     return '' +
-      '<section class="start-here" aria-label="Worked example">' +
+      '<section class="start-here" aria-label="' + esc(T("cstart.aria")) + '">' +
         '<div class="start-copy">' +
-          '<div class="kicker">Start here</div>' +
-          '<h2>One worked example before the exercises.</h2>' +
-          '<p>Read three integers, add them, print the sum and the average. Notice the <code>&amp;</code> in <code>scanf</code>, the cast to <code>float</code>, and <code>%.2f</code>.</p>' +
+          '<div class="kicker">' + T("cstart.kicker") + '</div>' +
+          '<h2>' + T("cstart.title") + '</h2>' +
+          '<p>' + T("cstart.body") + '</p>' +
           '<div class="actions">' +
-            '<a class="btn primary" href="c/c-basics.c" download>Download c-basics.c</a>' +
-            '<a class="btn" href="#/section/c">Open C fundamentals</a>' +
+            '<a class="btn primary" href="c/c-basics.c" download>' + T("cstart.download") + '</a>' +
+            '<a class="btn" href="#/section/c">' + T("cstart.open") + '</a>' +
           '</div>' +
         '</div>' +
         codeBlock(code, "c") +
@@ -165,6 +190,7 @@
   function renderSection(sectionId) {
     var s = Engine.sectionById(sectionId);
     if (!s) { renderNotFound(); return; }
+    lastSummary = null;
     var tracks = Engine.tracksOf(s);
     if (tracks.indexOf(activeTrack()) === -1 && window.Track) {
       Track.set(tracks[0], true);
@@ -183,26 +209,32 @@
 
     main.innerHTML = '' +
       '<header class="section-head">' +
-        '<div class="kicker">Section ' + sectionNum(s) + ' · ' + esc(s.short) + '</div>' +
+        '<div class="kicker">' + esc(T("section.kicker", { num: sectionNum(s), short: s.short })) + '</div>' +
         '<h1>' + esc(s.title) + '</h1>' +
         '<p class="lede">' + esc(s.desc) + '</p>' +
         '<div class="rule"></div>' +
       '</header>' +
-      '<section class="key-ideas"><h2>Key ideas</h2><ul>' + ideas + '</ul></section>' +
+      '<section class="key-ideas"><h2>' + T("section.keyIdeas") + '</h2><ul>' + ideas + '</ul></section>' +
       '<div class="mode-row">' +
-        '<span class="mode-label">Practice</span>' +
-        '<a class="btn primary" href="#/practice/' + s.id + '/all">All ' + list.length + '</a>' +
-        '<a class="btn" href="#/practice/' + s.id + '/unseen"' + (unseen ? '' : ' aria-disabled="true"') + '>Unseen ' + unseen + '</a>' +
-        '<a class="btn" href="#/practice/' + s.id + '/missed"' + (missed ? '' : ' aria-disabled="true"') + '>Missed ' + missed + '</a>' +
-        '<a class="btn" href="#/practice/' + s.id + '/random">10 random</a>' +
+        '<span class="mode-label">' + T("section.practice") + '</span>' +
+        '<a class="btn primary" href="#/practice/' + s.id + '/all">' + esc(T("section.all", { n: list.length })) + '</a>' +
+        '<a class="btn" href="#/practice/' + s.id + '/unseen"' + (unseen ? '' : ' aria-disabled="true"') + '>' + esc(T("section.unseen", { n: unseen })) + '</a>' +
+        '<a class="btn" href="#/practice/' + s.id + '/missed"' + (missed ? '' : ' aria-disabled="true"') + '>' + esc(T("section.missed", { n: missed })) + '</a>' +
+        '<a class="btn" href="#/practice/' + s.id + '/random">' + T("section.random") + '</a>' +
       '</div>' +
-      '<p class="topic-line"><strong>Topics:</strong> ' + topics.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(" ") + '</p>' +
-      '<p class="topic-line"><strong>Mix:</strong> ' + counts.mcq + ' multiple choice · ' + counts.short + ' short answer · ' + (counts.written + counts.code) + ' written/code · ' + stats.seen + ' of ' + list.length + ' seen</p>';
+      '<p class="topic-line"><strong>' + T("section.topics") + '</strong> ' + topics.map(function (t) { return '<span class="tag">' + esc(Engine.topicLabel(t)) + '</span>'; }).join(" ") + '</p>' +
+      '<p class="topic-line">' + T("section.mix", {
+        mcq: counts.mcq,
+        shortLabel: T(counts.short === 1 ? "section.short1" : "section.shortN", { n: counts.short }),
+        writtenLabel: T(counts.written + counts.code === 1 ? "section.written1" : "section.writtenN", { n: counts.written + counts.code }),
+        seen: stats.seen, total: list.length
+      }) + '</p>';
   }
 
   /* -------------------------------------------------------- practice */
 
   function startPractice(sectionId, mode) {
+    lastSummary = null;
     var queue = Engine.buildQueue(sectionId, mode, activeTrack());
     if (!queue.length) {
       renderEmptySession(sectionId, mode);
@@ -227,14 +259,12 @@
 
   function renderEmptySession(sectionId, mode) {
     var s = Engine.sectionById(sectionId);
-    var title = s ? s.title : "This set";
-    var message = mode === "missed"
-      ? "Nothing is in the missed queue for this section yet. Answer a few questions first — any miss lands here."
-      : "There are no unseen questions left in this section. Try all questions, or review the ones you missed.";
+    var title = s ? s.title : T("practice.thisSet");
+    var message = mode === "missed" ? T("practice.empty.missed") : T("practice.empty.unseen");
     main.innerHTML = '' +
-      '<div class="page-head"><div class="kicker">Practice</div><h1>' + esc(title) + '</h1></div>' +
-      '<div class="empty"><h2>Nothing to practise here</h2><p>' + message + '</p>' +
-      '<a class="btn primary" href="#/section/' + (s ? s.id : "foundations") + '">Back to section</a></div>';
+      '<div class="page-head"><div class="kicker">' + T("practice.empty.kicker") + '</div><h1>' + esc(title) + '</h1></div>' +
+      '<div class="empty"><h2>' + T("practice.empty.title") + '</h2><p>' + message + '</p>' +
+      '<a class="btn primary" href="#/section/' + (s ? s.id : "foundations") + '">' + T("practice.empty.back") + '</a></div>';
   }
 
   function currentExercise() {
@@ -252,9 +282,9 @@
     main.innerHTML = '' +
       '<div class="practice">' +
         '<div class="session-bar">' +
-          '<span class="session-meta">Question ' + (session.index + 1) + ' of ' + total + '</span>' +
+          '<span class="session-meta">' + esc(T("practice.question", { i: session.index + 1, n: total })) + '</span>' +
           bar(percent) +
-          '<span class="session-meta">' + answeredCount + ' correct</span>' +
+          '<span class="session-meta">' + esc(T(answeredCount === 1 ? "practice.correctCount1" : "practice.correctCountN", { n: answeredCount })) + '</span>' +
         '</div>' +
         '<article class="exercise">' + renderExercise(ex, s) + '</article>' +
       '</div>';
@@ -281,7 +311,7 @@
   }
 
   function renderOptions(ex) {
-    var out = '<div class="options" role="group" aria-label="Answer options">';
+    var out = '<div class="options" role="group" aria-label="' + esc(T("practice.optionsAria")) + '">';
     (ex.options || []).forEach(function (opt, i) {
       var cls = "option";
       if (session.selected === i && !session.answered) cls += " selected";
@@ -299,41 +329,43 @@
   function renderShort(ex) {
     var value = session.userAnswer ? esc(session.userAnswer) : "";
     return '<div class="answer-row">' +
-      '<input class="text-input" id="shortInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer" value="' + value + '"' + (session.answered ? " disabled" : "") + ' aria-label="Your answer">' +
-      (session.answered ? "" : '<button type="button" class="btn primary" data-action="check" id="checkBtn">Check answer</button>') +
+      '<input class="text-input" id="shortInput" type="text" autocomplete="off" spellcheck="false" placeholder="' + esc(T("practice.typeAnswer")) + '" value="' + value + '"' + (session.answered ? " disabled" : "") + ' aria-label="' + esc(T("practice.answerAria")) + '">' +
+      (session.answered ? "" : '<button type="button" class="btn primary" data-action="check" id="checkBtn">' + T("practice.check") + '</button>') +
       '</div>';
   }
 
   function renderWritten(ex) {
     var value = session.userAnswer ? esc(session.userAnswer) : "";
-    return '<textarea class="textarea" id="writtenInput" placeholder="Write your algorithm or explanation here — then reveal the model answer and mark yourself." aria-label="Your answer"' + (session.revealed ? " disabled" : "") + '>' + value + '</textarea>';
+    return '<textarea class="textarea" id="writtenInput" placeholder="' + esc(T("practice.writtenPlaceholder")) + '" aria-label="' + esc(T("practice.answerAria")) + '"' + (session.revealed ? " disabled" : "") + '>' + value + '</textarea>';
   }
 
   function renderHints(ex) {
     var hints = ex.hints || [];
     var shown = hints.slice(0, session.hinted);
     if (!shown.length) return "";
-    var html = '<div class="hint-box" role="note"><span class="label">Hint' + (shown.length > 1 ? "s" : "") + '</span>';
+    var html = '<div class="hint-box" role="note"><span class="label">' + (shown.length > 1 ? T("practice.hints") : T("practice.hint")) + '</span>';
     shown.forEach(function (h) { html += "<p>" + h + "</p>"; });
     return html + "</div>";
   }
 
   function renderActions(ex, s) {
     var hints = ex.hints || [];
-    var hintLabel = session.hinted === 0 ? "Hint 1 of " + hints.length : "Another hint";
+    var hintLabel = session.hinted === 0
+      ? T("practice.hintOf", { i: 1, n: hints.length })
+      : T("practice.anotherHint");
     var hintBtn = hints.length && session.hinted < hints.length && !session.answered
-      ? '<button type="button" class="btn" data-action="hint">' + hintLabel + '</button>' : "";
+      ? '<button type="button" class="btn" data-action="hint">' + esc(hintLabel) + '</button>' : "";
 
     var primary = "";
     if (ex.type === "mcq" && !session.answered) {
-      primary = '<button type="button" class="btn primary" data-action="check"' + (session.selected === null ? " disabled" : "") + '>Check answer</button>';
+      primary = '<button type="button" class="btn primary" data-action="check"' + (session.selected === null ? " disabled" : "") + '>' + T("practice.check") + '</button>';
     } else if ((ex.type === "written" || ex.type === "code") && !session.revealed) {
-      primary = '<button type="button" class="btn primary" data-action="reveal">Reveal model answer</button>';
+      primary = '<button type="button" class="btn primary" data-action="reveal">' + T("practice.reveal") + '</button>';
     } else if (session.answered) {
-      primary = '<button type="button" class="btn primary" data-action="next">' + (session.index + 1 >= session.ids.length ? "See results" : "Next question") + '</button>';
+      primary = '<button type="button" class="btn primary" data-action="next">' + (session.index + 1 >= session.ids.length ? T("practice.seeResults") : T("practice.next")) + '</button>';
     }
 
-    var exit = '<a class="btn ghost small" href="#/section/' + (s ? s.id : "foundations") + '">Exit</a>';
+    var exit = '<a class="btn ghost small" href="#/section/' + (s ? s.id : "foundations") + '">' + T("practice.exit") + '</a>';
     return '<div class="actions">' + hintBtn + primary + '<span class="spacer"></span>' + exit + '</div>';
   }
 
@@ -341,27 +373,27 @@
     if (!session.answered) return "";
     var correct = session.results[session.index] && session.results[session.index].correct;
     var cls = correct ? "ok" : "bad";
-    var title = correct ? "Correct." : "Not quite.";
+    var title = correct ? T("practice.correct") : T("practice.notQuite");
     var body = "";
 
     if (ex.type === "mcq" || ex.type === "short") {
       if (!correct) {
         var expected = Array.isArray(ex.accept) ? ex.accept[0] : ex.options[ex.answer];
-        body += '<p>Expected answer: <span class="expected">' + esc(stripTags(expected)) + '</span></p>';
+        body += '<p>' + T("practice.expected") + ' <span class="expected">' + esc(stripTags(expected)) + '</span></p>';
       } else if (ex.explanation) {
         body += "<p>" + ex.explanation + "</p>";
       }
     } else {
-      body += '<p>' + (correct ? "Marked as understood." : "Marked as missed — read the model answer and the steps, then try it again later.") + "</p>";
+      body += '<p>' + (correct ? T("practice.markedUnderstood") : T("practice.markedMissed")) + "</p>";
     }
 
     if (!correct && ex.solution && ex.solution.length) {
-      body += '<div class="solution"><h4>How to solve it</h4><ol>' +
+      body += '<div class="solution"><h4>' + T("practice.method") + '</h4><ol>' +
         ex.solution.map(function (step) { return "<li>" + step + "</li>"; }).join("") + "</ol></div>";
     }
 
     if ((ex.type === "written" || ex.type === "code") && ex.modelAnswer) {
-      body += '<div class="model-answer"><h4>Model answer</h4>' +
+      body += '<div class="model-answer"><h4>' + T("practice.modelAnswer") + '</h4>' +
         codeBlock(ex.modelAnswer, ex.modelLang || "python") + "</div>";
       if (ex.rubric && ex.rubric.length) {
         body += '<ul class="rubric">' + ex.rubric.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>";
@@ -372,18 +404,18 @@
   }
 
   function renderReveal(ex) {
-    var html = '<div class="feedback neutral" role="status"><h3>Model answer</h3>';
+    var html = '<div class="feedback neutral" role="status"><h3>' + T("practice.modelAnswer") + '</h3>';
     if (ex.modelAnswer) {
       html += '<div class="model-answer">' + codeBlock(ex.modelAnswer, ex.modelLang || "python") + "</div>";
     }
     if (ex.rubric && ex.rubric.length) {
       html += '<ul class="rubric">' + ex.rubric.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>";
     }
-    html += '<div class="solution"><h4>How to solve it</h4><ol>' +
+    html += '<div class="solution"><h4>' + T("practice.method") + '</h4><ol>' +
       (ex.solution || []).map(function (step) { return "<li>" + step + "</li>"; }).join("") + "</ol></div>";
     html += '<div class="self-mark">' +
-      '<button type="button" class="btn primary" data-action="got-it">I got it</button>' +
-      '<button type="button" class="btn" data-action="missed-it">I missed it</button>' +
+      '<button type="button" class="btn primary" data-action="got-it">' + T("practice.gotIt") + '</button>' +
+      '<button type="button" class="btn" data-action="missed-it">' + T("practice.missedIt") + '</button>' +
       "</div></div>";
     return html;
   }
@@ -502,41 +534,58 @@
     var total = session.ids.length;
     var results = session.results.filter(Boolean);
     var correct = results.filter(function (r) { return r.correct; }).length;
-    var missed = results.filter(function (r) { return !r.correct; }).map(function (r) { return Engine.byId(r.id); }).filter(Boolean);
-    var accuracy = pct(correct, total);
-    var s = Engine.sectionById(session.sectionId);
-    var backHref = s ? "#/section/" + s.id : "#/";
+    var data = {
+      total: total,
+      correct: correct,
+      accuracy: pct(correct, total),
+      missedIds: results.filter(function (r) { return !r.correct; }).map(function (r) { return r.id; }),
+      sectionId: session.sectionId,
+      mode: session.mode
+    };
 
     Progress.countSession();
     Progress.setLastSession(session.sectionId, session.mode);
+    session = null;
+    lastSummary = data;
+    drawSummary(data);
+    updateBadge();
+  }
+
+  function drawSummary(data) {
+    var s = Engine.sectionById(data.sectionId);
+    var missed = data.missedIds.map(function (id) { return Engine.byId(id); }).filter(Boolean);
+    var backHref = s ? "#/section/" + s.id : "#/";
+    var headline = data.accuracy >= 80 ? T("summary.strong") : data.accuracy >= 50 ? T("summary.solid") : T("summary.fix");
 
     var missedHtml = missed.length
-      ? '<h2 class="summary-h">Missed in this session</h2><ul class="missed-list">' + missed.map(function (ex) {
-          return '<li><span class="idx">' + esc(ex.id) + '</span><span>' + esc(stripTags(ex.prompt)).slice(0, 110) + '</span><span class="tag">' + TYPE_LABEL[ex.type] + '</span></li>';
+      ? '<h2 class="summary-h">' + T("summary.missedTitle") + '</h2><ul class="missed-list">' + missed.map(function (ex) {
+          return '<li><span class="idx">' + esc(ex.id) + '</span><span>' + esc(stripTags(ex.prompt)).slice(0, 110) + '</span><span class="tag">' + typeLabel(ex.type) + '</span></li>';
         }).join("") + "</ul>"
-      : '<p class="summary-clean">Clean sheet. Every answer in this session was correct.</p>';
+      : '<p class="summary-clean">' + T("summary.clean") + '</p>';
 
     main.innerHTML = '' +
       '<div class="practice">' +
         '<div class="summary">' +
-          '<div class="kicker">Session complete</div>' +
-          '<h1>' + (accuracy >= 80 ? "Strong session." : accuracy >= 50 ? "Solid work." : "Good — now fix the gaps.") + '</h1>' +
-          '<p class="lede">' + correct + ' of ' + total + ' correct · ' + (s ? esc(s.title) : "Mixed set") + ' · ' + esc(MODE_LABEL[session.mode] || session.mode) + '</p>' +
+          '<div class="kicker">' + T("summary.kicker") + '</div>' +
+          '<h1>' + esc(headline) + '</h1>' +
+          '<p class="lede">' + esc(T("summary.lede", {
+            correct: data.correct, total: data.total,
+            section: s ? s.title : T("summary.mixedSet"),
+            mode: modeLabel(data.mode)
+          })) + '</p>' +
           '<div class="summary-grid">' +
-            '<div class="summary-stat"><b>' + accuracy + '%</b><span>accuracy</span></div>' +
-            '<div class="summary-stat"><b>' + correct + '</b><span>correct</span></div>' +
-            '<div class="summary-stat"><b>' + missed.length + '</b><span>to review</span></div>' +
+            '<div class="summary-stat"><b>' + data.accuracy + '%</b><span>' + T("summary.accuracy") + '</span></div>' +
+            '<div class="summary-stat"><b>' + data.correct + '</b><span>' + T(data.correct === 1 ? "summary.correct1" : "summary.correctN") + '</span></div>' +
+            '<div class="summary-stat"><b>' + missed.length + '</b><span>' + T("summary.toReview") + '</span></div>' +
           '</div>' +
           missedHtml +
           '<div class="actions">' +
-            (missed.length ? '<a class="btn primary" href="#/practice/' + (s ? s.id : "mixed") + '/missed">Practice missed</a>' : '') +
-            '<a class="btn" href="' + backHref + '">Back to section</a>' +
-            '<a class="btn ghost" href="#/">Home</a>' +
+            (missed.length ? '<a class="btn primary" href="#/practice/' + (s ? s.id : "mixed") + '/missed">' + T("summary.practiceMissed") + '</a>' : '') +
+            '<a class="btn" href="' + backHref + '">' + T("summary.back") + '</a>' +
+            '<a class="btn ghost" href="#/">' + T("summary.home") + '</a>' +
           '</div>' +
         '</div>' +
       '</div>';
-    session = null;
-    updateBadge();
   }
 
   function stripTags(html) {
@@ -549,13 +598,14 @@
 
   function renderReview() {
     setActiveNav("review");
+    lastSummary = null;
     var ids = Progress.missedIds();
     var items = ids.map(function (id) { return Engine.byId(id); }).filter(Boolean);
 
     if (!items.length) {
       main.innerHTML = '' +
-        '<div class="page-head"><div class="kicker">Review</div><h1>Nothing to review.</h1><p class="lede">Every question you have answered is currently correct. Miss one and it will wait here.</p></div>' +
-        '<div class="empty"><h2>Clean queue</h2><p>Start a new session, or revisit a section you have not touched yet.</p><a class="btn primary" href="#/">Choose a section</a></div>';
+        '<div class="page-head"><div class="kicker">' + T("review.kicker") + '</div><h1>' + T("review.emptyTitle") + '</h1><p class="lede">' + T("review.emptyLede") + '</p></div>' +
+        '<div class="empty"><h2>' + T("review.cleanTitle") + '</h2><p>' + T("review.cleanBody") + '</p><a class="btn primary" href="#/">' + T("review.choose") + '</a></div>';
       return;
     }
 
@@ -563,15 +613,16 @@
       var s = Engine.sectionOf(ex);
       return '<li class="review-item">' +
         '<div><div class="ri-title">' + esc(stripTags(ex.prompt)).slice(0, 120) + '</div>' +
-        '<div class="ri-meta">' + esc(s ? s.title : "Mixed") + ' · ' + TYPE_LABEL[ex.type] + (ex.source ? ' · ' + esc(ex.source) : '') + '</div></div>' +
-        '<div class="ri-actions"><span class="tag">' + esc(ex.topic || "") + '</span></div>' +
+        '<div class="ri-meta">' + esc(s ? s.title : T("review.mixed")) + ' · ' + typeLabel(ex.type) + (ex.source ? ' · ' + esc(ex.source) : '') + '</div></div>' +
+        '<div class="ri-actions"><span class="tag">' + esc(Engine.topicLabel(ex.topic || "")) + '</span></div>' +
         '</li>';
     }).join("");
 
     main.innerHTML = '' +
-      '<div class="page-head"><div class="kicker">Review</div><h1>' + items.length + ' question' + (items.length === 1 ? "" : "s") + ' to revisit.</h1>' +
-      '<p class="lede">A correct answer removes a question from this queue. The full solution is shown again in the session.</p>' +
-      '<div class="actions"><a class="btn primary" href="#/practice/mixed/missed">Practice all missed</a><a class="btn" href="#/">Home</a></div></div>' +
+      '<div class="page-head"><div class="kicker">' + T("review.kicker") + '</div><h1>' +
+      esc(T(items.length === 1 ? "review.count1" : "review.countN", { n: items.length })) + '</h1>' +
+      '<p class="lede">' + T("review.lede") + '</p>' +
+      '<div class="actions"><a class="btn primary" href="#/practice/mixed/missed">' + T("review.practiceAll") + '</a><a class="btn" href="#/">' + T("review.home") + '</a></div></div>' +
       '<ul class="review-list">' + rows + '</ul>';
   }
 
@@ -579,142 +630,17 @@
 
   function renderReference() {
     setActiveNav("reference");
-    if (activeTrack() === "c") { renderCReference(); return; }
-    main.innerHTML = '' +
-      '<div class="page-head"><div class="kicker">Reference</div><h1>The one-page shelf.</h1><p class="lede">Tables and rules used across the exercises. Nothing here is a substitute for a trace — it is the lookup you use while tracing.</p></div>' +
-      '<div class="reference">' +
-        refBlock("Pseudo-code → C → Python", "The same instruction in the three notations used by the course.", '' +
-          '<table><thead><tr><th>Pseudo-code</th><th>C</th><th>Python</th></tr></thead><tbody>' +
-          row("Variable a, b : integers", "int a, b;", "a = b = 0", [0, 1, 2]) +
-          row("a ← 5", "a = 5;", "a = 5", [0, 1, 2]) +
-          row("Read(a)", 'scanf("%d", &amp;a);', "a = int(input())", [0, 1, 2]) +
-          row("Write(a)", 'printf("%d", a);', "print(a)", [0, 1, 2]) +
-          row("If c Then … Else … EndIf", "if (c) { … } else { … }", "if c: … else: …", [0, 1, 2]) +
-          row("Case x Is … EndCase", "switch (x) { case 1: … break; }", "match x: case 1: …", [0, 1, 2]) +
-          row("For i ← 1 to n Do … EndFor", "for (i=1; i&lt;=n; i++) { … }", "for i in range(1, n+1): …", [0, 1, 2]) +
-          row("While c Do … EndWhile", "while (c) { … }", "while c: …", [0, 1, 2]) +
-          row("Do … While c", "do { … } while (c);", "while True: … if not c: break", [0, 1, 2]) +
-          row("T[8] : integers", "int T[8];", "T = [0] * 8", [0, 1, 2]) +
-          row("T[i] ← 0", "T[i] = 0;", "T[i] = 0", [0, 1, 2]) +
-          '</tbody></table>') +
-        refBlock("Operators and precedence", "Highest first. When in doubt, add parentheses.", '' +
-          '<table><thead><tr><th>Level</th><th>Operators</th><th>Notes</th></tr></thead><tbody>' +
-          row("1", "Parentheses ( )", "Always win", [1]) +
-          row("2", "Functions: sqrt, abs, …", "Evaluate arguments first", [1]) +
-          row("3", "* / DIV mod", "Left to right; DIV truncates", [1]) +
-          row("4", "+ −", "Left to right", [1]) +
-          row("5", "= ≠ &lt; &gt; ≤ ≥", "Return a boolean", [1]) +
-          row("6", "NOT", "Unary", [1]) +
-          row("7", "AND", "Both sides must be true", [1]) +
-          row("8", "OR", "At least one side true", [1]) +
-          '</tbody></table>') +
-        refBlock("Choosing the right loop", "The only real question is how the loop knows when to stop.", '' +
-          '<table><thead><tr><th>Loop</th><th>Use when</th><th>May run zero times?</th></tr></thead><tbody>' +
-          row("For", "The number of iterations is known before the loop", "Yes, if start &gt; end with a positive step", [0]) +
-          row("While", "The count is unknown; test before the body", "Yes", [0]) +
-          row("Do-while", "The body must run at least once (read, then validate)", "No", [0]) +
-          '</tbody></table>') +
-        refBlock("Flowchart symbols", "Five symbols carry the whole diagram.", '' +
-          '<table><thead><tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead><tbody>' +
-          row("Oval", "Start / end", "Begin, End", [2]) +
-          row("Parallelogram", "Input / output", "Read gross, Write discount", [2]) +
-          row("Rectangle", "Process", "discount ← gross × 0.05", [2]) +
-          row("Diamond", "Decision", "gross &gt; 1000?", [2]) +
-          row("Arrow", "Flow of control", "Next step", [2]) +
-          '</tbody></table>') +
-        refBlock("2D arrays", "Row index first, column index second. Both start at 0.", '' +
-          '<table><thead><tr><th>Operation</th><th>Pseudo-code</th><th>C</th></tr></thead><tbody>' +
-          row("Declare 3 × 4", "T[3][4] : integers", "int T[3][4];", [1, 2]) +
-          row("Read one cell", "Read(T[i][j])", 'scanf("%d", &amp;T[i][j]);', [1, 2]) +
-          row("Write one cell", "T[i][j] ← value", "T[i][j] = value;", [1, 2]) +
-          row("Visit every cell", "For i ← 0 to rows−1; For j ← 0 to cols−1", "for (i=0;i&lt;rows;i++) for (j=0;j&lt;cols;j++)", [1, 2]) +
-          row("Main diagonal", "i = j", "if (i == j)", [1, 2]) +
-          '</tbody></table>') +
-        refBlock("Complexity at a glance", "Worst case unless stated otherwise. Constants and lower terms are dropped.", '' +
-          '<table><thead><tr><th>Shape</th><th>Typical code</th><th>Example</th></tr></thead><tbody>' +
-          row("O(1)", "No loop over the input", "sum of two numbers, max of three", [0]) +
-          row("O(n)", "One pass", "sum, average, max/min, linear search", [0]) +
-          row("O(n²)", "Loop inside a loop", "multiplication table, selection sort", [0]) +
-          row("O(log n)", "Halving each step", "binary search (not in this course)", [0]) +
-          '</tbody></table>') +
-      '</div>';
-  }
-
-  function renderCReference() {
-    main.innerHTML = '' +
-      '<div class="page-head"><div class="kicker">Reference · C track</div><h1>The C shelf.</h1>' +
-      '<p class="lede">Syntax, formats and templates used across the C exercises. Keep it open while you write a program.</p></div>' +
-      '<div class="reference">' +
-        refBlock("A C program, top to bottom", "The skeleton every exercise starts from.", '' +
-          codeBlock("#include <stdio.h>\n\nint main(void) {\n    int n;\n\n    printf(\"n: \");\n    scanf(\"%d\", &n);\n    printf(\"n = %d\\n\", n);\n    return 0;\n}", "c")) +
-        refBlock("printf and scanf", "The format code decides how a value is read or printed. <code>scanf</code> needs the address of the variable.", '' +
-          '<table><thead><tr><th>Format</th><th>Reads / prints</th><th>Example</th></tr></thead><tbody>' +
-          row("%d", "int", 'printf("%d", n);', [0, 2]) +
-          row("%f", "float / double", 'scanf("%f", &amp;x);', [0, 2]) +
-          row("%.2f", "float with two decimals", 'printf("%.2f", x);', [0, 2]) +
-          row("%c", "one character", 'printf("%c", c);', [0, 2]) +
-          row("%s", "string", 'printf("%s", name);', [0, 2]) +
-          row("%ld", "long", 'printf("%ld", big);', [0, 2]) +
-          row("%%", "a literal percent sign", 'printf("100%%");', [0, 2]) +
-          '</tbody></table>') +
-        refBlock("Types and typical ranges", "Sizes are platform-dependent. The first column is the course slide; the second is the usual 32-bit value.", '' +
-          '<table><thead><tr><th>Type</th><th>Course range</th><th>Typical modern use</th></tr></thead><tbody>' +
-          row("char", "0 … 255 (ASCII)", "one character, <code>%c</code>", [0]) +
-          row("int", "−32768 … 32767", "whole numbers; a 32-bit int is about ±2.1 × 10⁹", [0]) +
-          row("long", "−2147483648 … 2147483647", "larger whole numbers, <code>%ld</code>", [0]) +
-          row("float", "≈ 2.9 × 10⁻³⁹ … 1.2 × 10³⁹", "real numbers, <code>%f</code>", [0]) +
-          row("double", "≈ 1.7 × 10⁻³⁰⁸ … 1.7 × 10³⁰⁸", "more precision, <code>%lf</code> in scanf", [0]) +
-          '</tbody></table>') +
-        refBlock("Operators", "Highest precedence first. When in doubt, add parentheses.", '' +
-          '<table><thead><tr><th>Level</th><th>Operators</th><th>Notes</th></tr></thead><tbody>' +
-          row("1", "( )", "Parentheses win", [0]) +
-          row("2", "! ++ --", "Unary: logical not, increment, decrement", [0]) +
-          row("3", "* / %", "Left to right; % only on integers", [0]) +
-          row("4", "+ −", "Left to right", [0]) +
-          row("5", "&lt; &lt;= &gt; &gt;=", "Comparisons return 0 or 1", [0]) +
-          row("6", "== !=", "Equality and inequality", [0]) +
-          row("7", "&amp;&amp;", "Logical AND (short-circuits)", [0]) +
-          row("8", "||", "Logical OR (short-circuits)", [0]) +
-          row("9", "=", "Assignment, right to left", [0]) +
-          '</tbody></table>') +
-        refBlock("Conditions", "Simple test, alternative, and multiple choice.", '' +
-          codeBlock("if (n % 2 == 0) {\n    printf(\"even\\n\");\n} else {\n    printf(\"odd\\n\");\n}\n\nswitch (day) {\ncase 1: printf(\"Monday\\n\"); break;\ncase 2: printf(\"Tuesday\\n\"); break;\ndefault: printf(\"invalid\\n\"); break;\n}", "c")) +
-        refBlock("Loops", "Known count → for; test first → while; body at least once → do … while.", '' +
-          codeBlock("for (i = 1; i <= n; i++) {\n    sum += i;\n}\n\nwhile (n > 0) {\n    n /= 10;\n}\n\ndo {\n    scanf(\"%d\", &n);\n} while (n < 0 || n > 20);", "c")) +
-        refBlock("Arrays", "Size fixed at declaration, indices start at 0, no bounds checking.", '' +
-          '<table><thead><tr><th>Operation</th><th>Code</th><th>Note</th></tr></thead><tbody>' +
-          row("Declare 10 ints", "int T[10];", "indices 0 … 9", [1]) +
-          row("Initialise", "int T[3] = {2, 4, 6};", "or fill with a loop", [1]) +
-          row("Read one cell", 'scanf("%d", &amp;T[i]);', "address of the cell", [1]) +
-          row("Write one cell", "T[i] = value;", "assignment to the cell", [1]) +
-          row("Visit every cell", "for (i = 0; i &lt; 10; i++)", "one left-to-right pass", [1]) +
-          row("2D declaration", "int M[3][4];", "3 rows × 4 columns", [1]) +
-          row("2D traversal", "for (i…) for (j…)", "row first, column second", [1]) +
-          row("Main diagonal", "M[i][i]", "row index equals column index", [1]) +
-          '</tbody></table>') +
-      '</div>';
-  }
-
-  function refBlock(title, sub, body) {
-    if (body.indexOf("<table>") !== -1) {
-      body = body.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
-    }
-    return '<section class="ref-block"><h2>' + title + '</h2><p class="sub">' + sub + '</p>' + body + "</section>";
-  }
-
-  function row(a, b, c, codeCols) {
-    var vals = [a, b, c];
-    var cells = "";
-    for (var i = 0; i < vals.length; i++) {
-      cells += "<td>" + (codeCols && codeCols.indexOf(i) !== -1 ? "<code>" + vals[i] + "</code>" : vals[i]) + "</td>";
-    }
-    return "<tr>" + cells + "</tr>";
+    lastSummary = null;
+    main.innerHTML = window.Reference
+      ? window.Reference.html(activeTrack(), window.I18N ? I18N.get() : "fr")
+      : "";
   }
 
   /* ------------------------------------------------------------ stats */
 
   function renderStats() {
     setActiveNav("stats");
+    lastSummary = null;
     var trackId = activeTrack();
     var overall = Engine.overallStats(trackId);
     var s = Progress.summary();
@@ -724,27 +650,28 @@
       var st = Engine.sectionStats(sec.id);
       var accuracy = st.seen ? pct(st.correct, st.seen) : 0;
       return '<div class="stat-card"><h2>' + esc(sec.title) + '</h2>' +
-        '<div class="stat-row"><span>Seen</span><b>' + st.seen + ' / ' + st.total + '</b></div>' +
-        '<div class="stat-row"><span>Accuracy</span><b>' + (st.seen ? accuracy + '%' : '—') + '</b></div>' +
+        '<div class="stat-row"><span>' + T("stats.seen") + '</span><b>' + st.seen + ' / ' + st.total + '</b></div>' +
+        '<div class="stat-row"><span>' + T("stats.accuracyRow") + '</span><b>' + (st.seen ? accuracy + '%' : '—') + '</b></div>' +
         bar(pct(st.seen, st.total)) +
         '</div>';
     }).join("");
 
     main.innerHTML = '' +
-      '<div class="page-head"><div class="kicker">Progress · ' + (trackId === "c" ? "C track" : "Algo track") + '</div><h1>' + overall.seen + ' of ' + overall.total + ' exercises seen.</h1>' +
-      '<p class="lede">Everything is stored in this browser only. A reset clears attempts, accuracy and the review queue.</p></div>' +
+      '<div class="page-head"><div class="kicker">' + esc(T("stats.kicker", { track: T("stats.track." + trackId) })) + '</div><h1>' +
+      esc(T(overall.seen === 1 ? "stats.heading1" : "stats.headingN", { seen: overall.seen, total: overall.total })) + '</h1>' +
+      '<p class="lede">' + T("stats.lede") + '</p></div>' +
       '<div class="summary-grid">' +
-        '<div class="summary-stat"><b>' + pct(overall.seen, overall.total) + '%</b><span>covered</span></div>' +
-        '<div class="summary-stat"><b>' + (s.attempts ? pct(s.correct, s.attempts) : 0) + '%</b><span>accuracy</span></div>' +
-        '<div class="summary-stat"><b>' + overall.missed + '</b><span>to review</span></div>' +
+        '<div class="summary-stat"><b>' + pct(overall.seen, overall.total) + '%</b><span>' + T("stats.covered") + '</span></div>' +
+        '<div class="summary-stat"><b>' + (s.attempts ? pct(s.correct, s.attempts) : 0) + '%</b><span>' + T("stats.accuracy") + '</span></div>' +
+        '<div class="summary-stat"><b>' + overall.missed + '</b><span>' + T("stats.toReview") + '</span></div>' +
       '</div>' +
       '<div class="stats-grid">' + cards + '</div>' +
-      '<div class="actions" style="padding-bottom:50px"><button type="button" class="btn" id="resetProgress">Reset all progress</button></div>';
+      '<div class="actions" style="padding-bottom:50px"><button type="button" class="btn" id="resetProgress">' + T("stats.reset") + '</button></div>';
 
     var reset = document.getElementById("resetProgress");
     if (reset) {
       reset.addEventListener("click", function () {
-        if (window.confirm("Reset every attempt, score and missed question in this browser?")) {
+        if (window.confirm(T("stats.resetConfirm"))) {
           Progress.reset();
           updateBadge();
           renderStats();
@@ -756,15 +683,19 @@
   /* ----------------------------------------------------------- router */
 
   function renderNotFound() {
-    main.innerHTML = '<div class="page-head"><h1>Not found.</h1><p class="lede">That route does not exist.</p><a class="btn primary" href="#/">Back home</a></div>';
+    main.innerHTML = '<div class="page-head"><h1>' + T("notfound.title") + '</h1><p class="lede">' + T("notfound.lede") + '</p><a class="btn primary" href="#/">' + T("notfound.back") + '</a></div>';
   }
 
   function route() {
     var hash = (location.hash || "#/").replace(/^#/, "");
     var parts = hash.split("/").filter(Boolean);
     updateBadge();
+    if (window.Track) document.title = Track.meta(activeTrack()).docTitle;
 
-    if (!(parts[0] === "practice" && parts[1])) session = null;
+    if (!(parts[0] === "practice" && parts[1])) {
+      session = null;
+      lastSummary = null;
+    }
 
     if (parts.length === 0) { renderHome(); focusMain(); return; }
     if (parts[0] === "section" && parts[1]) { renderSection(parts[1]); focusMain(); return; }
@@ -827,6 +758,13 @@
     } else {
       route();
     }
+  });
+
+  document.addEventListener("langchange", function () {
+    note.lang = null;
+    if (session) { renderPractice(); return; }
+    if (lastSummary) { drawSummary(lastSummary); return; }
+    route();
   });
 
   window.addEventListener("hashchange", route);

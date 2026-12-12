@@ -1,0 +1,515 @@
+/* Language state, UI strings, static-DOM translation and the greeting notes. */
+(function () {
+  var KEY = "algo-prog-lang-v1";
+  var NAME = "Suzzy";
+
+  var STRINGS = {
+    fr: {
+      "meta.title": "Algo et Prog — Entraînement",
+      "meta.description": "Entraînement interactif pour le cours d'Algorithmique et Programmation : 280 exercices sur les algorithmes, le C, les conditions, les organigrammes, les boucles et les tableaux, avec indices et corrigés pas à pas. Deux parcours : Algo et C.",
+      "skip": "Aller au contenu",
+      "brand.home": "Algo et Prog Entraînement, accueil",
+      "brand.sub": "Entraînement",
+      "track.label": "Parcours",
+      "lang.label": "Langue",
+      "nav.home": "Entraînement",
+      "nav.review": "Révision",
+      "nav.reference": "Mémo",
+      "nav.stats": "Progression",
+      "footer.text": "Construit à partir des diaporamas <em>Algo et Prog</em> (S2–S16) et d'<em>Algo et Prog I</em>. Compagnon d'entraînement, sans affiliation avec le cours.",
+      "footer.mark": "Lunyx",
+
+      "type.mcq": "QCM",
+      "type.short": "Réponse courte",
+      "type.written": "Réponse rédigée",
+      "type.code": "Code",
+
+      "mode.all": "tous les exercices",
+      "mode.unseen": "non vus seulement",
+      "mode.missed": "ratés seulement",
+      "mode.random": "10 au hasard",
+      "mode.exam": "examen mixte",
+
+      "track.algo.label": "Algo",
+      "track.algo.kicker": "Algorithmique et Programmation · Entraînement",
+      "track.algo.headline": "Répète jusqu'à ce que la trace s'écrive toute seule.",
+      "track.algo.sectionsTitle": "Chapitres du cours",
+      "track.algo.docTitle": "Algo et Prog — Entraînement",
+      "track.c.label": "C",
+      "track.c.kicker": "Parcours C · à partir du chapitre III de S16",
+      "track.c.headline": "Apprends le C en le traçant.",
+      "track.c.sectionsTitle": "Chapitres C",
+      "track.c.docTitle": "C — Entraînement · Algo et Prog",
+
+      "home.lede.algo": "{total} exercices sur tout le cours. QCM, réponses courtes, traces et code rédigé — avec deux indices et un corrigé pas à pas sur chaque question.",
+      "home.lede.c": "{total} exercices de C : structure d'un programme, types, printf/scanf, conditions, boucles et tableaux. Deux indices et un corrigé pas à pas sur chaque question.",
+      "home.startSet.algo": "Lancer une série mixte de 20 questions",
+      "home.startSet.c": "Lancer une série C de 20 questions",
+      "home.reviewMissed1": "Revoir la ratée",
+      "home.reviewMissedN": "Revoir les {n} ratées",
+      "home.lastSession": "Dernière session :",
+      "home.stat.exercises": "exercices",
+      "home.stat.sections": "chapitres",
+      "home.stat.seen1": "vu",
+      "home.stat.seenN": "vus",
+      "home.stat.covered": "couvert",
+      "home.how.title": "Comment ça marche",
+      "home.how.1": "Choisis un chapitre ci-dessous, ou lance la série mixte. Chaque session compte 10 à 20 questions et garde son propre score.",
+      "home.how.2": "Utilise <strong>Indice</strong> avant de répondre ; rien n'est pénalisé. En cas d'erreur, la méthode complète s'affiche et la question part en Révision.",
+      "home.how.3": "Les réponses rédigées s'auto-évaluent avec une courte grille — le corrigé reste toujours accessible.",
+      "home.card.exercises": "exercices",
+      "home.card.seen1": "vu",
+      "home.card.seenN": "vus",
+      "home.card.homeAria": "Algo et Prog Entraînement, accueil",
+      "home.howAria": "Fonctionnement",
+
+      "cstart.kicker": "Commence ici",
+      "cstart.title": "Un exemple travaillé avant les exercices.",
+      "cstart.body": "Lis trois entiers, additionne-les, affiche la somme et la moyenne. Remarque le <code>&amp;</code> dans <code>scanf</code>, le transtypage en <code>float</code> et le <code>%.2f</code>.",
+      "cstart.download": "Télécharger c-basics.c",
+      "cstart.open": "Ouvrir les bases du C",
+      "cstart.aria": "Exemple travaillé",
+
+      "section.kicker": "Chapitre {num} · {short}",
+      "section.keyIdeas": "Idées clés",
+      "section.practice": "S'entraîner",
+      "section.all": "Tous ({n})",
+      "section.unseen": "Non vus ({n})",
+      "section.missed": "Ratés ({n})",
+      "section.random": "10 au hasard",
+      "section.topics": "Thèmes :",
+      "section.mix": "<strong>Répartition :</strong> {mcq} QCM · {shortLabel} · {writtenLabel} · {seen} sur {total} vus",
+      "section.short1": "{n} réponse courte",
+      "section.shortN": "{n} réponses courtes",
+      "section.written1": "{n} rédigée/code",
+      "section.writtenN": "{n} rédigées/code",
+
+      "practice.question": "Question {i} sur {n}",
+      "practice.correctCount1": "{n} juste",
+      "practice.correctCountN": "{n} justes",
+      "practice.typeAnswer": "Écris ta réponse",
+      "practice.check": "Vérifier",
+      "practice.writtenPlaceholder": "Écris ton algorithme ou ton explication ici — puis affiche le corrigé et évalue-toi.",
+      "practice.answerAria": "Ta réponse",
+      "practice.optionsAria": "Options de réponse",
+      "practice.level": "Niveau {n} sur 3",
+      "practice.hint": "Indice",
+      "practice.hints": "Indices",
+      "practice.hintOf": "Indice {i} sur {n}",
+      "practice.anotherHint": "Autre indice",
+      "practice.reveal": "Voir le corrigé",
+      "practice.next": "Question suivante",
+      "practice.seeResults": "Voir les résultats",
+      "practice.exit": "Quitter",
+      "practice.correct": "Juste.",
+      "practice.notQuite": "Pas tout à fait.",
+      "practice.expected": "Réponse attendue :",
+      "practice.markedUnderstood": "Marqué comme compris.",
+      "practice.markedMissed": "Marqué comme raté — lis le corrigé et les étapes, puis réessaie plus tard.",
+      "practice.method": "Méthode",
+      "practice.modelAnswer": "Corrigé",
+      "practice.gotIt": "J'ai compris",
+      "practice.missedIt": "J'ai raté",
+      "practice.empty.kicker": "Entraînement",
+      "practice.empty.title": "Rien à travailler ici",
+      "practice.empty.missed": "La file des ratées est vide pour ce chapitre. Réponds à quelques questions d'abord — toute erreur y atterrit.",
+      "practice.empty.unseen": "Il ne reste aucune question non vue dans ce chapitre. Essaie toutes les questions, ou révise celles que tu as ratées.",
+      "practice.empty.back": "Retour au chapitre",
+      "practice.thisSet": "Cette série",
+
+      "summary.kicker": "Session terminée",
+      "summary.strong": "Belle session.",
+      "summary.solid": "Du bon travail.",
+      "summary.fix": "Bien — maintenant comble les trous.",
+      "summary.lede": "{correct} sur {total} justes · {section} · {mode}",
+      "summary.accuracy": "précision",
+      "summary.correct1": "juste",
+      "summary.correctN": "justes",
+      "summary.toReview": "à revoir",
+      "summary.missedTitle": "Ratées dans cette session",
+      "summary.clean": "Sans faute. Toutes les réponses de cette session sont justes.",
+      "summary.practiceMissed": "Réviser les ratées",
+      "summary.back": "Retour au chapitre",
+      "summary.home": "Accueil",
+      "summary.mixedSet": "Série mixte",
+
+      "review.kicker": "Révision",
+      "review.emptyTitle": "Rien à réviser.",
+      "review.emptyLede": "Toutes les questions auxquelles tu as répondu sont justes pour l'instant. Rate-en une et elle t'attendra ici.",
+      "review.cleanTitle": "File vide",
+      "review.cleanBody": "Lance une nouvelle session, ou revisite un chapitre que tu n'as pas encore ouvert.",
+      "review.choose": "Choisir un chapitre",
+      "review.count1": "{n} question à revoir.",
+      "review.countN": "{n} questions à revoir.",
+      "review.lede": "Une bonne réponse retire la question de cette file. Le corrigé complet réapparaît dans la session.",
+      "review.practiceAll": "Réviser toutes les ratées",
+      "review.home": "Accueil",
+      "review.mixed": "Mixte",
+
+      "stats.kicker": "Progression · parcours {track}",
+      "stats.heading1": "{seen} exercice vu sur {total}.",
+      "stats.headingN": "{seen} exercices vus sur {total}.",
+      "stats.lede": "Tout est stocké dans ce navigateur uniquement. Une réinitialisation efface les tentatives, la précision et la file de révision.",
+      "stats.covered": "couvert",
+      "stats.accuracy": "précision",
+      "stats.toReview": "à revoir",
+      "stats.seen": "Vus",
+      "stats.accuracyRow": "Précision",
+      "stats.reset": "Réinitialiser toute la progression",
+      "stats.resetConfirm": "Effacer toutes les tentatives, tous les scores et toutes les questions ratées de ce navigateur ?",
+      "stats.track.algo": "Algo",
+      "stats.track.c": "C",
+
+      "notfound.title": "Page introuvable.",
+      "notfound.lede": "Cette adresse n'existe pas.",
+      "notfound.back": "Retour à l'accueil",
+
+      "note.label": "Pour {name}",
+      "note.aria": "Un mot pour {name}"
+    },
+    en: {
+      "meta.title": "Algo et Prog — Practice",
+      "meta.description": "Interactive practice for the Algorithmics & Programming course: 280 exercises across algorithms, C, conditionals, flowcharts, loops and arrays, with hints and step-by-step solutions. Two tracks: Algo and C.",
+      "skip": "Skip to content",
+      "brand.home": "Algo et Prog Practice, home",
+      "brand.sub": "Practice",
+      "track.label": "Course track",
+      "lang.label": "Language",
+      "nav.home": "Practice",
+      "nav.review": "Review",
+      "nav.reference": "Reference",
+      "nav.stats": "Progress",
+      "footer.text": "Built from the <em>Algo et Prog</em> decks (S2–S16) and <em>Algo et Prog I</em>. Practice companion, not affiliated with the course.",
+      "footer.mark": "Lunyx",
+
+      "type.mcq": "Multiple choice",
+      "type.short": "Short answer",
+      "type.written": "Written answer",
+      "type.code": "Code",
+
+      "mode.all": "all exercises",
+      "mode.unseen": "unseen only",
+      "mode.missed": "missed only",
+      "mode.random": "10 random",
+      "mode.exam": "mixed exam",
+
+      "track.algo.label": "Algo",
+      "track.algo.kicker": "Algorithmics & Programming · Practice",
+      "track.algo.headline": "Practice until the trace writes itself.",
+      "track.algo.sectionsTitle": "Course sections",
+      "track.algo.docTitle": "Algo et Prog — Practice",
+      "track.c.label": "C",
+      "track.c.kicker": "C track · S16 chapter III onward",
+      "track.c.headline": "Learn C by tracing it.",
+      "track.c.sectionsTitle": "C sections",
+      "track.c.docTitle": "C — Practice · Algo et Prog",
+
+      "home.lede.algo": "{total} exercises across the whole course. Multiple choice, short answers, traces and written code — with two hints and a step-by-step solution on every question.",
+      "home.lede.c": "{total} C exercises: program structure, types, printf/scanf, conditions, loops and arrays. Two hints and a step-by-step solution on every question.",
+      "home.startSet.algo": "Start a 20-question mixed set",
+      "home.startSet.c": "Start a 20-question C set",
+      "home.reviewMissed1": "Review {n} missed",
+      "home.reviewMissedN": "Review {n} missed",
+      "home.lastSession": "Last session:",
+      "home.stat.exercises": "exercises",
+      "home.stat.sections": "sections",
+      "home.stat.seen1": "seen",
+      "home.stat.seenN": "seen",
+      "home.stat.covered": "covered",
+      "home.how.title": "How it works",
+      "home.how.1": "Pick a section below, or start the mixed set. Every session is 10–20 questions and keeps its own score.",
+      "home.how.2": "Use <strong>Hint</strong> before answering; nothing is penalised. On a miss, the full method is shown and the question goes to Review.",
+      "home.how.3": "Written answers are self-marked against a short rubric — the model answer is always available.",
+      "home.card.exercises": "exercises",
+      "home.card.seen1": "seen",
+      "home.card.seenN": "seen",
+      "home.card.homeAria": "Algo et Prog Practice, home",
+      "home.howAria": "How it works",
+
+      "cstart.kicker": "Start here",
+      "cstart.title": "One worked example before the exercises.",
+      "cstart.body": "Read three integers, add them, print the sum and the average. Notice the <code>&amp;</code> in <code>scanf</code>, the cast to <code>float</code>, and <code>%.2f</code>.",
+      "cstart.download": "Download c-basics.c",
+      "cstart.open": "Open C fundamentals",
+      "cstart.aria": "Worked example",
+
+      "section.kicker": "Section {num} · {short}",
+      "section.keyIdeas": "Key ideas",
+      "section.practice": "Practice",
+      "section.all": "All {n}",
+      "section.unseen": "Unseen {n}",
+      "section.missed": "Missed {n}",
+      "section.random": "10 random",
+      "section.topics": "Topics:",
+      "section.mix": "<strong>Mix:</strong> {mcq} multiple choice · {shortLabel} · {writtenLabel} · {seen} of {total} seen",
+      "section.short1": "{n} short answer",
+      "section.shortN": "{n} short answers",
+      "section.written1": "{n} written/code",
+      "section.writtenN": "{n} written/code",
+
+      "practice.question": "Question {i} of {n}",
+      "practice.correctCount1": "{n} correct",
+      "practice.correctCountN": "{n} correct",
+      "practice.typeAnswer": "Type your answer",
+      "practice.check": "Check answer",
+      "practice.writtenPlaceholder": "Write your algorithm or explanation here — then reveal the model answer and mark yourself.",
+      "practice.answerAria": "Your answer",
+      "practice.optionsAria": "Answer options",
+      "practice.level": "Level {n} of 3",
+      "practice.hint": "Hint",
+      "practice.hints": "Hints",
+      "practice.hintOf": "Hint {i} of {n}",
+      "practice.anotherHint": "Another hint",
+      "practice.reveal": "Reveal model answer",
+      "practice.next": "Next question",
+      "practice.seeResults": "See results",
+      "practice.exit": "Exit",
+      "practice.correct": "Correct.",
+      "practice.notQuite": "Not quite.",
+      "practice.expected": "Expected answer:",
+      "practice.markedUnderstood": "Marked as understood.",
+      "practice.markedMissed": "Marked as missed — read the model answer and the steps, then try it again later.",
+      "practice.method": "How to solve it",
+      "practice.modelAnswer": "Model answer",
+      "practice.gotIt": "I got it",
+      "practice.missedIt": "I missed it",
+      "practice.empty.kicker": "Practice",
+      "practice.empty.title": "Nothing to practise here",
+      "practice.empty.missed": "Nothing is in the missed queue for this section yet. Answer a few questions first — any miss lands here.",
+      "practice.empty.unseen": "There are no unseen questions left in this section. Try all questions, or review the ones you missed.",
+      "practice.empty.back": "Back to section",
+      "practice.thisSet": "This set",
+
+      "summary.kicker": "Session complete",
+      "summary.strong": "Strong session.",
+      "summary.solid": "Solid work.",
+      "summary.fix": "Good — now fix the gaps.",
+      "summary.lede": "{correct} of {total} correct · {section} · {mode}",
+      "summary.accuracy": "accuracy",
+      "summary.correct1": "correct",
+      "summary.correctN": "correct",
+      "summary.toReview": "to review",
+      "summary.missedTitle": "Missed in this session",
+      "summary.clean": "Clean sheet. Every answer in this session was correct.",
+      "summary.practiceMissed": "Practice missed",
+      "summary.back": "Back to section",
+      "summary.home": "Home",
+      "summary.mixedSet": "Mixed set",
+
+      "review.kicker": "Review",
+      "review.emptyTitle": "Nothing to review.",
+      "review.emptyLede": "Every question you have answered is currently correct. Miss one and it will wait here.",
+      "review.cleanTitle": "Clean queue",
+      "review.cleanBody": "Start a new session, or revisit a section you have not touched yet.",
+      "review.choose": "Choose a section",
+      "review.count1": "{n} question to revisit.",
+      "review.countN": "{n} questions to revisit.",
+      "review.lede": "A correct answer removes a question from this queue. The full solution is shown again in the session.",
+      "review.practiceAll": "Practice all missed",
+      "review.home": "Home",
+      "review.mixed": "Mixed",
+
+      "stats.kicker": "Progress · {track} track",
+      "stats.heading1": "{seen} of {total} exercises seen.",
+      "stats.headingN": "{seen} of {total} exercises seen.",
+      "stats.lede": "Everything is stored in this browser only. A reset clears attempts, accuracy and the review queue.",
+      "stats.covered": "covered",
+      "stats.accuracy": "accuracy",
+      "stats.toReview": "to review",
+      "stats.seen": "Seen",
+      "stats.accuracyRow": "Accuracy",
+      "stats.reset": "Reset all progress",
+      "stats.resetConfirm": "Reset every attempt, score and missed question in this browser?",
+      "stats.track.algo": "Algo",
+      "stats.track.c": "C",
+
+      "notfound.title": "Not found.",
+      "notfound.lede": "That route does not exist.",
+      "notfound.back": "Back home",
+
+      "note.label": "For {name}",
+      "note.aria": "A note for {name}"
+    }
+  };
+
+  /* Encouraging notes. Tags: morning, afternoon, evening, night, any. */
+  var NOTES = {
+    fr: [
+      ["morning", "Bonjour {name}. Une page à la fois, et la journée est déjà bien commencée."],
+      ["morning", "Salut {name}. Le café d'abord, les algorithmes ensuite — dans cet ordre."],
+      ["morning", "Bonjour {name}. Tu n'as pas besoin d'être en forme pour commencer ; c'est commencer qui te mettra en forme."],
+      ["morning", "{name}, la matinée est à toi. Prends une question, juste une, et vois."],
+      ["morning", "Bonjour {name}. On avance doucement, mais on avance."],
+      ["morning", "Bonjour {name}. Le cerveau du matin est un bon collègue : donne-lui une trace à faire."],
+      ["afternoon", "Bon après-midi {name}. Une petite série maintenant, et la pause sera méritée."],
+      ["afternoon", "{name}, tu es déjà à mi-journée. Un chapitre de plus et tu peux fermer l'ordinateur tranquille."],
+      ["afternoon", "Coucou {name}. Les boucles finissent toujours par s'arrêter — toi aussi, quand tu veux."],
+      ["afternoon", "Bon après-midi {name}. Si c'est difficile aujourd'hui, fais seulement les questions faciles. Elles comptent aussi."],
+      ["afternoon", "{name}, une trace à la fois. C'est comme ça que tout devient clair."],
+      ["afternoon", "Bon après-midi {name}. Tu n'es pas en retard : tu es exactement là où tu dois être."],
+      ["evening", "Bonsoir {name}. La journée est finie ; ce que tu apprends ce soir, personne ne te le reprendra."],
+      ["evening", "Bonsoir {name}. Une dernière série avant de fermer, ou juste un coup d'œil au mémo ?"],
+      ["evening", "{name}, tu as bien travaillé aujourd'hui. Le site est là quand tu veux, sans pression."],
+      ["evening", "Bonsoir {name}. Les idées claires viennent souvent le soir. Profites-en."],
+      ["evening", "Bonne soirée {name}. Range tes notes, respire, et reviens demain."],
+      ["evening", "{name}, si tu es là ce soir, c'est que ça compte pour toi. Et ça se voit."],
+      ["night", "Il se fait tard, {name}. Si tu es là, c'est que tu tiens à ce cours — mais le sommeil apprend aussi."],
+      ["night", "Bonne nuit {name}. Le mémo sera encore là demain matin."],
+      ["night", "{name}, à cette heure-ci, la meilleure révision c'est de fermer les yeux."],
+      ["night", "Bonne nuit {name}. Tu as fait ta part pour aujourd'hui."],
+      ["night", "{name}, une dernière question puis au lit. Promis, elle ne va pas s'envoler."],
+      ["any", "Bienvenue {name}. Rien à prouver ici : juste des questions, des indices, et le droit de se tromper."],
+      ["any", "Content de te voir, {name}. Commence où tu veux, même par le plus facile."],
+      ["any", "{name}, rappelle-toi : une erreur vue et comprise vaut dix exercices recopiés."],
+      ["any", "Coucou {name}. Prends ton temps. Ce site ne chronomètre personne."],
+      ["any", "{name}, tu n'as pas à tout comprendre d'un coup. Personne ne comprend d'un coup."],
+      ["any", "Bienvenue {name}. Choisis un chapitre, ou laisse le hasard décider pour toi."],
+      ["any", "{name}, chaque question que tu ouvres est une question de moins qui te fait peur."],
+      ["any", "Salut {name}. Ton cerveau est meilleur que tu ne le crois ; donne-lui juste des exemples."],
+      ["any", "{name}, si tu ne sais pas par où commencer : commence par le début, c'est un excellent endroit."],
+      ["any", "Bienvenue {name}. Les traces, les boucles, les tableaux — tout finit par ressembler à une langue qu'on parle."],
+      ["any", "{name}, tu peux fermer ce site à tout moment. Il t'attendra. C'est le but."],
+      ["any", "{name}, tu n'as pas besoin d'être la meilleure. Tu as juste besoin de continuer."],
+      ["any", "Coucou {name}. Une question juste aujourd'hui vaut mieux que dix pages lues sans rien retenir."],
+      ["any", "{name}, ce n'est pas une course. C'est un cours. Nuance importante."]
+    ],
+    en: [
+      ["morning", "Morning, {name}. One page at a time, and the day's already off to a good start."],
+      ["morning", "Hey {name}. Coffee first, algorithms after — in that order."],
+      ["morning", "Morning, {name}. You don't need to feel ready to start; starting is what gets you ready."],
+      ["morning", "{name}, the morning's yours. Take one question, just one, and see."],
+      ["morning", "Morning, {name}. Slow progress is still progress."],
+      ["morning", "Morning, {name}. A fresh brain is a good colleague: give it a trace to run."],
+      ["afternoon", "Afternoon, {name}. One short set now, and you'll have earned the break."],
+      ["afternoon", "{name}, you're halfway through the day. One more chapter and you can close the laptop in peace."],
+      ["afternoon", "Hey {name}. Loops always end eventually — and so can you, whenever you want."],
+      ["afternoon", "Afternoon, {name}. If today's hard, just do the easy questions. They count too."],
+      ["afternoon", "{name}, one trace at a time. That's how all of it becomes clear."],
+      ["afternoon", "Afternoon, {name}. You're not behind. You're exactly where you are."],
+      ["evening", "Evening, {name}. The day's done; what you learn tonight, nobody can take back."],
+      ["evening", "Evening, {name}. One last set before you close it, or just a glance at the reference?"],
+      ["evening", "{name}, you did good work today. The site's here whenever you want, no pressure."],
+      ["evening", "Evening, {name}. Clear ideas often arrive at night. Make the most of it."],
+      ["evening", "Good evening, {name}. Put the notes away, breathe, come back tomorrow."],
+      ["evening", "{name}, if you're here tonight, it matters to you. And it shows."],
+      ["night", "It's late, {name}. If you're here, you care about this course — but sleep learns too."],
+      ["night", "Good night, {name}. The reference will still be here in the morning."],
+      ["night", "{name}, at this hour the best revision is closing your eyes."],
+      ["night", "Good night, {name}. You did your part today."],
+      ["night", "{name}, one last question and then bed. It won't run away, promise."],
+      ["any", "Welcome, {name}. Nothing to prove here — just questions, hints, and permission to get it wrong."],
+      ["any", "Good to see you, {name}. Start wherever you like, even with the easiest one."],
+      ["any", "{name}, remember: one mistake understood is worth ten exercises copied."],
+      ["any", "Hey {name}. Take your time. This site doesn't clock anyone."],
+      ["any", "{name}, you don't have to understand it all at once. Nobody does."],
+      ["any", "Welcome, {name}. Pick a chapter, or let chance decide."],
+      ["any", "{name}, every question you open is one less question that scares you."],
+      ["any", "Hey {name}. Your brain is better than you think; just give it examples."],
+      ["any", "{name}, if you don't know where to start: start at the beginning. Excellent place."],
+      ["any", "Welcome, {name}. Traces, loops, arrays — it all ends up feeling like a language you speak."],
+      ["any", "{name}, you can close this site whenever you want. It'll wait. That's the point."],
+      ["any", "{name}, you don't have to be the best. You just have to keep going."],
+      ["any", "Hey {name}. One right answer today beats ten pages read without remembering a thing."],
+      ["any", "{name}, this isn't a race. It's a course. Important difference."]
+    ]
+  };
+
+  var current = "fr";
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "fr" || saved === "en") current = saved;
+  } catch (e) { /* private mode */ }
+
+  function interpolate(template, vars) {
+    return String(template).replace(/\{(\w+)\}/g, function (m, key) {
+      return vars && Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : m;
+    });
+  }
+
+  function t(key, vars) {
+    var table = STRINGS[current] || STRINGS.fr;
+    var value = table[key];
+    if (value == null) value = (STRINGS.fr[key] != null ? STRINGS.fr[key] : key);
+    return interpolate(value, vars);
+  }
+
+  function daypart(date) {
+    var h = (date || new Date()).getHours();
+    if (h >= 5 && h < 11) return "morning";
+    if (h >= 11 && h < 18) return "afternoon";
+    if (h >= 18 && h < 23) return "evening";
+    return "night";
+  }
+
+  function greeting() {
+    var part = daypart();
+    var pool = NOTES[current] || NOTES.fr;
+    var preferred = pool.filter(function (n) { return n[0] === part; });
+    var any = pool.filter(function (n) { return n[0] === "any"; });
+    var list = Math.random() < 0.65 && preferred.length ? preferred : preferred.concat(any);
+    var pick = list[Math.floor(Math.random() * list.length)];
+    return interpolate(pick[1], { name: NAME });
+  }
+
+  function applyStatic() {
+    document.documentElement.setAttribute("lang", current);
+    document.documentElement.setAttribute("data-lang", current);
+
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (nodes[i].hasAttribute("data-i18n-html")) nodes[i].innerHTML = t(key);
+      else nodes[i].textContent = t(key);
+    }
+
+    var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+    for (var j = 0; j < ariaNodes.length; j++) {
+      ariaNodes[j].setAttribute("aria-label", t(ariaNodes[j].getAttribute("data-i18n-aria")));
+    }
+
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", t("meta.description"));
+
+    var buttons = document.querySelectorAll("[data-lang-btn]");
+    for (var k = 0; k < buttons.length; k++) {
+      var on = buttons[k].getAttribute("data-lang-btn") === current;
+      buttons[k].classList.toggle("active", on);
+      buttons[k].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function set(next) {
+    if (next !== "fr" && next !== "en") return;
+    if (next === current) return;
+    current = next;
+    try { localStorage.setItem(KEY, next); } catch (e) { /* private mode */ }
+    applyStatic();
+    document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: next } }));
+  }
+
+  function bind() {
+    var buttons = document.querySelectorAll("[data-lang-btn]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        set(this.getAttribute("data-lang-btn"));
+      });
+    }
+  }
+
+  window.I18N = {
+    NAME: NAME,
+    get: function () { return current; },
+    set: set,
+    t: t,
+    greeting: greeting,
+    daypart: daypart,
+    applyStatic: applyStatic
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { applyStatic(); bind(); });
+  } else {
+    applyStatic();
+    bind();
+  }
+})();

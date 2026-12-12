@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-zcode-design data-track="algo">
+<html lang="fr" data-lang="fr" data-track="algo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Algo et Prog — Practice</title>
-<meta name="description" content="Interactive practice for the Algorithmics & Programming course: 280 exercises across algorithms, C, conditionals, flowcharts, loops and arrays, with hints and step-by-step solutions. Switch between the Algo track and the C track.">
+<title>Algo et Prog — Entraînement</title>
+<meta name="description" content="Entraînement interactif pour le cours d'Algorithmique et Programmation : 280 exercices sur les algorithmes, le C, les conditions, les organigrammes, les boucles et les tableaux, avec indices et corrigés pas à pas. Deux parcours : Algo et C.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230b5563'/%3E%3Cpath d='M5 8h14M5 12h9M5 16h11' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='16' r='2' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
@@ -13,30 +13,38 @@ try {
   if (localStorage.getItem("algo-prog-track-v1") === "c") {
     document.documentElement.setAttribute("data-track", "c");
   }
+  if (localStorage.getItem("algo-prog-lang-v1") === "en") {
+    document.documentElement.setAttribute("data-lang", "en");
+    document.documentElement.setAttribute("lang", "en");
+  }
 } catch (e) {}
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#/" aria-label="Algo et Prog Practice, home">
+    <a class="brand" href="#/" data-i18n-aria="brand.home" aria-label="Algo et Prog Entraînement, accueil">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="17" r="2"/></svg>
       </span>
-      <span class="brand-text"><b>Algo et Prog</b><span>Practice</span></span>
+      <span class="brand-text"><b>Algo et Prog</b><span data-i18n="brand.sub">Entraînement</span></span>
     </a>
-    <div class="track-switch" role="group" aria-label="Course track">
+    <div class="track-switch" role="group" data-i18n-aria="track.label" aria-label="Parcours">
       <button type="button" class="track-btn" data-track-btn="algo" aria-pressed="true">Algo</button>
       <button type="button" class="track-btn" data-track-btn="c" aria-pressed="false">C</button>
     </div>
     <nav class="nav" aria-label="Main">
-      <a href="#/" data-nav="home">Practice</a>
-      <a href="#/review" data-nav="review">Review <span class="nav-badge" id="reviewBadge" hidden>0</span></a>
-      <a href="#/reference" data-nav="reference">Reference</a>
-      <a href="#/stats" data-nav="stats">Progress</a>
+      <a href="#/" data-nav="home" data-i18n="nav.home">Entraînement</a>
+      <a href="#/review" data-nav="review"><span data-i18n="nav.review">Révision</span> <span class="nav-badge" id="reviewBadge" hidden>0</span></a>
+      <a href="#/reference" data-nav="reference" data-i18n="nav.reference">Mémo</a>
+      <a href="#/stats" data-nav="stats" data-i18n="nav.stats">Progression</a>
     </nav>
+    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Langue">
+      <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
@@ -44,7 +52,7 @@ try {
 
 <footer class="site-footer">
   <div class="wrap footer-in">
-    <p>Built from the <em>Algo et Prog</em> decks (S2–S16) and <em>Algo et Prog I</em>. Practice companion, not affiliated with the course.</p>
+    <p data-i18n="footer.text" data-i18n-html>Construit à partir des diaporamas <em>Algo et Prog</em> (S2–S16) et d'<em>Algo et Prog I</em>. Compagnon d'entraînement, sans affiliation avec le cours.</p>
     <p class="footer-mark">Lunyx</p>
   </div>
 </footer>
@@ -63,7 +71,24 @@ try {
 <script src="js/data/arrays2d.js"></script>
 <script src="js/data/revision.js"></script>
 <script src="js/data/bonus.js"></script>
+<script src="js/data/fr/topics.js"></script>
+<script src="js/data/fr/sections.js"></script>
+<script src="js/data/fr/foundations.js"></script>
+<script src="js/data/fr/sequential.js"></script>
+<script src="js/data/fr/c.js"></script>
+<script src="js/data/fr/c-control.js"></script>
+<script src="js/data/fr/c-loops.js"></script>
+<script src="js/data/fr/c-arrays.js"></script>
+<script src="js/data/fr/selective.js"></script>
+<script src="js/data/fr/flowcharts.js"></script>
+<script src="js/data/fr/loops.js"></script>
+<script src="js/data/fr/arrays1d.js"></script>
+<script src="js/data/fr/arrays2d.js"></script>
+<script src="js/data/fr/revision.js"></script>
+<script src="js/data/fr/bonus.js"></script>
 <script src="js/highlight.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n/reference.js"></script>
 <script src="js/progress.js"></script>
 <script src="js/track.js"></script>
 <script src="js/engine.js"></script>

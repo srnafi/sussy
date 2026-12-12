@@ -1,24 +1,23 @@
 /* Track selection: Algo (the full course) or C (the C lab). */
 (function () {
   var KEY = "algo-prog-track-v1";
-  var META = {
-    algo: {
-      id: "algo",
-      label: "Algo",
-      kicker: "Algorithmics & Programming · Practice",
-      headline: "Practice until the trace writes itself.",
-      sectionsTitle: "Course sections",
-      docTitle: "Algo et Prog — Practice"
-    },
-    c: {
-      id: "c",
-      label: "C",
-      kicker: "C track · S16 chapter III onward",
-      headline: "Learn C by tracing it.",
-      sectionsTitle: "C sections",
-      docTitle: "C — Practice · Algo et Prog"
-    }
-  };
+  var META = { algo: true, c: true };
+
+  function text(key) {
+    return window.I18N ? I18N.t(key) : key;
+  }
+
+  function meta(id) {
+    var key = id === "c" ? "c" : "algo";
+    return {
+      id: key,
+      label: text("track." + key + ".label"),
+      kicker: text("track." + key + ".kicker"),
+      headline: text("track." + key + ".headline"),
+      sectionsTitle: text("track." + key + ".sectionsTitle"),
+      docTitle: text("track." + key + ".docTitle")
+    };
+  }
 
   var current = "algo";
   try {
@@ -59,7 +58,7 @@
     get: function () { return current; },
     set: set,
     apply: apply,
-    meta: function (id) { return META[id] || META.algo; }
+    meta: meta
   };
 
   apply();
