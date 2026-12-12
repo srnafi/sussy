@@ -251,7 +251,8 @@
       hinted: 0,
       revealed: false,
       userAnswer: "",
-      selfMarked: null
+      selfMarked: null,
+      states: []
     };
     setActiveNav("home");
     renderPractice();
@@ -271,6 +272,37 @@
     return Engine.byId(session.ids[session.index]);
   }
 
+  function captureQuestionState() {
+    if (!session) return;
+    session.states[session.index] = {
+      answered: session.answered,
+      selected: session.selected,
+      hinted: session.hinted,
+      revealed: session.revealed,
+      userAnswer: session.userAnswer,
+      selfMarked: session.selfMarked
+    };
+  }
+
+  function restoreQuestionState(index) {
+    var st = session.states[index] || {};
+    session.answered = !!st.answered;
+    session.selected = st.selected == null ? null : st.selected;
+    session.hinted = st.hinted || 0;
+    session.revealed = !!st.revealed;
+    session.userAnswer = st.userAnswer || "";
+    session.selfMarked = st.selfMarked == null ? null : st.selfMarked;
+  }
+
+  function goToQuestion(index) {
+    if (!session || index < 0 || index >= session.ids.length) return;
+    captureQuestionState();
+    session.index = index;
+    restoreQuestionState(index);
+    renderPractice();
+    focusMain();
+  }
+
   function renderPractice() {
     var ex = currentExercise();
     if (!ex) { renderSummary(); return; }
@@ -282,9 +314,11 @@
     main.innerHTML = '' +
       '<div class="practice">' +
         '<div class="session-bar">' +
+          '<button type="button" class="btn ghost small step-btn" data-action="prev"' + (session.index === 0 ? " disabled" : "") + ' aria-label="' + esc(T("practice.prev")) + '" title="' + esc(T("practice.prev")) + '">←</button>' +
           '<span class="session-meta">' + esc(T("practice.question", { i: session.index + 1, n: total })) + '</span>' +
           bar(percent) +
           '<span class="session-meta">' + esc(T(answeredCount === 1 ? "practice.correctCount1" : "practice.correctCountN", { n: answeredCount })) + '</span>' +
+          '<button type="button" class="btn ghost small step-btn" data-action="next" aria-label="' + esc(T("practice.next")) + '" title="' + esc(T("practice.next")) + '">→</button>' +
         '</div>' +
         '<article class="exercise">' + renderExercise(ex, s) + '</article>' +
       '</div>';
@@ -460,6 +494,7 @@
         else if (action === "got-it") selfMark(true);
         else if (action === "missed-it") selfMark(false);
         else if (action === "next") nextQuestion();
+        else if (action === "prev") prevQuestion();
       });
     }
   }
@@ -516,18 +551,18 @@
   }
 
   function nextQuestion() {
+    if (!session) return;
     if (session.index + 1 >= session.ids.length) {
+      captureQuestionState();
       renderSummary();
       return;
     }
-    session.index += 1;
-    session.answered = false;
-    session.selected = null;
-    session.hinted = 0;
-    session.revealed = false;
-    session.userAnswer = "";
-    session.selfMarked = null;
-    renderPractice();
+    goToQuestion(session.index + 1);
+  }
+
+  function prevQuestion() {
+    if (!session) return;
+    goToQuestion(session.index - 1);
   }
 
   function renderSummary() {
@@ -734,6 +769,9 @@
     }
 
     if (typing) return;
+
+    if (e.key === "ArrowLeft") { e.preventDefault(); prevQuestion(); return; }
+    if (e.key === "ArrowRight") { e.preventDefault(); nextQuestion(); return; }
 
     if (e.key >= "1" && e.key <= "4") {
       var ex2 = currentExercise();

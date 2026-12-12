@@ -309,6 +309,7 @@ html[data-lang="fr"] .hero h1 { max-width: 20ch; }
 .btn.warm:hover { background: #b06c22; border-color: #b06c22; }
 .btn.ghost { background: transparent; }
 .btn.small { min-height: 34px; padding: 6px 12px; font-size: 13px; }
+.step-btn { min-width: 34px; padding: 6px 10px; font-size: 15px; line-height: 1; }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 .btn svg { flex: none; }
 
@@ -526,6 +527,7 @@ html[data-lang="fr"] .hero h1 { max-width: 20ch; }
   .hero-stats { gap: 18px 26px; }
   .section-card { grid-template-columns: 38px 1fr; padding: 16px; gap: 12px; }
   .sc-num { width: 38px; height: 38px; font-size: 12px; }
+  .session-bar { gap: 8px; }
   .exercise { padding: 20px 18px 18px; }
   .prompt { font-size: 17.5px; }
   .ex-top .source { margin-left: 0; width: 100%; }
