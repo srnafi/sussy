@@ -16,7 +16,7 @@
       "nav.review": "Révision",
       "nav.reference": "Mémo",
       "nav.stats": "Progression",
-      "footer.text": "Construit à partir des diaporamas <em>Algo et Prog</em> (S2–S16), d'<em>Algo et Prog I</em> et des diaporamas <em>Python 1–3</em>. Compagnon d'entraînement, sans affiliation avec les cours.",
+      "footer.text": "Construit à partir des diaporamas <em>Algo et Prog</em> (S2–S16), d'<em>Algo et Prog I</em>, des diaporamas <em>Python 1–3</em> et du cours d'<em>Algèbre 1</em> (diaporamas et TD de CHAHED Abdelaziz, FPL Larache). Compagnon d'entraînement, sans affiliation avec les cours.",
       "footer.mark": "Lunyx",
 
       "type.mcq": "QCM",
@@ -188,7 +188,7 @@
       "nav.review": "Review",
       "nav.reference": "Reference",
       "nav.stats": "Progress",
-      "footer.text": "Built from the <em>Algo et Prog</em> decks (S2–S16), <em>Algo et Prog I</em>, and the <em>Python 1–3</em> decks. Practice companion, not affiliated with the courses.",
+      "footer.text": "Built from the <em>Algo et Prog</em> decks (S2–S16), <em>Algo et Prog I</em>, the <em>Python 1–3</em> decks, and the <em>Algèbre 1</em> course (CHAHED Abdelaziz's decks and TD sheets, FPL Larache). Practice companion, not affiliated with the courses.",
       "footer.mark": "Lunyx",
 
       "type.mcq": "Multiple choice",

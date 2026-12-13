@@ -740,6 +740,13 @@
     }
 
     if (parts.length === 0) { renderHome(); focusMain(); return; }
+    if (parts[0] === "algebra") {
+      setActiveNav("algebra");
+      if (window.Algebra) window.Algebra.route(parts);
+      else renderNotFound();
+      focusMain();
+      return;
+    }
     if (parts[0] === "section" && parts[1]) { renderSection(parts[1]); focusMain(); return; }
     if (parts[0] === "practice" && parts[1]) {
       var mode = parts[2] || "all";
