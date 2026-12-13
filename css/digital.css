@@ -1,0 +1,67 @@
+/* ============================================================
+   Électronique numérique — compléments aux styles d'Algèbre
+   ============================================================ */
+
+/* Barre de complément (fiches et énoncés).
+   Un trait de fond continu évite les coupures de text-decoration
+   aux changements de police (⊕, lettres accentuées, etc.). */
+.ov {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: left top;
+  padding-top: 2px;
+}
+
+/* ---------- figures ---------- */
+
+.dig-fig {
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 10px;
+}
+.dig-fig img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.dig-fig figcaption {
+  margin-top: 8px; font-size: 12.5px; color: var(--faint); text-align: center;
+}
+.alg-statement .dig-fig { margin: 12px 0; }
+
+/* ---------- tons de chapitre supplémentaires ---------- */
+
+.alg-chap-violet { background: #f1eefb; color: #5b3fa8; border-color: #d9d0f0; }
+.alg-chap-green { background: #eaf5ea; color: #2f6f3e; border-color: #c9e3cd; }
+
+/* ---------- tableaux de Karnaugh et de vérité ---------- */
+
+.dig-kmap-fig, .dig-tt-fig { margin: 16px 0; overflow-x: auto; }
+.dig-kmap-fig figcaption {
+  font-size: 12.5px; color: var(--faint); margin-bottom: 6px; text-align: center;
+}
+.dig-kmap, .dig-tt {
+  border-collapse: collapse; margin: 0 auto;
+  font-family: var(--mono); font-size: 12.5px;
+}
+.dig-kmap th, .dig-kmap td, .dig-tt th, .dig-tt td {
+  border: 1px solid var(--line); padding: 4px 7px;
+  text-align: center; min-width: 26px;
+}
+.dig-kmap th, .dig-tt th {
+  background: var(--tint); color: var(--heading); font-weight: 600;
+}
+.dig-kmap td.one, .dig-tt td.one {
+  background: #e9f4f1; color: #2f6f5e; font-weight: 700;
+}
+.dig-kmap td.zero { color: var(--faint); }
+.dig-kmap td.dc, .dig-tt td.dc {
+  color: #9a5a12; background: #fdf3e2; font-weight: 700;
+}
+.dig-kmap-corner { background: var(--tint-2); }
+
+/* ---------- mobile : laisser la navigation passer à la ligne ---------- */
+
+@media (max-width: 480px) {
+  .nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 8px; }
+  .nav a { padding: 7px 2px; font-size: 11px; }
+}

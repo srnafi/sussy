@@ -747,6 +747,13 @@
       focusMain();
       return;
     }
+    if (parts[0] === "digital") {
+      setActiveNav("digital");
+      if (window.Digital) window.Digital.route(parts);
+      else renderNotFound();
+      focusMain();
+      return;
+    }
     if (parts[0] === "section" && parts[1]) { renderSection(parts[1]); focusMain(); return; }
     if (parts[0] === "practice" && parts[1]) {
       var mode = parts[2] || "all";
