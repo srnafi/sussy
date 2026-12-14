@@ -174,7 +174,8 @@
       "notfound.back": "Retour à l'accueil",
 
       "note.label": "Pour {name}",
-      "note.aria": "Un mot pour {name}"
+      "note.aria": "Un mot pour {name}",
+      "motivation.label": "Mots doux"
     },
     en: {
       "meta.title": "Algo et Prog — Practice",
@@ -346,7 +347,8 @@
       "notfound.back": "Back home",
 
       "note.label": "For {name}",
-      "note.aria": "A note for {name}"
+      "note.aria": "A note for {name}",
+      "motivation.label": "Sweet notes"
     }
   };
 
@@ -439,7 +441,33 @@
       ["any", "Bienvenue {name}. Les indices sont là pour être utilisés. Sans culpabilité."],
       ["any", "{name}, le cours ne te demande pas d'être parfaite. Il te demande de continuer."],
       ["any", "Coucou {name}. Si tu ris en lisant un énoncé, c'est bon signe. Ça veut dire que tu n'as plus peur."],
-      ["any", "{name}, chaque session est une petite victoire, même celle où tu ne fais qu'une question."]
+      ["any", "{name}, chaque session est une petite victoire, même celle où tu ne fais qu'une question."],
+      ["spicy", "{name}, finis cette question et je te dis exactement ce que je vais te faire ce soir."],
+      ["spicy", "Encore une bonne réponse, {name}, et tu gagnes ma bouche sur la tienne."],
+      ["spicy", "{name}, tu travailles si bien. Viens là, que je te déshabille comme il faut."],
+      ["spicy", "Chaque boucle terminée, {name}, te rapproche de mes mains sur tes hanches."],
+      ["spicy", "{name}, je suis fier de toi. Assez fier pour prendre mon temps avec toi tout à l'heure."],
+      ["spicy", "Continue, {name}. J'aime te savoir concentrée — et j'aime encore plus te savoir nue."],
+      ["spicy", "{name}, tu es la plus intelligente que je connaisse, et j'ai quand même envie de te baiser jusqu'à ce que tu oublies ton prénom."],
+      ["spicy", "Finis la série, {name}, et je t'attends sur le lit sans patience."],
+      ["spicy", "{name}, chaque trace juste me donne envie de t'embrasser là où personne d'autre ne regarde."],
+      ["spicy", "Tu es à moi, {name}. Travaille bien, et plus tard je te le rappellerai longtemps."],
+      ["spicy", "{name}, je veux tes jambes qui tremblent pour autre chose qu'une longue session."],
+      ["spicy", "Un chapitre de plus, {name}, et ensuite je te fais oublier tous les noms de variables."],
+      ["spicy", "{name}, tu es belle quand tu te concentres. Tu es encore plus belle sous moi."],
+      ["spicy", "Continue comme ça, {name}. J'ai des projets pour le reste de ton corps."],
+      ["spicy", "{name}, j'aime à quel point tu essaies. Ça me donne envie d'être très doux — ou pas du tout."],
+      ["spicy", "Quand tu as fini, {name}, viens t'asseoir sur mes genoux et raconte-moi ce que tu as appris. Puis oublie tout."],
+      ["spicy", "{name}, tu assures. Tellement que je vais peut-être te récompenser deux fois."],
+      ["spicy", "Chaque bonne réponse, {name}, est une raison de plus de te déshabiller lentement."],
+      ["spicy", "{name}, reste concentrée. La récompense vaut le coup — et je ne partage pas."],
+      ["spicy", "Je veux te faire crier mon nom, {name}. Juste après cette question."],
+      ["love", "{name}, je t'aime même quand tu rates une trace. Surtout quand tu rates une trace, en fait."],
+      ["love", "{name}, si tu savais comme tu me manques entre deux questions."],
+      ["love", "Tu es ma personne préférée, {name}. Le cours est juste un prétexte pour te voir travailler."],
+      ["love", "{name}, je suis fier de toi tous les jours, pas seulement les jours de bonne note."],
+      ["love", "{name}, quand tu fermes les yeux ce soir, pense à moi. Je penserai à toi."],
+      ["love", "Je t'aime, {name}. Maintenant finis ta question, que je puisse te le dire en vrai."]
     ],
     en: [
       ["morning", "Morning, {name}. One page at a time, and the day's already off to a good start."],
@@ -528,7 +556,33 @@
       ["any", "Welcome, {name}. Hints are there to be used. No guilt."],
       ["any", "{name}, the course doesn't ask you to be perfect. It asks you to keep going."],
       ["any", "Hey {name}. If a prompt makes you smile, that's a good sign. It means you're not scared of it anymore."],
-      ["any", "{name}, every session is a small win — even the one where you only do one question."]
+      ["any", "{name}, every session is a small win — even the one where you only do one question."],
+      ["spicy", "{name}, finish this question and I'll tell you exactly what I'm going to do to you tonight."],
+      ["spicy", "One more right answer, {name}, and you've earned my mouth on yours."],
+      ["spicy", "{name}, you're working so well. Come here and let me undress you properly."],
+      ["spicy", "Every loop you finish, {name}, brings my hands closer to your hips."],
+      ["spicy", "{name}, I'm proud of you. Proud enough to take my time with you later."],
+      ["spicy", "Keep going, {name}. I love you focused — and I love you even more with nothing on."],
+      ["spicy", "{name}, you're the smartest girl I know, and I still want to fuck you until you forget your own name."],
+      ["spicy", "Finish the set, {name}, and I'll be waiting on the bed with no patience left."],
+      ["spicy", "{name}, every right trace makes me want to kiss you where nobody else gets to look."],
+      ["spicy", "You're mine, {name}. Study well, and later I'll remind you for a long time."],
+      ["spicy", "{name}, I want your legs shaking from something other than a long session."],
+      ["spicy", "One more chapter, {name}, and then I'll make you forget every variable name."],
+      ["spicy", "{name}, you're beautiful when you concentrate. You're even more beautiful under me."],
+      ["spicy", "Keep it up, {name}. I have plans for the rest of your body."],
+      ["spicy", "{name}, I love how hard you try. It makes me want to be very gentle — or not at all."],
+      ["spicy", "When you're done, {name}, come sit on my lap and tell me what you learned. Then forget it."],
+      ["spicy", "{name}, you're doing great. So great I might reward you twice."],
+      ["spicy", "Every correct answer, {name}, is one more reason to undress you slowly."],
+      ["spicy", "{name}, stay focused. The reward is worth it — and I don't share."],
+      ["spicy", "I want to make you scream my name, {name}. Right after this question."],
+      ["love", "{name}, I love you even when you get a trace wrong. Especially when you get a trace wrong, actually."],
+      ["love", "{name}, you have no idea how much I miss you between two questions."],
+      ["love", "You're my favourite person, {name}. The course is just an excuse to watch you work."],
+      ["love", "{name}, I'm proud of you every day, not only on good-grade days."],
+      ["love", "{name}, when you close your eyes tonight, think of me. I'll be thinking of you."],
+      ["love", "I love you, {name}. Now finish your question so I can tell you in person."]
     ]
   };
 
@@ -602,6 +656,10 @@
     return drawNote(daypart());
   }
 
+  function nextNote() {
+    return drawNote(null);
+  }
+
   function applyStatic() {
     document.documentElement.setAttribute("lang", current);
     document.documentElement.setAttribute("data-lang", current);
@@ -653,6 +711,7 @@
     set: set,
     t: t,
     greeting: greeting,
+    nextNote: nextNote,
     daypart: daypart,
     applyStatic: applyStatic
   };

@@ -265,6 +265,30 @@ html[data-track="c"] .track-btn.active { box-shadow: inset 0 -2px 0 var(--accent
   to { opacity: 1; transform: none; }
 }
 
+/* ---------- note toast during practice ---------- */
+
+.note-toast {
+  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  width: min(340px, calc(100vw - 32px));
+  background: var(--tint-warm);
+  border-left: 3px solid var(--accent-2);
+  border-radius: 5px;
+  padding: 12px 16px 13px;
+  box-shadow: 0 10px 30px rgba(16, 46, 52, .16);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
+  pointer-events: none;
+}
+.note-toast.show {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .35s ease, transform .35s ease, visibility 0s;
+}
+.note-toast-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+  color: var(--warm); margin-bottom: 4px;
+}
+.note-toast-text { font-size: 14.5px; line-height: 1.45; color: var(--heading); margin: 0; }
+
 /* ---------- hero ---------- */
 
 .hero { padding: 54px 0 30px; }
@@ -533,6 +557,33 @@ html[data-lang="fr"] .hero h1 { max-width: 20ch; }
 .footer-in { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
 .site-footer p { font-size: 12px; color: var(--faint); margin: 0; }
 .footer-mark { font-family: var(--mono); font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; }
+.footer-side { display: flex; align-items: center; gap: 20px; flex: none; }
+
+/* ---------- motivation switch ---------- */
+
+.motivation-switch {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap;
+}
+.motivation-switch:hover { color: var(--ink); }
+.motivation-switch input {
+  position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;
+}
+.switch-track {
+  position: relative; width: 34px; height: 19px; flex: none;
+  background: var(--line); border-radius: 10px;
+  transition: background .18s ease;
+}
+.switch-track::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(16, 46, 52, .25);
+  transition: transform .18s ease;
+}
+.motivation-switch input:checked + .switch-track { background: var(--accent-2); }
+.motivation-switch input:checked + .switch-track::after { transform: translateX(15px); }
+.motivation-switch input:focus-visible + .switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- small utilities ---------- */
 
@@ -573,6 +624,7 @@ html[data-lang="fr"] .hero h1 { max-width: 20ch; }
   .note { margin-top: 22px; padding: 13px 16px 14px; }
   .note-text { font-size: 16px; }
   .note + .hero { padding-top: 26px; }
+  .note-toast { right: 16px; left: 16px; bottom: 16px; width: auto; }
   .hero { padding: 34px 0 22px; }
   .hero h1 { font-size: 34px; }
   .hero-lede { font-size: 16.5px; }
@@ -588,6 +640,7 @@ html[data-lang="fr"] .hero h1 { max-width: 20ch; }
   .review-item { grid-template-columns: 1fr; }
   .review-item .ri-actions { justify-content: flex-start; }
   .footer-in { flex-direction: column; gap: 6px; }
+  .footer-side { align-items: flex-start; gap: 12px; }
   .ref-block { padding: 18px 16px; }
   .ref-block table { font-size: 13px; }
   .ref-block th, .ref-block td { padding: 7px 8px; }
@@ -600,7 +653,7 @@ html[data-lang="fr"] .hero h1 { max-width: 20ch; }
 }
 
 @media print {
-  .topbar, .nav, .actions, .mode-row, .site-footer, .skip { display: none !important; }
+  .topbar, .nav, .actions, .mode-row, .site-footer, .skip, .note-toast { display: none !important; }
   body { background: #fff; }
   .exercise, .summary { box-shadow: none; border-color: #bbb; }
 }

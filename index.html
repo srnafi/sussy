@@ -59,9 +59,21 @@ try {
 <footer class="site-footer">
   <div class="wrap footer-in">
     <p data-i18n="footer.text" data-i18n-html>Construit à partir des diaporamas <em>Algo et Prog</em> (S2–S16), d'<em>Algo et Prog I</em>, des diaporamas <em>Python 1–3</em>, du cours d'<em>Algèbre 1</em> (diaporamas et TD de CHAHED Abdelaziz) et du cours d'<em>Électronique numérique</em> (cours et TD de Yassir Maataoui, FPL Larache). Compagnon d'entraînement, sans affiliation avec les cours.</p>
-    <p class="footer-mark">Lunyx</p>
+    <div class="footer-side">
+      <label class="motivation-switch">
+        <input type="checkbox" id="motivationToggle" checked>
+        <span class="switch-track" aria-hidden="true"></span>
+        <span data-i18n="motivation.label">Mots doux</span>
+      </label>
+      <p class="footer-mark">Lunyx</p>
+    </div>
   </div>
 </footer>
+
+<div class="note-toast" id="noteToast" aria-hidden="true">
+  <div class="note-toast-label"></div>
+  <p class="note-toast-text"></p>
+</div>
 
 <script src="js/data/sections.js"></script>
 <script src="js/data/foundations.js"></script>
