@@ -16,7 +16,7 @@
       "nav.review": "Révision",
       "nav.reference": "Mémo",
       "nav.stats": "Progression",
-      "footer.text": "Construit à partir des diaporamas <em>Algo et Prog</em> (S2–S16), d'<em>Algo et Prog I</em>, des diaporamas <em>Python 1–3</em>, du cours d'<em>Algèbre 1</em> (diaporamas et TD de CHAHED Abdelaziz) et du cours d'<em>Électronique numérique</em> (cours et TD de Yassir Maataoui, FPL Larache). Compagnon d'entraînement, sans affiliation avec les cours.",
+      "footer.text": "Construit à partir des supports du semestre 1 (FPL Larache) : <em>Algo et Prog</em>, <em>Python</em>, <em>Algèbre 1</em>, <em>Analyse 1</em>, <em>Architecture des ordinateurs</em>, <em>Électronique numérique</em> et <em>MTU</em>. Compagnon d'entraînement, sans affiliation avec les cours.",
       "footer.mark": "Lunyx",
 
       "type.mcq": "QCM",
@@ -189,7 +189,7 @@
       "nav.review": "Review",
       "nav.reference": "Reference",
       "nav.stats": "Progress",
-      "footer.text": "Built from the <em>Algo et Prog</em> decks (S2–S16), <em>Algo et Prog I</em>, the <em>Python 1–3</em> decks, the <em>Algèbre 1</em> course (CHAHED Abdelaziz's decks and TD sheets), and the <em>Électronique numérique</em> course (Yassir Maataoui's lectures and TD sheets, FPL Larache). Practice companion, not affiliated with the courses.",
+      "footer.text": "Built from the Semester 1 course materials (FPL Larache): <em>Algo &amp; Prog</em>, <em>Python</em>, <em>Algebra 1</em>, <em>Analysis 1</em>, <em>Computer Architecture</em>, <em>Digital Electronics</em>, and <em>MTU</em>. Practice companion, not affiliated with the courses.",
       "footer.mark": "Lunyx",
 
       "type.mcq": "Multiple choice",

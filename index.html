@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Algo et Prog — Entraînement</title>
-<meta name="description" content="Entraînement interactif pour l'Algorithmique et Programmation et pour Python : 393 exercices sur les algorithmes, le C, les conditions, les organigrammes, les boucles, les tableaux, les listes, les dictionnaires et les fonctions, avec indices et corrigés pas à pas. Trois parcours : Algo, C et Python.">
+<title>Algo et Prog - Entraînement</title>
+<meta name="description" content="Entraînement interactif pour le semestre 1 : algo, C, Python, algèbre, analyse, architecture des ordinateurs, électronique numérique et MTU. Fiches de cours simples, exercices corrigés, quiz et révision.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230b5563'/%3E%3Cpath d='M5 8h14M5 12h9M5 16h11' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='16' r='2' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
@@ -39,10 +39,13 @@ try {
       <button type="button" class="track-btn" data-track-btn="c" aria-pressed="false">C</button>
       <button type="button" class="track-btn" data-track-btn="python" aria-pressed="false">Python</button>
     </div>
-    <nav class="nav" aria-label="Main">
+        <nav class="nav" aria-label="Main">
       <a href="#/" data-nav="home" data-i18n="nav.home">Entraînement</a>
-      <a href="#/algebra" data-nav="algebra">Algèbre</a>
+            <a href="#/algebra" data-nav="algebra">Algèbre</a>
+      <a href="#/analysis" data-nav="analysis">Analyse</a>
       <a href="#/digital" data-nav="digital">Numérique</a>
+      <a href="#/archi" data-nav="archi">Archi</a>
+      <a href="#/mtu" data-nav="mtu">MTU</a>
       <a href="#/review" data-nav="review"><span data-i18n="nav.review">Révision</span> <span class="nav-badge" id="reviewBadge" hidden>0</span></a>
       <a href="#/reference" data-nav="reference" data-i18n="nav.reference">Mémo</a>
       <a href="#/stats" data-nav="stats" data-i18n="nav.stats">Progression</a>
@@ -58,7 +61,7 @@ try {
 
 <footer class="site-footer">
   <div class="wrap footer-in">
-    <p data-i18n="footer.text" data-i18n-html>Construit à partir des diaporamas <em>Algo et Prog</em> (S2–S16), d'<em>Algo et Prog I</em>, des diaporamas <em>Python 1–3</em>, du cours d'<em>Algèbre 1</em> (diaporamas et TD de CHAHED Abdelaziz) et du cours d'<em>Électronique numérique</em> (cours et TD de Yassir Maataoui, FPL Larache). Compagnon d'entraînement, sans affiliation avec les cours.</p>
+        <p data-i18n="footer.text" data-i18n-html>Construit à partir des supports du semestre 1 (FPL Larache) : <em>Algo et Prog</em>, <em>Python</em>, <em>Algèbre 1</em>, <em>Analyse 1</em>, <em>Architecture des ordinateurs</em>, <em>Électronique numérique</em> et <em>MTU</em>. Compagnon d'entraînement, sans affiliation avec les cours.</p>
     <div class="footer-side">
       <label class="motivation-switch">
         <input type="checkbox" id="motivationToggle" checked>
@@ -114,6 +117,32 @@ try {
 <script src="js/data/digital/exercises-td4.js"></script>
 <script src="js/data/digital/exercises-td5.js"></script>
 <script src="js/data/digital/exercises-exams.js"></script>
+<script src="js/data/analysis/index.js"></script>
+<script src="js/data/analysis/ch1-suites.js"></script>
+<script src="js/data/analysis/ch2-limites.js"></script>
+<script src="js/data/analysis/ch3-continuite.js"></script>
+<script src="js/data/analysis/ch4-derivabilite.js"></script>
+<script src="js/data/analysis/ch5-monotones.js"></script>
+<script src="js/data/analysis/ch6-convexite.js"></script>
+<script src="js/data/analysis/exercises-td1.js"></script>
+<script src="js/data/analysis/exercises-td2.js"></script>
+<script src="js/data/analysis/exercises-td5.js"></script>
+<script src="js/data/analysis/exercises-exams.js"></script>
+<script src="js/data/archi/index.js"></script>
+<script src="js/data/archi/ch1-systemes.js"></script>
+<script src="js/data/archi/ch2-codage.js"></script>
+<script src="js/data/archi/ch3-cpu.js"></script>
+<script src="js/data/archi/ch4-memoires.js"></script>
+<script src="js/data/archi/exercises-td1.js"></script>
+<script src="js/data/archi/exercises-td2.js"></script>
+<script src="js/data/archi/exercises-td3.js"></script>
+<script src="js/data/archi/exercises-exams.js"></script>
+<script src="js/data/mtu/index.js"></script>
+<script src="js/data/mtu/ch1-universite.js"></script>
+<script src="js/data/mtu/ch2-apprentissage.js"></script>
+<script src="js/data/mtu/ch3-recherche.js"></script>
+<script src="js/data/mtu/ch4-traitement.js"></script>
+<script src="js/data/mtu/exercises.js"></script>
 <script src="js/data/fr/topics.js"></script>
 <script src="js/data/fr/sections.js"></script>
 <script src="js/data/fr/foundations.js"></script>
@@ -141,6 +170,9 @@ try {
 <script src="js/engine.js"></script>
 <script src="js/algebra.js"></script>
 <script src="js/digital.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/archi.js"></script>
+<script src="js/mtu.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

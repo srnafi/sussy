@@ -828,6 +828,27 @@
       focusMain();
       return;
     }
+    if (parts[0] === "analysis") {
+      setActiveNav("analysis");
+      if (window.Analysis) window.Analysis.route(parts);
+      else renderNotFound();
+      focusMain();
+      return;
+    }
+    if (parts[0] === "archi") {
+      setActiveNav("archi");
+      if (window.Archi) window.Archi.route(parts);
+      else renderNotFound();
+      focusMain();
+      return;
+    }
+    if (parts[0] === "mtu") {
+      setActiveNav("mtu");
+      if (window.MTU) window.MTU.route(parts);
+      else renderNotFound();
+      focusMain();
+      return;
+    }
     if (parts[0] === "section" && parts[1]) { renderSection(parts[1]); focusMain(); return; }
     if (parts[0] === "practice" && parts[1]) {
       var mode = parts[2] || "all";
