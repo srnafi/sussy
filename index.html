@@ -28,20 +28,28 @@ try {
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#/" data-i18n-aria="brand.home" aria-label="Algo et Prog Entraînement, accueil">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="17" r="2"/></svg>
-      </span>
-      <span class="brand-text"><b>Algo et Prog</b><span data-i18n="brand.sub">Entraînement</span></span>
-    </a>
-    <div class="track-switch" role="group" data-i18n-aria="track.label" aria-label="Parcours">
-      <button type="button" class="track-btn" data-track-btn="algo" aria-pressed="true">Algo</button>
-      <button type="button" class="track-btn" data-track-btn="c" aria-pressed="false">C</button>
-      <button type="button" class="track-btn" data-track-btn="python" aria-pressed="false">Python</button>
+    <div class="topbar-row topbar-row-main">
+      <a class="brand" href="#/" data-i18n-aria="brand.home" aria-label="Algo et Prog - accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="17" r="2"/></svg>
+        </span>
+        <span class="brand-text"><b>Algo et Prog</b><span data-i18n="brand.sub">Entraînement</span></span>
+      </a>
+      <div class="topbar-controls">
+        <div class="track-switch" role="group" data-i18n-aria="track.label" aria-label="Parcours">
+          <button type="button" class="track-btn" data-track-btn="algo" aria-pressed="true">Algo</button>
+          <button type="button" class="track-btn" data-track-btn="c" aria-pressed="false">C</button>
+          <button type="button" class="track-btn" data-track-btn="python" aria-pressed="false">Python</button>
+        </div>
+        <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Langue">
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </div>
-        <nav class="nav" aria-label="Main">
-      <a href="#/" data-nav="home" data-i18n="nav.home">Entraînement</a>
-            <a href="#/algebra" data-nav="algebra">Algèbre</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home" data-i18n="nav.home">Accueil</a>
+      <a href="#/algebra" data-nav="algebra">Algèbre</a>
       <a href="#/analysis" data-nav="analysis">Analyse</a>
       <a href="#/digital" data-nav="digital">Numérique</a>
       <a href="#/archi" data-nav="archi">Archi</a>
@@ -50,10 +58,6 @@ try {
       <a href="#/reference" data-nav="reference" data-i18n="nav.reference">Mémo</a>
       <a href="#/stats" data-nav="stats" data-i18n="nav.stats">Progression</a>
     </nav>
-    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Langue">
-      <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="true">FR</button>
-      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
-    </div>
   </div>
 </header>
 
