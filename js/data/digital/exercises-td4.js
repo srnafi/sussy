@@ -60,5 +60,47 @@
         `<p><strong>Z</strong> = <strong>ā·b̄·d + ā·b·c + a·b̄·c + a·b·c̄ + a·d̄ + b·d̄</strong>.</p>` +
         K({ title: "Z", corner: "DC\\BA", rows: ["00","01","11","10"], cols: ["00","01","11","10"], values: [["0","1","1","1"],["1","0","1","0"],["1","1","0","1"],["0","1","1","1"]] })
     }
+    ,
+    {
+      id: "dig-td4-06",
+      chapter: "ch4",
+      num: 6,
+      td: "TD4",
+      tdTitle: "TD 4 : SDP, PDS et Karnaugh",
+      title: "Exemples difficiles Karnaugh (4 variables)",
+      difficulty: 4,
+      importance: 5,
+      statement: `<p>Pour les fonctions F7, F8, F10 du TD 4 (tableaux de Karnaugh 4 variables), donner une expression simplifiée.</p>
+      <p>Rappel : on regroupe les 1 par puissances de 2 (1,2,4,8,16), le plus grand possible, en utilisant les bords (le tableau est enroulé).</p>`,
+      hint: `<p>Regarde d'abord les groupes de 4 ou 8. Vérifie les bords gauche/droite et haut/bas. Chaque groupe doit garder seulement les variables qui ne changent pas.</p>`,
+      solution: `<p><strong>Méthode (à appliquer sur les K-map du TD) :</strong></p>
+      <ul>
+        <li><strong>F7</strong> : repérer les colonnes AB=01 et AB=00 qui forment des blocs avec DC ; un regroupement typique donne une somme avec des termes du type <span class="ov">A</span>C + ... (selon la carte exacte).</li>
+        <li><strong>F8</strong> : chercher les groupes verticaux (même AB sur plusieurs DC) et les paquets de 4.</li>
+        <li><strong>F10</strong> : attention aux 1 aux coins/bords (enroulement).</li>
+      </ul>
+      <p>Pour chaque groupe : écrire le produit des variables constantes. Exemple : groupe où A=0, C=1 et les autres varient => <span class="ov">A</span>C.</p>
+      <p><em>Conseil examen :</em> dessine les boucles sur le tableau, puis vérifie que chaque 1 est couvert au moins une fois et qu'aucun groupe n'est inutile.</em></p>`
+    },
+    {
+      id: "dig-td4-07",
+      chapter: "ch4",
+      num: 7,
+      td: "TD4",
+      tdTitle: "TD 4 : SDP, PDS et Karnaugh",
+      title: "Passage SDP/PDS via table de vérité (ex. 4 du TD)",
+      difficulty: 3,
+      importance: 5,
+      statement: `<p>Exercice type TD 4 :</p>
+      <ol>
+        <li>Établir la table de vérité de la SDP standard : AB&#772;C + A&#772;BC + ABC.</li>
+        <li>Établir la table de vérité du PDS standard : (A+ B&#772;)(B+ A&#772;)(A+B).</li>
+        <li>À partir d'un PDS, construire la table puis déduire la SDP équivalente (et inversement).</li>
+      </ol>`,
+      hint: `<p>Pour une SDP : les mintermes donnent les lignes où F=1. Pour un PDS : les maxtermes donnent les lignes où F=0. Les lignes restantes donnent l'autre forme.</p>`,
+      solution: `<p><strong>1.</strong> AB&#772;C = 1 quand A=1,B=0,C=1 (m5). A&#772;BC = 1 quand A=0,B=1,C=1 (m3). ABC = 1 quand A=1,B=1,C=1 (m7). Donc F=1 pour m3,m5,m7 et 0 sinon.</p>
+      <p><strong>2.</strong> (A+B&#772;) est faux quand A=0,B=1. (B+A&#772;) est faux quand A=1,B=0. (A+B) est faux quand A=0,B=0. Les zéros sont donc aux lignes correspondantes ; le reste vaut 1.</p>
+      <p><strong>3.</strong> Conversion : écrire la table, lister les lignes F=1 => SDP (somme des mintermes). Lister les lignes F=0 => PDS (produit des maxtermes). Les deux sont équivalentes.</p>`
+    }
   );
 })();

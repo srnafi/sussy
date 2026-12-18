@@ -108,6 +108,51 @@
       <p>= 1·(2+x)^{-1}·(-cos x) + 3·(-(2+x)^{-2})·(-sin x) + 3·2(2+x)^{-3}·(cos x) + 1·(-6(2+x)^{-4})·(sin x)</p>
       <p>= -cos(x)/(2+x) + 3sin(x)/(2+x)^2 + 6cos(x)/(2+x)^3 - 6sin(x)/(2+x)^4.</p>
       <p><strong>5.</strong> q est C^∞ sur R \\ {-2}, p est C^∞ sur R, donc h est C^3 sur un voisinage de 0. Par continuité de h^{(3)} en 0 : lim_{x→0} h^{(3)}(x)=h^{(3)}(0)= -cos(0)/2 + 0 + 6cos(0)/8 - 0 = -1/2 + 3/4 = <strong>1/4</strong>.</p>`}
+    ,
+    { id:"an-ex-07", chapter:"ch2", num:7, td:"EXAM", tdTitle:"Examens & suppléments", pdfNum:"S1",
+      difficulty:3, importance:5,
+      statement:`<p>Calculer les limites suivantes :</p>
+      <ol><li>lim_{x→+∞} (2x^2 - x + 1) / (x^2 + 3)</li><li>lim_{x→0} (e^x - 1) / (2x)</li><li>lim_{x→0} (1 - cos x) / x^2</li></ol>`,
+      hint:"Terme dominant pour 1. Limites usuelles pour 2 et 3.",
+      solution:`<p><strong>1.</strong> On factorise par x^2 : (2 - 1/x + 1/x^2)/(1 + 3/x^2) → <strong>2</strong>.</p>
+      <p><strong>2.</strong> (e^x - 1)/x → 1, donc (e^x-1)/(2x)= (1/2)(e^x-1)/x → <strong>1/2</strong>.</p>
+      <p><strong>3.</strong> Limite usuelle : (1-cos x)/x^2 → <strong>1/2</strong>.</p>` },
+    { id:"an-ex-08", chapter:"ch4", num:8, td:"EXAM", tdTitle:"Examens & suppléments", pdfNum:"S2",
+      difficulty:4, importance:5,
+      statement:`<p>Soit f(x)=x*e^x.</p><ol><li>Calculer f'(x) et f''(x).</li><li>Étudier les variations de f sur R.</li><li>Donner l'équation de la tangente au point d'abscisse 0.</li></ol>`,
+      hint:"Produit (u*v)' = u'v+uv'.",
+      solution:`<p><strong>1.</strong> f'(x)=1*e^x + x*e^x = (1+x)e^x. f''(x)=e^x + (1+x)e^x = (2+x)e^x.</p>
+      <p><strong>2.</strong> e^x > 0, donc le signe de f' est le signe de (1+x). f' < 0 sur ]-∞,-1[, f' > 0 sur ]-1,+∞[. Donc f décroît puis croît. Minimum en x=-1 : f(-1)=-1/e.</p>
+      <p><strong>3.</strong> f(0)=0, f'(0)=1. Tangente : y = f(0)+f'(0)(x-0)= <strong>x</strong>.</p>` },
+    { id:"an-ex-09", chapter:"ch5", num:9, td:"EXAM", tdTitle:"Examens & suppléments", pdfNum:"S3",
+      difficulty:4, importance:5,
+      statement:`<p>Soit g(x)=ln(x) + x - 2 sur ]0,+∞[.</p><ol><li>Étudier les variations de g.</li><li>Montrer que l'équation g(x)=0 admet une unique solution α dans ]1,2[.</li><li>Donner le signe de g(x).</li></ol>`,
+      hint:"g'(x)=1/x + 1.",
+      solution:`<p><strong>1.</strong> g est dérivable sur ]0,+∞[ et g'(x)=1/x + 1 > 0. Donc g est strictement croissante.</p>
+      <p><strong>2.</strong> g est continue et strictement croissante. g(1)=0+1-2=-1 < 0. g(2)=ln(2)+2-2=ln(2)>0. Donc par TVI, il existe un unique α dans ]1,2[ tel que g(α)=0.</p>
+      <p><strong>3.</strong> Comme g est croissante : pour x < α, g(x) < 0 ; pour x > α, g(x) > 0.</p>` },
+    { id:"an-ex-10", chapter:"ch6", num:10, td:"EXAM", tdTitle:"Examens & suppléments", pdfNum:"S4",
+      difficulty:3, importance:4,
+      statement:`<p>Soit h(x)=x^2 - 2x + 3.</p><ol><li>Calculer h''(x).</li><li>h est-elle convexe ou concave sur R ?</li><li>En déduire la position de la courbe par rapport à sa tangente en 1.</li></ol>`,
+      hint:"h'' constante.",
+      solution:`<p><strong>1.</strong> h'(x)=2x-2, h''(x)=2.</p>
+      <p><strong>2.</strong> h''(x)=2 >= 0, donc h est <strong>convexe</strong> sur R.</p>
+      <p><strong>3.</strong> Une fonction convexe est au-dessus de ses tangentes. Tangente en 1 : h(1)=2, h'(1)=0 donc y=2. Ainsi h(x) >= 2 pour tout x (ce qui est vrai car (x-1)^2+2 >= 2).</p>` },
+    { id:"an-ex-11", chapter:"ch3", num:11, td:"EXAM", tdTitle:"Examens & suppléments", pdfNum:"S5",
+      difficulty:4, importance:5,
+      statement:`<p>Montrer que l'équation cos(x)=x admet une unique solution dans [0,1].</p>`,
+      hint:"Pose f(x)=cos(x)-x.",
+      solution:`<p>Soit f(x)=cos(x)-x. f est continue sur [0,1].</p>
+      <p>f(0)=1 > 0, f(1)=cos(1)-1 < 0 (car cos(1) < 1). Donc TVI => il existe au moins une solution.</p>
+      <p>f'(x)=-sin(x)-1. Sur [0,1], sin(x) >= 0 donc f'(x) <= -1 < 0. f est strictement décroissante.</p>
+      <p>Conclusion : la solution est <strong>unique</strong> dans [0,1].</p>` },
+    { id:"an-ex-12", chapter:"ch4", num:12, td:"EXAM", tdTitle:"Examens & suppléments", pdfNum:"S6",
+      difficulty:3, importance:4,
+      statement:`<p>Utiliser le théorème des accroissements finis pour montrer que pour tout x > 0 : 1/(1+x) <= ln(1+x) - ln(x) <= 1/x.</p>`,
+      hint:"Appliquer le TAF à ln sur [x, x+1].",
+      solution:`<p>Soit f(t)=ln(t) sur [x, x+1], avec x>0. f est continue sur [x,x+1] et dérivable sur ]x,x+1[.</p>
+      <p>TAF : il existe c dans ]x,x+1[ tel que f(x+1)-f(x)=f'(c)(1), donc ln(x+1)-ln(x)=1/c.</p>
+      <p>Comme x < c < x+1, on a 1/(x+1) <= 1/c <= 1/x. D'où <strong>1/(1+x) <= ln(1+x)-ln(x) <= 1/x</strong>.</p>` }
   ];
   A.exercises = A.exercises.concat(ex);
 })();

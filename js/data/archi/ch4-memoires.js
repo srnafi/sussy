@@ -51,6 +51,19 @@
         {t:"example", title:"Impact concret", statement:"Un PC avec SSD démarre en 10-20 s, avec HDD souvent en 1-2 min.", solution:"Le SSD lit les données presque instantanément, sans pièce mécanique."},
         {t:"warn", html:"Les deux sont non volatils : ils gardent les données quand l'ordinateur est éteint."}
       ],
-      exam:"Comparer HDD et SSD (vitesse, prix, technologie)." }
+      exam: "Savoir calculer une taille mémoire à partir du nombre de bits d'adresse."
+    },
+    {
+      id: "ar17b", chapter: "ch4", num: 5, title: "Exemples difficiles : calcul d'adressage", difficulty: 3, importance: 5,
+      summary: "Les exercices d'examen sur la mémoire sont souvent des calculs : adresses, capacité, mots.",
+      blocks: [
+        { t: "p", html: "Formule clé : <strong>nombre de cases = 2^(nombre de bits d'adresse)</strong>." },
+        { t: "example", title: "Adresse -> capacité", statement: "Un bus d'adresses a 16 fils. Chaque case contient 1 octet. Quelle capacité maximale ?", solution: "16 fils => 2^16 adresses = 65 536 cases.<br>1 case = 1 octet, donc capacité = 65 536 octets = 64 Ko." },
+        { t: "example", title: "Capacité -> bits d'adresse", statement: "Une mémoire fait 1 Mo. Combien de bits d'adresse faut-il (adressage par octet) ?", solution: "1 Mo = 2^20 octets = 1 048 576 cases.<br>Il faut donc <strong>20 bits d'adresse</strong>." },
+        { t: "example", title: "Mots mémoire", statement: "Mémoire de 256 Ko, mot de 16 bits. Combien de mots ?", solution: "256 Ko = 256 * 1024 = 262 144 octets.<br>Un mot de 16 bits = 2 octets.<br>Nombre de mots = 262 144 / 2 = <strong>131 072 mots</strong>." },
+        { t: "warn", html: "Vérifie toujours l'unité : bit, octet, Ko, Mo. 1 octet = 8 bits." }
+      ],
+      exam:"Très classique : calculer capacité/adresses. Fais les conversions proprement."
+    }
   );
 })();

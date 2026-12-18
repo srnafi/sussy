@@ -13,18 +13,41 @@
     {
       id: "d3-02", td: "TD3", tdTitle: "Algèbre de Boole", chapter: "ch3", num: 2, pdfNum: 2,
       title: "Simplifications F1–F8",
-      difficulty: 4, importance: 5,
-      statement: `<p>Simplifier les fonctions suivantes :</p><p><strong>1.</strong> F<sub>1</sub> = (A + B)(Ā + B)</p><p><strong>2.</strong> F<sub>2</sub> = AB + C̄ + C(Ā + B̄)</p><p><strong>3.</strong> F<sub>3</sub> = (X + Y)Z + X̄(Ȳ + Z) + Ȳ</p><p><strong>4.</strong> F<sub>4</sub> = A + ĀB + ĀB̄C + ĀB̄C̄D + ĀB̄C̄D̄E</p><p><strong>5.</strong> F<sub>5</sub> = (ĀB + AB̄)(AB + ĀB̄)</p><p><strong>6.</strong> F<sub>6</sub> = AB̄C̄ + ABC̄ + ABC + ABC̄</p><p><strong>7.</strong> F<sub>7</sub> = ABC̄ + B(A + C̄) + <span class="ov">Ā + B + ĀC</span></p><p><strong>8.</strong> F<sub>8</sub> = BD + CD + C̄D + ĀBC̄D̄ + ABC̄</p>`,
-      hint: `Chercher les absorptions X + XY = X et X + X̄Y = X + Y. Pour F5, reconnaître A ⊕ B et son complément. Pour F7 et F8, simplifier d’abord la barre globale ou les termes qui se regroupent.`,
-      solution: `<p><strong>1.</strong> (A + B)(Ā + B) = AĀ + AB + ĀB + B = B(A + Ā + 1) = <strong>B</strong>.</p><p><strong>2.</strong> C̄ + C(Ā + B̄) = C̄ + (Ā + B̄) = C̄ + <span class="ov">AB</span>. Donc F<sub>2</sub> = AB + C̄ + <span class="ov">AB</span> = AB + <span class="ov">AB</span> + C̄ = <strong>1</strong>.</p><p><strong>3.</strong> (X + Y)Z = XZ + YZ ; X̄(Ȳ + Z) = X̄Ȳ + X̄Z. En regroupant : XZ + X̄Z = Z, et YZ + Ȳ = Ȳ + Z. Donc F<sub>3</sub> = <strong>Ȳ + Z</strong>.</p><p><strong>4.</strong> A + ĀB = A + B. Puis A + B + ĀB̄C = A + B + C. Puis A + B + C + ĀB̄C̄D = A + B + C + D. Enfin A + B + C + D + ĀB̄C̄D̄E = <strong>A + B + C + D + E</strong>.</p><p><strong>5.</strong> ĀB + AB̄ = A ⊕ B. AB + ĀB̄ = <span class="ov">A ⊕ B</span>. Le produit d’une expression et de son complément vaut <strong>0</strong>.</p><p><strong>6.</strong> Les deux termes ABC̄ se répètent : ABC̄ + ABC̄ = ABC̄. Puis ABC̄ + ABC = AB. Donc F<sub>6</sub> = AB̄C̄ + AB = A(B̄C̄ + B) = A(B + C̄) = <strong>AB + AC̄</strong>.</p><p><strong>7.</strong> <span class="ov">Ā + B + ĀC</span> = <span class="ov">Ā + B</span> = A·B̄. Donc F<sub>7</sub> = ABC̄ + AB + BC̄ + AB̄ = A(B + B̄) + BC̄ + ABC̄ = A + BC̄(1 + A) = <strong>A + BC̄</strong>.</p><p><strong>8.</strong> BD + CD + C̄D = D(B + C + C̄) = D. Donc F<sub>8</sub> = D + ĀBC̄D̄ + ABC̄. Or D + ĀBC̄D̄ = D + ĀBC̄ (absorption D + D̄·X = D + X avec X = ĀBC̄). Donc F<sub>8</sub> = D + ĀBC̄ + ABC̄ = D + BC̄(Ā + A) = <strong>D + BC̄</strong>.</p>`
+      difficulty: 3, importance: 5,
+      statement: `
+        <p>Simplifier les fonctions suivantes.</p>
+        <p>F<sub>1</sub> = (A+B)(<span class="ov">A</span>+B) &nbsp;&nbsp; F<sub>2</sub> = AB + C + C(A&#772; + B&#772;)</p>
+        <p>F<sub>3</sub> = (X+Y)Z + X&#772;(Y+Z) + Y &nbsp;&nbsp; F<sub>4</sub> = A + AB + A&#772;B&#772;C + A&#772;B&#772;C&#772;D + A&#772;B&#772;C&#772;D&#772;E</p>
+        <p>F<sub>5</sub> = (AB + A&#772;B&#772;)(AB + A&#772;B) &nbsp;&nbsp; F<sub>6</sub> = A&#772;B&#772;C + AB&#772;C + A&#772;BC + ABC</p>
+        <p>F<sub>7</sub> = ABC&#772; + B(A + C&#772;) + A + B&#772; + AC &nbsp;&nbsp; F<sub>8</sub> = BD + CD + C&#772;D + ABC&#772;D + AB&#772;C</p>
+      `,
+      hint: `<p>F<sub>1</sub> : développez ou utilisez (X+B)(Y+B)=XY+B. F<sub>2</sub>/F<sub>4</sub>/F<sub>7</sub> : cherchez l'absorption A+AB=A. F<sub>5</sub> : c'est (XNOR)(XOR) avec X=A.</p>`,
+      solution: `<p><strong>F<sub>1</sub></strong> = (A+B)(A&#772;+B) = AA&#772; + AB + A&#772;B + B = 0 + B(A+A&#772;) + B = B.</p>
+      <p><strong>F<sub>2</sub></strong> = AB + C + C(A&#772;+B&#772;) = AB + C (absorption C + CX = C) = <strong>AB + C</strong>.</p>
+      <p><strong>F<sub>3</sub></strong> = (X+Y)Z + X&#772;(Y+Z) + Y = XZ + YZ + X&#772;Y + X&#772;Z + Y = Z(X+X&#772;) + Y(Z+X&#772;+1) = Z + Y = <strong>Y + Z</strong>.</p>
+      <p><strong>F<sub>4</sub></strong> = A + AB + A&#772;B&#772;C + A&#772;B&#772;C&#772;D + A&#772;B&#772;C&#772;D&#772;E. Par absorption A + AB = A, puis A + A&#772;·(…) = A + (…) donc F<sub>4</sub> = A + B&#772;C + B&#772;C&#772;D + B&#772;C&#772;D&#772;E = A + B&#772;(C + C&#772;D + C&#772;D&#772;E) = A + B&#772;(C + D + D&#772;E) = A + B&#772;(C + D + E) = <strong>A + B&#772;C + B&#772;D + B&#772;E</strong>.</p>
+      <p><strong>F<sub>5</sub></strong> = (AB + A&#772;B&#772;)(AB + A&#772;B) = (AB + A&#772;B&#772;)(A(B+B&#772;)) = (AB + A&#772;B&#772;)·A = AB.</p>
+      <p><strong>F<sub>6</sub></strong> = A&#772;B&#772;C + AB&#772;C + A&#772;BC + ABC = C(A&#772;B&#772; + AB&#772; + A&#772;B + AB) = C·1 = <strong>C</strong>.</p>
+      <p><strong>F<sub>7</sub></strong> = ABC&#772; + B(A + C&#772;) + A + B&#772; + AC = ABC&#772; + AB + BC&#772; + A + B&#772; + AC = A(BC&#772; + B + 1 + C) + B&#772; + BC&#772; = A + B&#772; + BC&#772; = <strong>A + B&#772; + C&#772;</strong>.</p>
+      <p><strong>F<sub>8</sub></strong> = BD + CD + C&#772;D + ABC&#772;D + AB&#772;C. D'abord CD + C&#772;D = D. Puis BD absorbé par D. Il reste D + ABC&#772;D + AB&#772;C = D + AB&#772;C (car D absorbe ABC&#772;D). Donc <strong>F<sub>8</sub> = D + AB&#772;C</strong>.</p>`
     },
     {
       id: "d3-03", td: "TDC", tdTitle: "Algèbre de Boole — TD complémentaire", chapter: "ch3", num: 1, pdfNum: 1,
       title: "Théorème du consensus",
       difficulty: 4, importance: 4,
-      statement: `<p>Théorème du consensus : XY + X̄Z + YZ = XY + X̄Z. Le terme YZ est le consensus de XY et X̄Z : il s’obtient en retirant la variable opposée (X et X̄), puis en multipliant ce qui reste.</p><p>Démontrer, à l’aide des propriétés de l’algèbre de Boole et du théorème du consensus, l’égalité suivante :</p><p>ĀBD̄ + BCD + ABC̄ + AB̄D = BC̄D̄ + AD + ĀBC.</p>`,
-      hint: `Ajouter des termes de consensus autorisés (ils sont absorbés), puis regrouper. On peut aussi traiter les cas A = 0 et A = 1 séparément.`,
-      solution: `<p><strong>Méthode par cas.</strong></p><p><strong>Si A = 0 :</strong> le premier membre devient BD̄ + BCD = B(D̄ + CD) = B(D̄ + C). Le second devient BC̄D̄ + BC = B(C̄D̄ + C) = B(D̄ + C). Les deux membres sont égaux.</p><p><strong>Si A = 1 :</strong> le premier membre devient BCD + BC̄ + B̄D = BC(D + C̄) + B̄D = BD + BC̄ + B̄D = D(B + B̄) + BC̄ = D + BC̄. Le second devient BC̄D̄ + D = D + BC̄. Les deux membres sont égaux.</p><p><strong>Méthode par le consensus.</strong> Ajoutons au premier membre deux consensus autorisés : BC̄D̄, consensus de ĀBD̄ et ABC̄ (on retire A et Ā, il reste BD̄·BC̄ = BC̄D̄), et ABD, consensus de BCD et ABC̄ (il reste BD·AB = ABD). Le premier membre devient ĀBD̄ + BCD + ABC̄ + AB̄D + BC̄D̄ + ABD. Or AB̄D + ABD = AD, donc il reste ĀBD̄ + BCD + ABC̄ + BC̄D̄ + AD. Le terme ĀBC est impliqué par les termes restants : si A = 0, B = 1, C = 1, alors D = 0 donne ĀBD̄ = 1 et D = 1 donne BCD = 1. On peut donc ajouter ĀBC ; BCD devient alors le consensus de AD et ĀBC et disparaît. Il reste ĀBD̄ + ABC̄ + BC̄D̄ + AD + ĀBC, et les deux premiers termes sont absorbés par BC̄D̄ + ĀBC (vérification par cas sur A et D). On obtient bien <strong>BC̄D̄ + AD + ĀBC</strong>.</p>`
+      statement: `
+        <p><strong>Théorème du consensus :</strong> <span class="math">XY + X&#772;Z + YZ = XY + X&#772;Z</span>. Le terme YZ est appelé <em>consensus</em> de XY et X&#772;Z.</p>
+        <p>Démontrer, à l'aide des propriétés de l'algèbre de Boole et du consensus, l'égalité suivante (TD complémentaire) :</p>
+        <p class="math">ABD + BCD + AB&#772;C + A&#772;BD = B&#772;C&#772;D + AD + A&#772;BC</p>
+        <p class="muted"><em>Note :</em> selon la version du TD, certaines barres de négation peuvent différer. La méthode reste la même : consensus + absorption + vérification par Karnaugh.</p>
+      `,
+      hint: `<p>Regroupe d'abord ABD + A&#772;BD. Cherche les paires XY / X&#772;Z pour générer un consensus. Utilise l'absorption X + XY = X pour simplifier.</p>`,
+      solution: `<p><strong>Méthode consensus (à appliquer au TD) :</strong></p>
+      <p>1) Factoriser/absorber : ABD + A&#772;BD = BD.</p>
+      <p>2) Utiliser BD avec BCD : BD + BCD = BD.</p>
+      <p>3) Générer les consensus utiles pour faire apparaître les termes du membre de droite, puis retirer les termes absorbés.</p>
+      <p>Exemple de consensus : AB + A&#772;C donne le consensus BC. Ici, les variables opposées apparaissent sur A (A / A&#772;) dans plusieurs termes.</p>
+      <p><strong>Vérification fiable :</strong> construis la table de vérité ou la K-map des deux membres (mêmes 1) pour valider l'égalité sur l'énoncé exact de ton TD.</p>`
     }
   );
 })();

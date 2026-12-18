@@ -11,9 +11,9 @@
   var K_EX_CH = "digital-ex-ch-v1";
   var K_EX_TD = "digital-ex-td-v1";
 
-  var TD_ORDER = { TD1: 1, TD2: 2, TD3: 3, TDC: 4, TD4: 5, TD5: 6, EXAM: 7 };
-  var TD_LABEL = { TD1: "TD 1", TD2: "TD 2", TD3: "TD 3", TDC: "TD compl.", TD4: "TD 4", TD5: "TD 5", EXAM: "Examens" };
-  var TD_SHORT = { TD1: "1", TD2: "2", TD3: "3", TDC: "C", TD4: "4", TD5: "5", EXAM: "EX" };
+  var TD_ORDER = { TD1: 1, TD2: 2, TD3: 3, TDC: 4, TD4: 5, TD5: 6, TD6: 7, EXAM: 8 };
+  var TD_LABEL = { TD1: "TD 1", TD2: "TD 2", TD3: "TD 3", TDC: "TD compl.", TD4: "TD 4", TD5: "TD 5", TD6: "TD 6", EXAM: "Examens" };
+  var TD_SHORT = { TD1: "1", TD2: "2", TD3: "3", TDC: "C", TD4: "4", TD5: "5", TD6: "6", EXAM: "EX" };
 
   function read(key, fallback) {
     try {

@@ -78,6 +78,18 @@
         {t:"example", title:"Mot en ASCII", statement:"Coder 'Hi' en ASCII (décimal).", solution:"H = 72, i = 105. Donc 72 105."},
         {t:"warn", html:"<strong>Piège :</strong> 'A' (65) et 'a' (97) sont différents. Le chiffre '0' a le code 48, pas 0."}
       ],
-      exam:"Savoir ce qu'est ASCII/UTF-8 et faire de petits codages/décodages." }
+      exam: "Savoir poser une addition binaire proprement et repérer une retenue."
+    },
+    {
+      id: "ar09b", chapter: "ch2", num: 6, title: "Exemples difficiles : IEEE 754 et overflow", difficulty: 4, importance: 4,
+      summary: "Deux pièges classiques : débordement en complément à 2 et codage des réels en IEEE 754.",
+      blocks: [
+        { t: "p", html: "Ces exercices font peur, mais ils suivent toujours la même méthode." },
+        { t: "example", title: "Overflow en complément à 2 (4 bits)", statement: "Sur 4 bits en C2 (plage -8 à +7), calculer 5 + 6.", solution: "5 = 0101, 6 = 0110. Somme : 1011. En C2 sur 4 bits, 1011 représente -5, pas 11. C'est un <strong>overflow</strong> : le vrai résultat (11) est hors plage. Signe inattendu (positif + positif donne négatif)." },
+        { t: "example", title: "Nombre réel en binaire puis IEEE 754", statement: "Coder 6,5 en binaire puis en IEEE 754 simple précision.", solution: "6 = 110. 0,5 = 0,1. Donc 6,5 = 110,1.<br>Normalisation : 110,1 = 1,101 × 2^2.<br>Signe = 0. Exposant biaisé = 2 + 127 = 129 = 10000001. Mantisse = 10100000000000000000000.<br>Résultat : <strong>0 10000001 10100000000000000000000</strong>." },
+        { t: "warn", html: "En C2, un overflow se voit quand deux nombres de même signe donnent un résultat de signe opposé." }
+      ],
+      exam:"Savoir expliquer un overflow et faire la méthode IEEE 754 étape par étape."
+    }
   );
 })();

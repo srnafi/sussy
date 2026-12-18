@@ -47,6 +47,18 @@
         ]},
         {t:"warn", html:"Un bon support ne contient pas tout ton texte. Il contient les points clés."}
       ],
-      exam:"Structure de base d'un exposé ou d'un rapport." }
+      exam: "Structure de base d'un exposé ou d'un rapport."
+    },
+    {
+      id: "mt12b", chapter: "ch4", num: 4, title: "Exemple difficile : résoudre un problème de maths", difficulty: 2, importance: 5,
+      summary: "Un exemple complet, pas juste la recette.",
+      blocks: [
+        { t: "p", html: "Beaucoup d'étudiants sautent directement au calcul. La méthode évite ça." },
+        { t: "example", title: "Problème : valeur absolue", statement: "Résoudre |2x - 3| < 5.", solution: "<strong>Comprendre :</strong> une valeur absolue < 5 veut dire 'distance à 0 plus petite que 5'.<br><strong>Plan :</strong> transformer en double inégalité.<br><strong>Faire :</strong> |2x-3| < 5 ⇔ -5 < 2x-3 < 5 ⇔ -2 < 2x < 8 ⇔ -1 < x < 4.<br><strong>Vérifier :</strong> x=0 donne | -3 |=3 < 5 OK. x=5 donne 7 < 5 non. Donc S = ]-1,4[." },
+        { t: "example", title: "Problème : organiser une réponse", statement: "On te demande 'Montrer que f est bijective'. Que doit contenir ta réponse ?", solution: "Pas juste une phrase. Il faut : définir f et son domaine, justifier continuité, calculer le signe de f' (monotonie stricte), donner les limites/image, puis conclure : 'donc f est une bijection de ... sur ...'." },
+        { t: "warn", html: "Une bonne réponse montre le raisonnement. Le résultat seul ne suffit souvent pas." }
+      ],
+      exam:"Savoir appliquer les 4 étapes sur un exercice concret."
+    }
   );
 })();

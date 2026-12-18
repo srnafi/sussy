@@ -42,5 +42,32 @@
       hint: `Repérer le mode des bascules (J = K = 1), la cascade des horloges et l’état décodé par la porte NON-ET.`,
       solution: `<p>Les quatre bascules JK ont J = K = 1 : elles basculent à chaque front. La première est cadencée par H, puis Q<sub>0</sub>, Q<sub>1</sub>, Q<sub>2</sub> cadencen les suivantes : c’est un compteur asynchrone à 4 bits.</p><p>La porte NON-ET reçoit Q<sub>0</sub>, Q<sub>1</sub> et Q<sub>2</sub>. Elle vaut 0 lorsque Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub> = 111, c’est-à-dire à l’état Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub> = 0111 (7). Sa sortie remet les quatre bascules à 0. Le compteur parcourt donc 0 à 6 puis revient à 0 : c’est un <strong>compteur modulo 7</strong> (division par 7).</p>`
     }
+    ,
+    {
+      id: "dig-td6-01",
+      chapter: "ch6",
+      num: 6,
+      td: "TD6",
+      tdTitle: "TD 6 : Compteurs (séquentiel)",
+      title: "Compteur asynchrone / synchrone (lecture de montage)",
+      difficulty: 3,
+      importance: 4,
+      statement: `<p>TD 6 (Circuit logique séquentiel — Compteurs) :</p>
+      <ol>
+        <li>À partir d'un montage de compteur à bascules, remplir le chronogramme.</li>
+        <li>Identifier ce que réalise le montage (compteur / décompteur, modulo).</li>
+        <li>Expliquer l'effet d'une modification du câblage (remise à zéro, comptage différent).</li>
+      </ol>
+      <p><em>Remarque :</em> le TD est basé sur des figures/chronogrammes (montages à bascules). Utilise la méthode : regarder le front actif, suivre Q0 puis Q1 etc., puis déduire la séquence.</p>`,
+      hint: `<p>Méthode : pour un compteur asynchrone, l'horloge de la bascule suivante vient de Q (ou Q&#772;) de la précédente. Chaque bascule divise la fréquence par 2. Pour lire le modulo, écris la séquence d'états jusqu'au retour à 000...</p>`,
+      solution: `<p><strong>Méthode générale (à appliquer sur la figure du TD) :</strong></p>
+      <ul>
+        <li>Identifier le type de bascule (JK, D, T) et le front actif.</li>
+        <li>Pour un compteur asynchrone : Q0 bascule à chaque front d'horloge, Q1 bascule quand Q0 fait le front actif, etc.</li>
+        <li>Écrire la suite d'états (Q2 Q1 Q0) : 000,001,010,011,100,101,110,111... puis retour.</li>
+        <li>Si une porte remet à zéro (clear) sur un état donné (ex. 1010), le compteur revient à 0000 : c'est un compteur modulo N.</li>
+      </ul>
+      <p>Pour les montages du TD 6 : repère la porte NAND/NOR de remise à zéro et l'état détecté. Le modulo = nombre d'états avant remise à zéro.</p>`
+    }
   );
 })();

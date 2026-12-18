@@ -81,7 +81,20 @@
       {t:"p",html:"Image mentale : deux gendarmes emmènent un suspect au même endroit ; le suspect est obligé d'aller au même endroit."},
       {t:"warn",html:"<strong>À vérifier :</strong> il faut les deux inégalités ET la même limite des deux côtés."}
      ],
-     exam:"Très utile quand il y a sin, cos, ou (-1)^n qui oscillent."
+      exam: "Très utile quand il y a sin, cos, ou (-1)^n qui oscillent."
+    },
+    {
+      id: "a06b", chapter: "ch2", num: 5, title: "Exemples difficiles : limites piégeuses", difficulty: 4, importance: 5,
+      summary: "Les vraies difficultés : factoriser, conjugué, sin(x)/x, et changement de variable.",
+      blocks: [
+        { t: "p", html: "Quand on tombe sur 0/0 ou ∞/∞, on ne devine pas. On transforme l'expression." },
+        { t: "example", title: "0/0 avec racine (conjugué)", statement: "Calculer lim_{x→1} (√x - 1)/(x - 1).", solution: "Forme 0/0. On multiplie par le conjugué :<br>(√x - 1)/(x - 1) = (√x - 1)(√x + 1)/((x-1)(√x+1)) = (x-1)/((x-1)(√x+1)) = 1/(√x+1).<br>Donc la limite vaut <strong>1/2</strong>." },
+        { t: "example", title: "0/0 trigonométrique", statement: "Calculer lim_{x→0} sin(3x)/x.", solution: "On utilise la limite de référence sin(u)/u → 1 quand u→0.<br>sin(3x)/x = 3 · sin(3x)/(3x).<br>Donc la limite vaut <strong>3</strong>." },
+        { t: "example", title: "∞ - ∞ avec racines", statement: "Calculer lim_{x→+∞} (√(x<sup>2</sup> + x) - x).", solution: "Forme ∞ - ∞. Conjugué :<br>(√(x<sup>2</sup>+x)-x)(√(x<sup>2</sup>+x)+x)/(√(x<sup>2</sup>+x)+x) = (x<sup>2</sup>+x-x<sup>2</sup>)/(√(x<sup>2</sup>+x)+x) = x/(√(x<sup>2</sup>+x)+x).<br>On factorise x en haut et en bas. Pour x>0, ça donne 1/(√(1+1/x)+1) → <strong>1/2</strong>." },
+        { t: "example", title: "Changement de variable", statement: "Calculer lim_{x→0} (ln(1+2x))/x.", solution: "On pose u=2x (u→0). Alors (ln(1+2x))/x = 2 · ln(1+u)/u.<br>Comme ln(1+u)/u → 1, la limite vaut <strong>2</strong>." },
+        { t: "warn", html: "Avant de calculer, écris toujours la forme (0/0, ∞/∞, ...). C'est ce qui justifie la méthode." }
+      ],
+      exam:"Très fréquent en TD/examen : conjugué, sin(x)/x, ln(1+x)/x, e^x-1/x."
     }
   );
 })();

@@ -55,7 +55,18 @@
         { t: "example", title: "Inégalité classique", statement: "Montrer que e^x >= 1+x pour tout x.", solution: "La fonction e^x est convexe (dérivée seconde e^x > 0). La tangente en 0 est y = e^0 + e^0(x-0) = 1+x. Comme la courbe convexe est au-dessus de sa tangente : e^x >= 1+x." },
         { t: "warn", html: "<strong>À l'examen :</strong> on te donne souvent l'inégalité à démontrer ; pense à reconnaître une tangente ou une corde." }
       ],
-      exam: "Très fréquent dans la dernière question d'un exercice."
+      exam: "Lien classique : f' croissante <=> f convexe <=> f'' >= 0."
+    },
+    {
+      id: "a18b", chapter: "ch6", num: 4, title: "Exemples difficiles : convexité et inégalités", difficulty: 4, importance: 4,
+      summary: "La convexité sert souvent à prouver une inégalité ou la position d'une courbe par rapport à sa tangente.",
+      blocks: [
+        { t: "p", html: "Astuce fréquente : si f est convexe, sa courbe est au-dessus de ses tangentes. Ça donne des inégalités utiles." },
+        { t: "example", title: "Inégalité via la tangente", statement: "Montrer que pour tout x > -1, ln(1+x) <= x.", solution: "Soit f(x)=ln(1+x). f'(x)=1/(1+x), f''(x)=-1/(1+x)^2 <= 0. Donc f est concave.<br>Tangente en 0 : f(0)=0, f'(0)=1, donc y = x.<br>Comme f est concave, sa courbe est sous la tangente : <strong>ln(1+x) <= x</strong>." },
+        { t: "example", title: "Point d'inflexion", statement: "Trouver le point d'inflexion de f(x)=x^3.", solution: "f'(x)=3x^2, f''(x)=6x.<br>f'' change de signe en 0 (négatif avant, positif après).<br>Donc le point (0,0) est un <strong>point d'inflexion</strong> : la courbe passe de concave à convexe." },
+        { t: "example", title: "Comparer convexe / concave", statement: "Sur R+, f(x)=x^2 est-elle convexe ou concave ?", solution: "f''(x)=2 >= 0. Donc f est <strong>convexe</strong> sur R+. La courbe est en forme de U." }
+      ],
+      exam:"Savoir utiliser f'' et la tangente pour justifier une inégalité."
     }
   );
 })();

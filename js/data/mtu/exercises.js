@@ -104,6 +104,27 @@
       statement:`<p>Tu trouves une information sur un site inconnu : « La RAM garde les données même sans électricité ».</p><p>Que fais-tu pour vérifier cette information ?</p>`,
       hint:"Croise les sources. Compare avec le cours.",
       solution:`<p><strong>Étapes :</strong> 1) Se méfier (c'est contraire au cours). 2) Vérifier dans le cours ou une source fiable (site universitaire, documentation). 3) Comparer plusieurs sources. 4) Conclusion : l'information est fausse. La RAM est volatile ; c'est le stockage (SSD/HDD/ROM) qui conserve les données sans courant.</p>`}
+    ,
+    { id:"mt-ex-03", chapter:"ch1", num:3, td:"EX", tdTitle:"Exercices pratiques", pdfNum:"P3",
+      difficulty:1, importance:3,
+      statement:`<p>Ton emploi du temps change au dernier moment. Quel est le bon réflexe ?</p>`,
+      hint:"Source officielle.",
+      solution:`<p>Vérifier sur une source officielle (ENT, secrétariat, message officiel de l'enseignant), noter le changement, puis adapter ton planning. Évite de te baser uniquement sur un message non vérifié.</p>` },
+    { id:"mt-ex-04", chapter:"ch2", num:4, td:"EX", tdTitle:"Exercices pratiques", pdfNum:"P4",
+      difficulty:2, importance:4,
+      statement:`<p>Tu comprends le cours en classe, mais tu rates les exercices. Que dois-tu changer dans ta méthode ?</p>`,
+      hint:"Comprendre n'est pas la même chose que savoir faire.",
+      solution:`<p>Passer à la pratique active : refaire les exercices sans regarder la correction, puis comparer. Alterner lecture courte du cours et exercices. Le test réel est : "est-ce que je peux le refaire seul ?"</p>` },
+    { id:"mt-ex-05", chapter:"ch3", num:5, td:"EX", tdTitle:"Exercices pratiques", pdfNum:"P5",
+      difficulty:2, importance:4,
+      statement:`<p>On te donne une page web sans auteur, sans date, avec des fautes et aucun lien vers des sources. Peux-tu l'utiliser dans un rapport ?</p>`,
+      hint:"Applique les critères de fiabilité.",
+      solution:`<p>Non, pas comme source fiable. Elle échoue sur plusieurs critères : auteur inconnu, date absente, pas de preuves/sources, qualité faible. Il faut chercher une source institutionnelle, un livre, un article ou un cours.</p>` },
+    { id:"mt-ex-06", chapter:"ch4", num:6, td:"EX", tdTitle:"Exercices pratiques", pdfNum:"P6",
+      difficulty:2, importance:4,
+      statement:`<p>Tu dois faire un exposé de 5 minutes sur "la mémoire cache". Donne un plan simple.</p>`,
+      hint:"Intro, 2-3 idées, conclusion.",
+      solution:`<p><strong>Plan simple :</strong><br>1. Intro : pourquoi la mémoire cache existe (CPU rapide, RAM plus lente).<br>2. Définition : petite mémoire très rapide proche du CPU.<br>3. Niveaux : L1/L2/L3 (idée générale).<br>4. Exemple concret : donnée déjà en cache => accès plus rapide.<br>5. Conclusion : la cache améliore les performances.</p>` }
   ];
   A.exercises = A.exercises.concat(ex);
 })();

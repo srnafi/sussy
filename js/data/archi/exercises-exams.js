@@ -39,6 +39,27 @@
       hint:"2^20 adresses. 2^10 = 1024 = 1 Ko.",
       solution:`<p>2^20 = 1 048 576 adresses = 1 048 576 octets (si 1 octet par adresse).</p>
       <p>= 1024 Ko = <strong>1 Mo</strong>.</p>`}
+    ,
+    { id:"ar-ex-07", chapter:"ch2", num:7, td:"EXAM", tdTitle:"Contrôle / Examen", pdfNum:"SUP-1",
+      difficulty:3, importance:5,
+      statement:`<p>On donne le nombre décimal -45.</p><ol><li>Écrire +45 en binaire sur 8 bits.</li><li>Donner la représentation de -45 en complément à 2 sur 8 bits.</li><li>Vérifier en additionnant +45 et -45.</li></ol>`,
+      hint:"Complément à 2 : inverser les bits puis ajouter 1.",
+      solution:`<p><strong>1.</strong> 45 = 32+8+4+1 = 00101101.</p><p><strong>2.</strong> Inversion : 11010010. +1 : <strong>11010011</strong>.</p><p><strong>3.</strong> 00101101 + 11010011 = 1 00000000. Sur 8 bits on garde 00000000 (la retenue sort) => 0. OK.</p>` },
+    { id:"ar-ex-08", chapter:"ch4", num:8, td:"EXAM", tdTitle:"Contrôle / Examen", pdfNum:"SUP-2",
+      difficulty:3, importance:4,
+      statement:`<p>Une mémoire possède 20 bits d'adresse et un bus de données de 8 bits.</p><ol><li>Combien de cases peut-on adresser ?</li><li>Quelle est la capacité totale en octets, Ko, puis Mo ?</li></ol>`,
+      hint:"2^10 = 1024. 2^20 = 1024*1024.",
+      solution:`<p><strong>1.</strong> 2^20 = 1 048 576 cases.</p><p><strong>2.</strong> Chaque case = 1 octet (bus 8 bits). Capacité = 1 048 576 o = 1024 Ko = <strong>1 Mo</strong>.</p>` },
+    { id:"ar-ex-09", chapter:"ch2", num:9, td:"EXAM", tdTitle:"Contrôle / Examen", pdfNum:"SUP-3",
+      difficulty:2, importance:5,
+      statement:`<p>Convertir : (101101)_2 vers décimal, (73)_10 vers binaire, (3F)_16 vers binaire puis décimal.</p>`,
+      hint:"3F = 0011 1111.",
+      solution:`<p>(101101)_2 = 32+8+4+1 = <strong>45</strong>.</p><p>(73)_10 = 64+8+1 => <strong>1001001</strong>.</p><p>(3F)_16 = 0011 1111 = <strong>63</strong>.</p>` },
+    { id:"ar-ex-10", chapter:"ch3", num:10, td:"EXAM", tdTitle:"Contrôle / Examen", pdfNum:"SUP-4",
+      difficulty:2, importance:4,
+      statement:`<p>Expliquer le cycle d'exécution d'une instruction (fetch/decode/execute). Donner un exemple simple.</p>`,
+      hint:"Chercher l'instruction, la comprendre, l'exécuter.",
+      solution:`<p><strong>Fetch</strong> : le CPU lit l'instruction en mémoire à l'adresse du PC.</p><p><strong>Decode</strong> : l'unité de contrôle décode l'opération et les opérandes.</p><p><strong>Execute</strong> : l'UAL/unité concernée exécute. Le PC passe à la suite.</p><p>Exemple : <code>ADD R1, R2</code> -> lire, décoder ADD, calculer R1+R2, stocker le résultat.</p>` }
   ];
   A.exercises = A.exercises.concat(ex);
 })();

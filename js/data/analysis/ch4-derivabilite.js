@@ -63,7 +63,20 @@
         { t: "example", title: "Utiliser le TAF", statement: "Montrer que |sin b - sin a| <= |b-a|.", solution: "On applique le TAF à sin sur [a,b] : sin b - sin a = cos(c)(b-a). Comme |cos(c)| <= 1, on obtient |sin b - sin a| <= |b-a|." },
         { t: "warn", html: "<strong>Hypothèses à citer :</strong> continue sur le fermé [a,b], dérivable sur l'ouvert ]a,b[." }
       ],
-      exam: "Le TAF sert à prouver des inégalités et à encadrer des expressions."
+      exam: "Savoir dériver vite et proprement. Les formules doivent être automatiques."
+    },
+    {
+      id: "a11b", chapter: "ch4", num: 4, title: "Exemples difficiles : dérivation, tangente, Rolle/TAF", difficulty: 4, importance: 5,
+      summary: "Des exercices qui reviennent souvent : tangente, position, et théorèmes de Rolle/accroissements finis.",
+      blocks: [
+        { t: "p", html: "En examen, on te demande rarement juste \"dérive\". On te demande d'utiliser la dérivée pour prouver quelque chose." },
+        { t: "example", title: "Équation de la tangente", statement: "Soit f(x)=x^2 - 3x + 2. Donner la tangente au point d'abscisse a=2.", solution: "f(2)=4-6+2=0. f'(x)=2x-3 donc f'(2)=1.<br>Tangente : y = f(2) + f'(2)(x-2) = 0 + 1·(x-2).<br>Donc <strong>y = x - 2</strong>." },
+        { t: "example", title: "Étudier le signe de f' pour trouver les variations", statement: "Soit f(x)=x^3 - 3x. Étudier les variations.", solution: "f'(x)=3x^2 - 3 = 3(x-1)(x+1).<br>f'(x)=0 en x=-1 et x=1.<br>Pour x < -1 : f' > 0 (croissante). Pour -1 < x < 1 : f' < 0 (décroissante). Pour x > 1 : f' > 0 (croissante).<br>Donc maximum local en x=-1 : f(-1)=2. Minimum local en x=1 : f(1)=-2." },
+        { t: "example", title: "Rolle (idée)", statement: "Soit f continue sur [0,2], dérivable sur ]0,2[, avec f(0)=f(2). Que peut-on conclure ?", solution: "Par le théorème de Rolle, il existe au moins un c ∈ ]0,2[ tel que <strong>f'(c)=0</strong>.<br>Interprétation : la courbe a au moins un point où la tangente est horizontale." },
+        { t: "example", title: "Accroissements finis (encadrement)", statement: "Montrer que pour tous a,b avec 0 < a < b, on a (b-a)/b <= ln(b)-ln(a) <= (b-a)/a.", solution: "On applique le TAF à ln sur [a,b]. Il existe c ∈ ]a,b[ tel que ln(b)-ln(a)= (b-a) * 1/c.<br>Comme a < c < b, on a 1/b < 1/c < 1/a.<br>En multipliant par (b-a) > 0 : <strong>(b-a)/b <= ln(b)-ln(a) <= (b-a)/a</strong>." },
+        { t: "warn", html: "Pour Rolle/TAF, n'oublie jamais les hypothèses : <strong>continue sur [a,b]</strong> et <strong>dérivable sur ]a,b[</strong>." }
+      ],
+      exam:"Tangente + variations + Rolle/TAF : très classique."
     }
   );
 })();

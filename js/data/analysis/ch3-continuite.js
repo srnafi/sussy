@@ -84,6 +84,18 @@
         { t: "warn", html: "<strong>À ne pas oublier :</strong> il faut écrire que la fonction est continue avant d'appliquer le TVI." }
       ],
       exam: "Très classique : montrer l'existence d'une solution, puis l'unicité avec la monotonie."
+    },
+    {
+      id: "a09b", chapter: "ch3", num: 4, title: "Exemples difficiles : TVI, dichotomie, unicité", difficulty: 3, importance: 5,
+      summary: "Les exercices d'examen mélangent souvent TVI + monotonie + encadrement. Voici des modèles complets.",
+      blocks: [
+        { t: "p", html: "Le schéma qui revient tout le temps : <strong>continuité + changement de signe + monotonie stricte</strong>." },
+        { t: "example", title: "Montrer qu'une équation a une seule solution", statement: "Montrer que x<sup>3</sup> + x - 1 = 0 admet une unique solution α dans R, puis que α ∈ ]0,1[.", solution: "On pose f(x)=x<sup>3</sup>+x-1. f est continue (polynôme) et f'(x)=3x<sup>2</sup>+1 > 0, donc f est strictement croissante sur R.<br>Limites : f(x)→-∞ en -∞ et f(x)→+∞ en +∞. Donc f passe du négatif au positif.<br>De plus f(0)=-1 < 0 et f(1)=1 > 0. Par le TVI, il existe α dans ]0,1[ avec f(α)=0. Comme f est strictement croissante, cette solution est <strong>unique</strong>." },
+        { t: "example", title: "Dichotomie (encadrer la solution)", statement: "Avec l'équation précédente, donner un encadrement de α à 0,25 près.", solution: "On sait α ∈ ]0,1[. Milieu m=0,5 : f(0,5)=0,125+0,5-1=-0,375 < 0. Donc α est entre 0,5 et 1.<br>Milieu m=0,75 : f(0,75)=0,421875+0,75-1=0,171875 > 0. Donc α ∈ ]0,5 ; 0,75[.<br>Milieu m=0,625 : f(0,625)≈-0,131 < 0. Donc α ∈ ]0,625 ; 0,75[.<br>On peut conclure <strong>0,625 < α < 0,75</strong>." },
+        { t: "example", title: "Piège classique", statement: "Pourquoi f(0)<0 et f(1)>0 ne suffit pas pour l'unicité ?", solution: "Le TVI donne l'existence, mais pas l'unicité. La courbe pourrait traverser l'axe plusieurs fois. Pour l'unicité, il faut ajouter un argument de monotonie stricte (ou injectivité)." },
+        { t: "warn", html: "Au contrôle, écris les 3 ingrédients : <strong>continue</strong>, <strong>changement de signe</strong>, <strong>strictement monotone</strong> (pour l'unicité)." }
+      ],
+      exam: "Exercice type examen : existence + unicité + encadrement par dichotomie."
     }
   );
 })();

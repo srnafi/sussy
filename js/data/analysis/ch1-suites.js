@@ -130,7 +130,19 @@
         { t: "example", title: "Idée examen", statement: "u_0=1, u_{n+1}=sqrt(u_n+1).", solution: "On montre par récurrence : 1 <= u_n <= 2 (bornée) et u_{n+1}-u_n >= 0 (croissante). Donc elle converge. La limite l vérifie l=sqrt(l+1), donc l^2-l-1=0 et l=(1+sqrt(5))/2 (la solution positive)." },
         { t: "warn", html: "<strong>Plan type examen :</strong> 1) bornée  2) monotone  3) donc converge  4) passer à la limite dans la relation." }
       ],
-      exam: "C'est le schéma le plus fréquent de l'examen sur les suites."
+      exam: "Savoir reconnaître le type de suite (arithmétique, géométrique, arithmético-géométrique)."
+    },
+    {
+      id: "a04b", chapter: "ch1", num: 6, title: "Exemples difficiles : suites et récurrence", difficulty: 4, importance: 5,
+      summary: "Les exercices longs de TD/examen : suite récurrente, suite auxiliaire, puis formule explicite.",
+      blocks: [
+        { t: "p", html: "Le piège n'est pas le calcul. Le piège est de perdre le fil. On avance étape par étape." },
+        { t: "example", title: "Suite arithmético-géométrique (méthode complète)", statement: "Soit u_0=1 et u_{n+1}=2u_n+3. Trouver u_n.", solution: "1) Point fixe : l = 2l + 3 => l = -3.<br>2) Suite auxiliaire : v_n = u_n - l = u_n + 3.<br>3) Calcul : v_{n+1}=u_{n+1}+3 = 2u_n+3+3 = 2u_n+6 = 2(u_n+3)=2v_n.<br>Donc (v_n) est géométrique de raison 2 et v_0=u_0+3=4.<br>4) Retour : v_n=4*2^n, donc <strong>u_n = 4*2^n - 3</strong>.<br>Vérif : u_0=4-3=1 OK, u_1=2+3=5 et 4*2-3=5 OK." },
+        { t: "example", title: "Montrer une inégalité par récurrence", statement: "Pour u_0=0 et u_{n+1}=(u_n+2)/(u_n+3), montrer que 0 <= u_n <= 1.", solution: "<strong>Initialisation :</strong> u_0=0, donc 0 <= u_0 <= 1.<br><strong>Hérédité :</strong> supposons 0 <= u_n <= 1. Alors numérateur u_n+2 est entre 2 et 3, dénominateur u_n+3 entre 3 et 4. Donc u_{n+1} > 0. Aussi u_{n+1} <= 3/3 = 1 (borne simple) ; plus propre : u_{n+1}-1=(u_n+2-u_n-3)/(u_n+3)=-1/(u_n+3) < 0 donc u_{n+1} < 1.<br>Conclusion : la propriété est vraie pour tout n." },
+        { t: "example", title: "Convergence d'une suite récurrente", statement: "Si u_{n+1}=f(u_n), u_n dans un intervalle stable, u_n monotone et bornée, que conclure ?", solution: "Par le théorème de convergence monotone, u_n converge vers une limite l. Si f est continue, alors en passant à la limite dans u_{n+1}=f(u_n), on obtient <strong>l=f(l)</strong>. On résout cette équation pour trouver les limites possibles." },
+        { t: "warn", html: "Dans une récurrence, écris clairement : <strong>initialisation</strong>, <strong>hérédité</strong>, <strong>conclusion</strong>. C'est souvent noté." }
+      ],
+      exam:"Type TD/examen : suite auxiliaire + limite + récurrence."
     }
   );
 })();
